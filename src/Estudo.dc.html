@@ -9,114 +9,146 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FAF5EC}
-a{color:#16283F}a:hover{color:#2B2B2B}
-.h{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#16283F;margin:0}
-.card{background:#FFFDF8;border:1.5px solid #E7DDCB;border-radius:20px;padding:22px;box-sizing:border-box;min-width:0}
-.lbl{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#16283F}
-.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-.nav a:hover{background:#E7DDCB}
-.tk{background:#FAF5EC;border:1.5px solid #E7DDCB;border-radius:14px;padding:12px 14px;font-size:15px}
-@media (max-width:760px){.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#E7DDCB}.path{display:none}}
+body{margin:0;background:#FFFFFF}
+a{color:#0A6CFF}a:hover{color:#0050CC}
+.h{font-family:'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;color:#000000;margin:0;letter-spacing:-0.025em}
+.card{background:#F5F5F7;border-radius:22px;padding:24px;box-sizing:border-box;min-width:0}
+.lbl{font-size:13px;font-weight:600;color:#6E6E73}
+.empty{margin:14px 0 0;color:#6E6E73;font-size:15px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:#1D1D1F}
+.nav a:hover{background:#F5F5F7;color:#1D1D1F}
+.nav a[aria-current]{background:#0A6CFF;color:#FFFFFF;box-shadow:0 4px 16px rgba(10,108,255,.35)}
+.path{margin-left:auto;font-size:13px;opacity:.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.add{display:flex;gap:8px;margin-top:16px}
+.add input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #D2D2D7;background:#FFFFFF;font:inherit;color:#1D1D1F}
+.add input:focus,textarea:focus{outline:2px solid #0A6CFF;outline-offset:1px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:980px;border:0;background:#0A6CFF;color:#FFFFFF;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:0 4px 18px rgba(10,108,255,.35)}
+.pill:hover{color:#FFFFFF;filter:brightness(1.08)}
+.ghost{min-height:44px;padding:0 18px;border-radius:980px;border:1px solid #D2D2D7;background:#FFFFFF;color:#1D1D1F;font:inherit;font-weight:600;cursor:pointer}
+.chk{flex:1;min-width:0;min-height:52px;display:flex;align-items:center;gap:14px;background:none;border:0;padding:8px 0;text-align:left;font:inherit;color:#1D1D1F;cursor:pointer}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #C7C7CC;box-sizing:border-box;display:grid;place-items:center}
+.dot.on{background:#0A6CFF;border-color:#0A6CFF;box-shadow:0 0 10px rgba(10,108,255,.55)}
+.lab{overflow-wrap:anywhere}.lab.done{color:#6E6E73;text-decoration:line-through}
+.x{flex:none;width:44px;height:44px;border:0;background:none;color:#6E6E73;cursor:pointer;border-radius:50%;display:grid;place-items:center}
+.x:hover{background:#E8E8ED}
+@media (max-width:760px){.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#F5F5F7}.path{display:none}}
 </style>
 </helmet>
-<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #2B2B2B; background: #FAF5EC; font-size: 16px; line-height: 1.55; min-height: 100vh">
-<header style="background: #16283F">
-<div style="max-width: 1320px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<a href="Painel.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="Rumavi, voltar ao painel">
-<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FAF5EC"></rect><path d="M10 12 L18.5 28 L29.5 10.5" fill="none" stroke="#16283F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 10.5 H29.5 V17" fill="none" stroke="#16283F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<span class="h" style="font-weight: 800; font-size: 21px; letter-spacing: 0.04em; color: #FAF5EC">RUMA<span style="color: #E85B36">V</span>I</span>
+<div style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #1D1D1F; background: #FFFFFF; font-size: 16px; line-height: 1.5; min-height: 100vh">
+<header style="background: #000000">
+<div style="max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Painel.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="Rumavi, visão geral">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FFFFFF"></rect><path d="M10 12 L18.5 28 L29.5 10.5" fill="none" stroke="#000000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 10.5 H29.5 V17" fill="none" stroke="#0A6CFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="h" style="font-weight: 700; font-size: 19px; letter-spacing: 0.06em; color: #FFFFFF">RUMA<span style="color: #3D8BFF">V</span>I</span>
 </a>
-<button type="button" aria-label="Minha conta" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #E7DDCB; color: #16283F; font-weight: 600; font-size: 15px; cursor: pointer; font-family: inherit">VC</button>
+<a href="Main.dc.html" style="color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none; opacity: .8">rumavi.com.br</a>
 </div>
 </header>
 <div style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <aside style="flex: 1 1 210px; min-width: 0">
-<nav class="nav" aria-label="Áreas" style="display: flex; flex-direction: column; gap: 4px">
-<a href="Painel.dc.html" style="color: #16283F">Visão geral </a>
-<a href="Trabalho.dc.html" style="color: #16283F">Trabalho <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/trabalho</span></a>
-<a href="Financas.dc.html" style="color: #16283F">Finanças <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/financas</span></a>
-<a href="Estudo.dc.html" aria-current="page" style="background: #16283F; color: #FAF5EC">Estudo <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/estudo</span></a>
-<a href="Saude.dc.html" style="color: #16283F">Saúde <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/saude</span></a>
-<a href="Casa.dc.html" style="color: #16283F">Casa <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/casa</span></a>
-<a href="Habitos.dc.html" style="color: #16283F">Hábitos <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/habitos</span></a>
-<a href="Metodo.dc.html" style="color: #16283F">Método <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/metodo</span></a>
+<nav class="nav" aria-label="Áreas" style="display: flex; flex-direction: column; gap: 2px">
+<a href="Painel.dc.html">Visão geral </a>
+<a href="Trabalho.dc.html">Trabalho <span class="path">/trabalho</span></a>
+<a href="Financas.dc.html">Finanças <span class="path">/financas</span></a>
+<a href="Estudo.dc.html" aria-current="page">Estudo <span class="path">/estudo</span></a>
+<a href="Saude.dc.html">Saúde <span class="path">/saude</span></a>
+<a href="Casa.dc.html">Casa <span class="path">/casa</span></a>
+<a href="Habitos.dc.html">Hábitos <span class="path">/habitos</span></a>
+<a href="Metodo.dc.html">Método <span class="path">/metodo</span></a>
 </nav>
 </aside>
-<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div>
-<p style="margin: 0 0 6px; font-size: 15px"><a href="Painel.dc.html">Painel</a> / Estudo</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between">
-<h1 class="h" style="font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1.05">Estudo</h1>
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #16283F">2h10 de estudo nesta semana</p>
+<p class="lbl" style="margin: 0 0 6px"><a href="Painel.dc.html" style="color: #6E6E73">Painel</a> / Estudo</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: end; justify-content: space-between">
+<h1 class="h" style="font-weight: 700; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05">Estudo</h1>
 </div>
-<p style="margin: 10px 0 0; max-width: 640px">Cursos, revisões e horas de estudo. O ritmo é o que cabe na sua semana.</p>
+<p style="margin: 10px 0 0; max-width: 640px; color: #6E6E73; font-size: 17px">Cursos, revisões e horas de estudo. O ritmo é o que cabe na sua semana.</p>
 </div>
-<div role="tablist" aria-label="Partes de Estudo" style="display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1.5px solid #E7DDCB; padding-bottom: 12px">
-<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3">
-<button type="button" role="tab" aria-selected="{{tab.sel}}" onClick="{{tab.pick}}" style="{{tab.style}}">{{tab.label}}</button>
-</sc-for>
+<div role="tablist" aria-label="Partes de Estudo" style="display: inline-flex; gap: 2px; background: #F5F5F7; border-radius: 980px; padding: 4px; align-self: flex-start; max-width: 100%; overflow-x: auto; box-sizing: border-box">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{tab.sel}}" onClick="{{tab.pick}}" style="{{tab.style}}">{{tab.label}}</button></sc-for>
 </div>
 <sc-if value="{{is0}}" hint-placeholder-val="{{true}}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px"><section class="card"><span class="lbl">Curso atual</span><h2 class="h" style="font-weight: 800; font-size: 26px; margin-top: 6px">Análise de dados</h2><p style="margin: 4px 0 12px; font-size: 15px">Módulo 4 de 7 · faltam cerca de 6 horas</p><div role="img" aria-label="58%" style="height: 10px; border-radius: 5px; background: #E7DDCB"><div style="width: 58%; height: 10px; border-radius: 5px; background: #6F8F73"></div></div><ol style="list-style: none; margin: 14px 0 0; padding: 0"><li style="display: flex; gap: 12px; align-items: center; min-height: 46px; border-top: 1px solid #E7DDCB"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #6F8F73; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FAF5EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>1. Planilhas sem medo</li><li style="display: flex; gap: 12px; align-items: center; min-height: 46px; border-top: 1px solid #E7DDCB"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #6F8F73; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FAF5EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>2. Limpeza de dados</li><li style="display: flex; gap: 12px; align-items: center; min-height: 46px; border-top: 1px solid #E7DDCB"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #6F8F73; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FAF5EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>3. Tabelas dinâmicas</li><li style="display: flex; gap: 12px; align-items: center; min-height: 46px; border-top: 1px solid #E7DDCB; font-weight: 600; color: #16283F"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 6px solid #E85B36; box-sizing: border-box"></span>4. Gráficos que explicam<span style="margin-left: auto; font-size: 13px">em andamento</span></li><li style="display: flex; gap: 12px; align-items: center; min-height: 46px; border-top: 1px solid #E7DDCB"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span>5. Indicadores</li><li style="display: flex; gap: 12px; align-items: center; min-height: 46px; border-top: 1px solid #E7DDCB"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span>6. Painéis</li><li style="display: flex; gap: 12px; align-items: center; min-height: 46px; border-top: 1px solid #E7DDCB"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span>7. Projeto final</li></ol></section>
-<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0"><section class="card" style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; background: #E7DDCB; color: #16283F">Pausado</span><span style="font-size: 14px; font-weight: 600">desde novembro</span></div><h2 class="h" style="font-weight: 800; font-size: 22px">Inglês para o trabalho</h2><div role="img" aria-label="30%" style="height: 8px; border-radius: 4px; background: #E7DDCB"><div style="width: 30%; height: 8px; border-radius: 4px; background: #16283F"></div></div><p style="margin: 0; font-size: 15px">Pausei para caber o curso de dados. Volta em janeiro, se você quiser.</p></section>
-<section class="card" style="">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 800; font-size: 22px">Para hoje</h2><span style="font-size: 14px; font-weight: 600">{{c_notas}}</span></div>
-<ul style="list-style: none; margin: 12px 0 0; padding: 0">
-<sc-for list="{{l_notas}}" as="t" hint-placeholder-count="2">
-<li style="border-top: 1px solid #E7DDCB">
-<button type="button" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}" style="width: 100%; min-height: 54px; display: flex; align-items: center; gap: 14px; background: none; border: none; padding: 8px 0; text-align: left; font: inherit; color: #2B2B2B; cursor: pointer">
-<sc-if value="{{t.done}}" hint-placeholder-val="{{false}}">
-<span style="flex: none; width: 26px; height: 26px; border-radius: 8px; background: #6F8F73; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FAF5EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-<span style="flex: 1; min-width: 0; text-decoration: line-through; text-decoration-color: #6F8F73">{{t.label}}</span>
-</sc-if>
-<sc-if value="{{t.open}}" hint-placeholder-val="{{true}}">
-<span style="flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid #16283F; box-sizing: border-box"></span>
-<span style="flex: 1; min-width: 0">{{t.label}}</span>
-</sc-if>
-<span style="font-size: 13px; font-weight: 600; color: #16283F; white-space: nowrap">{{t.meta}}</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start"><section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 700; font-size: 21px">Cursos</h2><span class="lbl">{{c_cursos}}</span></div>
+<form class="add" onSubmit="{{add_cursos}}">
+<label class="sr" for="add-cursos">Cursos: novo item</label>
+<input id="add-cursos" name="q" autocomplete="off" placeholder="Ex.: análise de dados">
+<button type="submit" class="pill">Adicionar</button>
+</form>
+<sc-if value="{{e_cursos}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhum curso cadastrado.</p></sc-if>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0">
+<sc-for list="{{l_cursos}}" as="t" hint-placeholder-count="0">
+<li style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #D2D2D7">
+<button type="button" class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}">
+<sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><span class="dot on"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="lab done">{{t.label}}</span></sc-if>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{true}}"><span class="dot"></span><span class="lab">{{t.label}}</span></sc-if>
 </button>
+<button type="button" class="x" onClick="{{t.remove}}" aria-label="Remover {{t.label}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
 </li>
 </sc-for>
 </ul>
-</section></div></div>
+</section>
+<section class="card">
+<h2 class="h" style="font-weight: 700; font-size: 21px">Um de cada vez</h2>
+<p class="empty">Se tiver mais de um, eu ajudo a escolher qual vem primeiro e qual espera.</p>
+</section></div>
 </sc-if>
 <sc-if value="{{is1}}" hint-placeholder-val="{{false}}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px"><section class="card" style="">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 800; font-size: 22px">Fila de revisão</h2><span style="font-size: 14px; font-weight: 600">{{c_rev}}</span></div>
-<ul style="list-style: none; margin: 12px 0 0; padding: 0">
-<sc-for list="{{l_rev}}" as="t" hint-placeholder-count="4">
-<li style="border-top: 1px solid #E7DDCB">
-<button type="button" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}" style="width: 100%; min-height: 54px; display: flex; align-items: center; gap: 14px; background: none; border: none; padding: 8px 0; text-align: left; font: inherit; color: #2B2B2B; cursor: pointer">
-<sc-if value="{{t.done}}" hint-placeholder-val="{{false}}">
-<span style="flex: none; width: 26px; height: 26px; border-radius: 8px; background: #6F8F73; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FAF5EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-<span style="flex: 1; min-width: 0; text-decoration: line-through; text-decoration-color: #6F8F73">{{t.label}}</span>
-</sc-if>
-<sc-if value="{{t.open}}" hint-placeholder-val="{{true}}">
-<span style="flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid #16283F; box-sizing: border-box"></span>
-<span style="flex: 1; min-width: 0">{{t.label}}</span>
-</sc-if>
-<span style="font-size: 13px; font-weight: 600; color: #16283F; white-space: nowrap">{{t.meta}}</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start"><section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 700; font-size: 21px">Fila de revisão</h2><span class="lbl">{{c_revisoes}}</span></div>
+<form class="add" onSubmit="{{add_revisoes}}">
+<label class="sr" for="add-revisoes">Fila de revisão: novo item</label>
+<input id="add-revisoes" name="q" autocomplete="off" placeholder="Ex.: módulo 1, sábado">
+<button type="submit" class="pill">Adicionar</button>
+</form>
+<sc-if value="{{e_revisoes}}" hint-placeholder-val="{{true}}"><p class="empty">Nada para revisar ainda.</p></sc-if>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0">
+<sc-for list="{{l_revisoes}}" as="t" hint-placeholder-count="0">
+<li style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #D2D2D7">
+<button type="button" class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}">
+<sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><span class="dot on"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="lab done">{{t.label}}</span></sc-if>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{true}}"><span class="dot"></span><span class="lab">{{t.label}}</span></sc-if>
 </button>
+<button type="button" class="x" onClick="{{t.remove}}" aria-label="Remover {{t.label}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
 </li>
 </sc-for>
-</ul><p style="margin: 14px 0 0; font-size: 15px; border-top: 1px solid #E7DDCB; padding-top: 12px">Revisar no dia seguinte, depois de uma semana e depois de um mês. Eu marco as datas por você.</p>
+</ul>
 </section>
-<section class="card" style="">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 800; font-size: 22px">Como estão as revisões</h2></div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px"><div><p class="h" style="font-weight: 800; font-size: 28px; line-height: 1.1">9 de 11</p><p style="margin: 2px 0 0; font-size: 14px">feitas em dezembro</p></div><div><p class="h" style="font-weight: 800; font-size: 28px; line-height: 1.1">3</p><p style="margin: 2px 0 0; font-size: 14px">atrasadas, nenhuma grave</p></div></div>
+<section class="card">
+<h2 class="h" style="font-weight: 700; font-size: 21px">Como eu marco</h2>
+<p class="empty">Revisar no dia seguinte, depois de uma semana e depois de um mês.</p>
 </section></div>
 </sc-if>
 <sc-if value="{{is2}}" hint-placeholder-val="{{false}}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px"><section class="card" style="">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 800; font-size: 22px">Horas de estudo</h2></div>
-<p style="margin: 6px 0 0; font-size: 15px">2h10 de 4h nesta semana</p><div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 120px; margin-top: 16px"><span style="height: 70%; border-radius: 8px; background: #6F8F73"></span><span style="height: 45%; border-radius: 8px; background: #6F8F73"></span><span style="height: 20%; border-radius: 8px; background: #E85B36"></span><span style="height: 8px; border-radius: 8px; background: #E7DDCB"></span><span style="height: 8px; border-radius: 8px; background: #E7DDCB"></span><span style="height: 8px; border-radius: 8px; background: #E7DDCB"></span><span style="height: 8px; border-radius: 8px; background: #E7DDCB"></span></div><div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: 13px; font-weight: 600; margin-top: 6px"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start"><section class="card">
+<h2 class="h" style="font-weight: 700; font-size: 21px">Horas de estudo</h2>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 90px; margin-top: 16px"><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span></div>
+<div class="lbl" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; text-align: center; margin-top: 6px"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+<p class="empty">0h nesta semana. As barras aparecem conforme você estuda.</p>
 </section>
-<section class="card" style="">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 800; font-size: 22px">Próximas sessões</h2></div>
-<ul style="list-style: none; margin: 12px 0 0; padding: 0"><li style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #E7DDCB"><span><span style="font-weight: 600; color: #16283F">Revisão do módulo 3</span><br><span style="font-size: 14px">20 min</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">hoje, 16h</span></li><li style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #E7DDCB"><span><span style="font-weight: 600; color: #16283F">Módulo 4 · aula 3</span><br><span style="font-size: 14px">50 min</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">qui, 16h</span></li><li style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #E7DDCB"><span><span style="font-weight: 600; color: #16283F">Módulo 4 · exercícios</span><br><span style="font-size: 14px">40 min</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">sáb, 10h</span></li></ul><p style="margin: 14px 0 0; font-size: 15px; border-top: 1px solid #E7DDCB; padding-top: 12px">Você estuda melhor no fim da tarde. Deixei as sessões às 16h.</p>
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 700; font-size: 21px">Próximas sessões</h2><span class="lbl">{{c_sessoes}}</span></div>
+<form class="add" onSubmit="{{add_sessoes}}">
+<label class="sr" for="add-sessoes">Próximas sessões: novo item</label>
+<input id="add-sessoes" name="q" autocomplete="off" placeholder="Ex.: qui 16h, 50 min">
+<button type="submit" class="pill">Adicionar</button>
+</form>
+<sc-if value="{{e_sessoes}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhuma sessão marcada.</p></sc-if>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0">
+<sc-for list="{{l_sessoes}}" as="t" hint-placeholder-count="0">
+<li style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #D2D2D7">
+<button type="button" class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}">
+<sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><span class="dot on"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="lab done">{{t.label}}</span></sc-if>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{true}}"><span class="dot"></span><span class="lab">{{t.label}}</span></sc-if>
+</button>
+<button type="button" class="x" onClick="{{t.remove}}" aria-label="Remover {{t.label}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+</li>
+</sc-for>
+</ul>
 </section></div>
 </sc-if>
 
@@ -124,46 +156,86 @@ a{color:#16283F}a:hover{color:#2B2B2B}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":950}}'>
 class Component extends DCLogic {
-  cfg() { return {"tabs": [["cursos", "Cursos"], ["revisoes", "Revisões"], ["agenda", "Agenda"]], "lists": {"rev": [{"id": "0", "label": "Módulo 3 · tabelas dinâmicas", "meta": "hoje, 16h", "done": false}, {"id": "1", "label": "Módulo 2 · limpeza de dados", "meta": "sábado", "done": false}, {"id": "2", "label": "Módulo 1 · planilhas", "meta": "dia 28", "done": false}, {"id": "3", "label": "Vocabulário de inglês · lista 6", "meta": "ontem", "done": true}], "notas": [{"id": "0", "label": "Anotar 3 dúvidas do módulo 4", "meta": "hoje", "done": false}, {"id": "1", "label": "Refazer o exercício de gráficos", "meta": "amanhã", "done": false}]}}; }
+  cfg() { return {"tabs": [["cursos", "Cursos"], ["revisoes", "Revisões"], ["agenda", "Agenda"]], "lists": ["cursos", "revisoes", "sessoes"]}; }
   constructor(props) {
     super(props);
     const c = this.cfg();
-    const done = {};
-    Object.keys(c.lists || {}).forEach((k) => c.lists[k].forEach((i) => { if (i.done) done[k + i.id] = true; }));
-    this.state = { tab: c.tabs[0][0], done: done, n: c.n || 0 };
+    const lists = {};
+    (c.lists || []).forEach((n) => { lists[n] = this.load(n, []); });
+    this.state = { tab: c.tabs ? c.tabs[0][0] : '', lists: lists, agua: this.load(this.aguaKey(), 0), energy: 0 };
   }
+  load(k, d) { try { const v = window.localStorage.getItem('rumavi:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  save(k, v) { try { window.localStorage.setItem('rumavi:' + k, JSON.stringify(v)); } catch (e) {} }
+  aguaKey() { const d = new Date(); return 'agua:' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  setList(n, items) { this.save(n, items); this.setState({ lists: Object.assign({}, this.state.lists, { [n]: items }) }); }
   renderVals() {
     const c = this.cfg();
     const s = this.state || {};
-    const tab = s.tab || c.tabs[0][0];
-    const done = s.done || {};
-    const base = 'min-height: 44px; padding: 0 20px; border-radius: 12px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ';
     const out = {};
-    out.tabs = c.tabs.map(([id, label]) => ({
-      label: label,
-      sel: tab === id ? 'true' : 'false',
-      style: base + (tab === id ? 'background: #16283F; color: #FAF5EC; border: 1.5px solid #16283F' : 'background: transparent; color: #16283F; border: 1.5px solid #E7DDCB'),
-      pick: () => this.setState({ tab: id })
-    }));
-    c.tabs.forEach(([id], i) => { out['is' + i] = tab === id; });
-    Object.keys(c.lists || {}).forEach((k) => {
-      const items = c.lists[k].map((t) => {
-        const key = k + t.id;
-        const d = !!done[key];
-        return Object.assign({}, t, { done: d, open: !d, pressed: d ? 'true' : 'false',
-          toggle: () => this.setState({ done: Object.assign({}, this.state.done, { [key]: !d }) }) });
-      });
-      out['l_' + k] = items;
-      out['c_' + k] = items.filter((t) => t.done).length + ' de ' + items.length + (c.countWord ? ' ' + c.countWord : '');
+    const now = new Date();
+    const hoje = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    out.hoje = hoje.charAt(0).toUpperCase() + hoje.slice(1);
+    const hr = now.getHours();
+    out.saudacao = hr < 12 ? 'Bom dia.' : (hr < 18 ? 'Boa tarde.' : 'Boa noite.');
+    if (c.tabs) {
+      const base = 'min-height: 40px; padding: 0 18px; border-radius: 980px; border: 0; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; ';
+      out.tabs = c.tabs.map(([id, label]) => ({
+        label: label,
+        sel: s.tab === id ? 'true' : 'false',
+        style: base + (s.tab === id ? 'background: #FFFFFF; color: #000000; box-shadow: 0 1px 4px rgba(0,0,0,.14)' : 'background: transparent; color: #1D1D1F'),
+        pick: () => this.setState({ tab: id })
+      }));
+      c.tabs.forEach(([id], i) => { out['is' + i] = s.tab === id; });
+    }
+    (c.lists || []).forEach((n) => {
+      const items = (s.lists && s.lists[n]) || [];
+      out['l_' + n] = items.map((t) => ({
+        label: t.label,
+        done: !!t.done, open: !t.done, pressed: t.done ? 'true' : 'false',
+        toggle: () => this.setList(n, (this.state.lists[n] || []).map((x) => x.id === t.id ? Object.assign({}, x, { done: !x.done }) : x)),
+        remove: () => this.setList(n, (this.state.lists[n] || []).filter((x) => x.id !== t.id))
+      }));
+      const feitos = items.filter((t) => t.done).length;
+      out['c_' + n] = items.length ? feitos + ' de ' + items.length : 'vazio';
+      out['e_' + n] = items.length === 0;
+      out['add_' + n] = (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const f = e && (e.currentTarget || e.target);
+        const input = f && f.elements ? f.elements.q : null;
+        const v = input ? String(input.value || '').trim() : '';
+        if (!v) return;
+        input.value = '';
+        this.setList(n, (this.state.lists[n] || []).concat([{ id: String(Date.now()), label: v, done: false }]));
+      };
     });
-    const n = s.n || 0;
-    const max = c.nMax || 0;
-    out.n = n + ' de ' + max;
-    out.inc = () => this.setState({ n: Math.min((this.state.n || 0) + 1, max) });
-    out.dec = () => this.setState({ n: Math.max((this.state.n || 0) - 1, 0) });
-    out.cups = Array.from({ length: max }, (_, i) => ({ style: i < n ? 'height: 40px; border-radius: 10px; background: #6F8F73' : 'height: 40px; border-radius: 10px; border: 2px solid #E7DDCB; box-sizing: border-box' }));
+    // água
+    const max = 8;
+    const agua = s.agua || 0;
+    out.agua = agua + ' de ' + max;
+    const setAgua = (v) => { this.save(this.aguaKey(), v); this.setState({ agua: v }); };
+    out.inc = () => setAgua(Math.min((this.state.agua || 0) + 1, max));
+    out.dec = () => setAgua(Math.max((this.state.agua || 0) - 1, 0));
+    out.cups = Array.from({ length: max }, (_, i) => ({ style: i < agua ? 'height: 40px; border-radius: 10px; background: #0A6CFF; box-shadow: 0 0 10px rgba(10,108,255,.5)' : 'height: 40px; border-radius: 10px; border: 2px solid #D2D2D7; box-sizing: border-box' }));
+    // energia
+    out.energy = ['Baixa', 'Média baixa', 'Média', 'Boa', 'Alta'].map((label, i) => ({
+      label: label,
+      sel: s.energy === i + 1 ? 'true' : 'false',
+      style: 'min-height: 44px; padding: 0 16px; border-radius: 980px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (s.energy === i + 1 ? 'background: #0A6CFF; color: #FFFFFF; border: 1px solid #0A6CFF' : 'background: #FFFFFF; color: #1D1D1F; border: 1px solid #D2D2D7'),
+      pick: () => this.setState({ energy: i + 1 })
+    }));
+    // resumos do painel, lidos do que foi salvo em cada área
+    (c.summaries || []).forEach((m) => {
+      let n = 0;
+      if (m.list === 'agua') { n = this.load(this.aguaKey(), 0); }
+      else {
+        const items = this.load(m.list, []);
+        n = m.mode === 'open' ? items.filter((t) => !t.done).length : items.length;
+      }
+      out[m.key] = n === 0 ? m.zero : (n === 1 ? m.one : m.many.replace('{n}', n));
+      out[m.key + '_n'] = String(n);
+    });
     return out;
   }
 }
