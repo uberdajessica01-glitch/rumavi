@@ -59,7 +59,7 @@ a{color:#5552CC}a:hover{color:#4644B8}
 <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FFFFFF"></rect><path d="M10 12 L18.5 28 L29.5 10.5" fill="none" stroke="#1F2042" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 10.5 H29.5 V17" fill="none" stroke="#5552CC" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <span class="h" style="font-weight: 700; font-size: 19px; letter-spacing: 0.06em; color: #FFFFFF">RUMA<span style="color: #8F8CF0">V</span>I</span>
 </a>
-<a href="Main.dc.html" style="color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none; opacity: .8">rumavi.com.br</a>
+<span style="display: flex; align-items: center; gap: 14px"><span style="color: #FFFFFF; font-size: 13px; font-weight: 600; opacity: .75">{{conta}}</span><a href="/api/sair" style="color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 980px; padding: 6px 14px">Sair</a></span>
 </div>
 </header>
 <div style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
@@ -170,8 +170,8 @@ a{color:#5552CC}a:hover{color:#4644B8}
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { off: 0, q: 0, addingLazer: false, v: 0 }; }
 
-  load(k, d) { try { const v = window.localStorage.getItem('rumavi:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
-  save(k, v) { try { window.localStorage.setItem('rumavi:' + k, JSON.stringify(v)); } catch (e) {} }
+  load(k, d) { try { const v = window.localStorage.getItem((window.__rns || 'rumavi:') + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  save(k, v) { try { window.localStorage.setItem((window.__rns || 'rumavi:') + k, JSON.stringify(v)); } catch (e) {} }
   bump() { this.setState({ v: (this.state.v || 0) + 1 }); }
   key(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   dayOf(off) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + off); return d; }
@@ -205,7 +205,7 @@ class Component extends DCLogic {
   backup() {
     try {
       const data = {};
-      for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k.indexOf('rumavi:') === 0) data[k] = window.localStorage.getItem(k); }
+      for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k.indexOf(window.__rns || 'rumavi:') === 0) data[k] = window.localStorage.getItem(k); }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = 'rumavi-backup-' + this.key(new Date()) + '.json';
@@ -216,7 +216,7 @@ class Component extends DCLogic {
   quotes() { return [["É preciso ter ainda um caos dentro de si para dar à luz uma estrela dançante.", "Friedrich Nietzsche", "Assim falou Zaratustra"], ["Não é que tenhamos pouco tempo, mas desperdiçamos muito.", "Sêneca", "Sobre a brevidade da vida"], ["O que ela quer da gente é coragem.", "Guimarães Rosa", "Grande Sertão: Veredas"], ["Para ser grande, sê inteiro: nada teu exagera ou exclui.", "Fernando Pessoa", "Odes de Ricardo Reis"], ["Liberdade é pouco. O que eu desejo ainda não tem nome.", "Clarice Lispector", "Perto do Coração Selvagem"], ["Você tem poder sobre a sua mente, não sobre os acontecimentos.", "Marco Aurélio", "Meditações"], ["Tudo vale a pena se a alma não é pequena.", "Fernando Pessoa", "Mensagem"]]; }
   renderVals() {
     const s = this.state || {};
-    const out = { backup: () => this.backup() };
+    const out = { backup: () => this.backup(), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '' };
     const off = s.off || 0;
     const d = this.dayOf(off);
     const k = this.key(d);

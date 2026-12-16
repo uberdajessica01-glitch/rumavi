@@ -3,3 +3,6 @@ preview/
 *.zip
 __pycache__/
 .wrangler/
+.dev.vars
+.wrangler/
+node_modules/

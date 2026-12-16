@@ -73,5 +73,7 @@ if __name__ == '__main__':
     os.makedirs(DIST)
     for f in ('icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', '_headers'):
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', f), DIST)
+    os.makedirs(os.path.join(DIST, 'entrar'), exist_ok=True)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'entrar.html'), os.path.join(DIST, 'entrar', 'index.html'))
     for name, route in ROUTES.items():
         print(route, '->', build(name, route))

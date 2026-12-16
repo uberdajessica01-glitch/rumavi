@@ -44,8 +44,8 @@ SESSROW = '''<li class="row" style="min-height: 52px"><span style="flex: 1; min-
 BARS = '''<div class="bars" aria-hidden="true"><sc-for list="{{[[list]]}}" as="b" hint-placeholder-count="7"><div class="bar"><span>{{b.n}}</span><span style="{{b.style}}"></span><span style="{{b.lstyle}}">{{b.dia}}</span></div></sc-for></div>'''
 
 BASE_JS = r'''
-  load(k, d) { try { const v = window.localStorage.getItem('rumavi:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
-  save(k, v) { try { window.localStorage.setItem('rumavi:' + k, JSON.stringify(v)); } catch (e) {} }
+  load(k, d) { try { const v = window.localStorage.getItem((window.__rns || 'rumavi:') + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  save(k, v) { try { window.localStorage.setItem((window.__rns || 'rumavi:') + k, JSON.stringify(v)); } catch (e) {} }
   bump() { this.setState({ v: (this.state.v || 0) + 1 }); }
   key(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   dayOf(off) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + off); return d; }
@@ -79,7 +79,7 @@ BASE_JS = r'''
   backup() {
     try {
       const data = {};
-      for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k.indexOf('rumavi:') === 0) data[k] = window.localStorage.getItem(k); }
+      for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k.indexOf(window.__rns || 'rumavi:') === 0) data[k] = window.localStorage.getItem(k); }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = 'rumavi-backup-' + this.key(new Date()) + '.json';
@@ -207,7 +207,7 @@ DIA_JS = r'''class Component extends DCLogic {
   quotes() { return __QUOTES__; }
   renderVals() {
     const s = this.state || {};
-    const out = { backup: () => this.backup() };
+    const out = { backup: () => this.backup(), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '' };
     const off = s.off || 0;
     const d = this.dayOf(off);
     const k = this.key(d);
@@ -322,7 +322,7 @@ TRAB_JS = r'''class Component extends DCLogic {
 ''' + BASE_JS + r'''
   renderVals() {
     const s = this.state || {};
-    const out = { backup: () => this.backup() };
+    const out = { backup: () => this.backup(), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '' };
     const days = this.week(this.dayOf(0));
     const keys = days.map((d) => this.key(d));
     out.weekLabel = this.weekLabel(days);
@@ -437,7 +437,7 @@ EST_JS = r'''class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state || {};
-    const out = { backup: () => this.backup() };
+    const out = { backup: () => this.backup(), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '' };
     const M = this.modos();
     const days = this.week(this.dayOf(0));
     const keys = days.map((d) => this.key(d));

@@ -1,3 +1,9 @@
+// Conta ativa: a dona usa "rumavi:", a demo usa "rumavi-demo:" (separado e zerado a cada entrada).
+(function () {
+  const m = (document.cookie.match(/(?:^|;\s*)rumavi_modo=(\w+)/) || [])[1];
+  window.__rumaviModo = m || '';
+  window.__rns = m === 'demo' ? 'rumavi-demo:' : 'rumavi:';
+})();
 // Pequeno motor de telas do Rumavi: {{campo}}, <sc-for>, <sc-if> e eventos.
 // A tela é atualizada por comparação (sem recriar tudo), para não perder cliques, foco nem o que foi digitado.
 class DCLogic {

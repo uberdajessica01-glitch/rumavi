@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrar · Rumavi</title>
+<meta name="theme-color" content="#1F2042">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#1F2042;
+background-color:#DCE7F7;background-image:radial-gradient(900px 620px at 88% -8%,rgba(150,196,240,.6),transparent 62%),radial-gradient(760px 640px at -8% 55%,rgba(255,255,255,.75),transparent 60%),radial-gradient(700px 520px at 60% 110%,rgba(170,205,245,.55),transparent 60%);background-attachment:fixed}
+.card{width:100%;max-width:400px;padding:32px 28px;border-radius:26px;background-color:rgba(255,255,255,.34);background-image:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 50px rgba(70,60,160,.16)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#1F2042}
+h1{font-size:30px;letter-spacing:-.025em;margin:24px 0 6px}
+p{margin:0;color:#4A4C74;line-height:1.5}
+label{display:block;font-weight:600;font-size:14px;margin:18px 0 6px}
+input{width:100%;min-height:50px;padding:0 16px;font:inherit;font-size:16px;color:#1F2042;background:#FFFFFF;border:1px solid #D3D3F2;border-radius:14px;outline:none}
+input:focus{border-color:#5552CC;box-shadow:0 0 0 3px rgba(85,82,204,.2)}
+button{width:100%;min-height:52px;margin-top:24px;border:0;border-radius:980px;background:#5552CC;color:#FFFFFF;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(85,82,204,.32)}
+.erro{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(240,140,120,.2);color:#B0402B;font-size:14px;font-weight:600}
+.nota{margin-top:20px;font-size:13px;color:#4A4C74}
+</style>
+</head>
+<body>
+<main class="card">
+<a class="logo" href="/" aria-label="Rumavi, página inicial">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1F2042"></rect><path d="M10 12 L18.5 28 L29.5 10.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 10.5 H29.5 V17" fill="none" stroke="#8F8CF0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-weight:700;font-size:19px;letter-spacing:.06em">RUMA<span style="color:#5552CC">V</span>I</span>
+</a>
+<h1>Entrar</h1>
+<p>Rumo certo, vida inteira.</p>
+<div class="erro" id="erro" role="alert">Usuário ou senha não conferem.</div>
+<form method="post" action="/api/entrar" id="f">
+<label for="usuario">Usuário</label>
+<input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="senha">Senha</label>
+<input id="senha" name="senha" type="password" autocomplete="current-password" inputmode="numeric" required>
+<button type="submit">Entrar</button>
+</form>
+<p class="nota">Seus dados ficam só neste navegador.</p>
+</main>
+<script>
+if (/[?&]erro=1/.test(location.search)) document.getElementById('erro').style.display = 'block';
+document.getElementById('f').addEventListener('submit', function () {
+  // a demo sempre começa zerada
+  if (document.getElementById('usuario').value.trim().replace(/^@/, '').toLowerCase() === 'demo') {
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('rumavi-demo:') === 0) localStorage.removeItem(k); }); } catch (e) {}
+  }
+});
+</script>
+</body>
+</html>
