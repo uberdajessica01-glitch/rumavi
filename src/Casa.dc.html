@@ -58,10 +58,12 @@ a{color:#5552CC}a:hover{color:#4644B8}
 <a href="Casa.dc.html" aria-current="page">Casa <span class="path">/casa</span></a>
 <a href="Habitos.dc.html">Hábitos <span class="path">/habitos</span></a>
 <a href="Metodo.dc.html">Método <span class="path">/metodo</span></a>
+<a href="Historico.dc.html">Histórico <span class="path">/historico</span></a>
 </nav>
 <div class="side-foot" style="margin-top: 20px; padding: 16px 14px 0; border-top: 1px solid #D3D3F2">
-<p class="lbl" style="margin: 0; font-weight: 400; line-height: 1.5">Seus dados ficam só neste navegador.</p>
+<p class="lbl" style="margin: 0; font-weight: 400; line-height: 1.5">{{dadosTxt}}</p>
 <button type="button" class="ghost" onClick="{{backup}}" style="margin-top: 12px; font-size: 14px">Fazer backup</button>
+<label class="ghost" style="margin-top: 8px; font-size: 14px; display: inline-flex; align-items: center; cursor: pointer">Restaurar backup<input type="file" accept="application/json,.json" onChange="{{restore}}" style="display: none"></label>
 </div>
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
@@ -148,7 +150,7 @@ a{color:#5552CC}a:hover{color:#4644B8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  cfg() { return {"tabs": [["rotina", "Rotina"], ["compras", "Compras"], ["manutencao", "Manutenção"]], "lists": ["rotina", "compras", "manutencao"]}; }
+  cfg() { return {"tabs": [["rotina", "Rotina"], ["compras", "Compras"], ["manutencao", "Manutenção"]], "lists": ["rotina", "compras", "manutencao"], "semana": false}; }
   constructor(props) {
     super(props);
     const c = this.cfg();
@@ -159,6 +161,20 @@ class Component extends DCLogic {
   load(k, d) { try { const v = window.localStorage.getItem((window.__rns || 'rumavi:') + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   save(k, v) { try { window.localStorage.setItem((window.__rns || 'rumavi:') + k, JSON.stringify(v)); } catch (e) {} }
   aguaKey() { const d = new Date(); return 'agua:' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  dadosTxt() { const m = window.__rumaviModo; return m === 'dono' ? 'Seus dados ficam salvos na sua conta e aparecem em qualquer aparelho.' : (m === 'demo' ? 'Demonstração. Nada daqui fica guardado.' : 'Seus dados ficam só neste navegador.'); }
+  restore(e) {
+    const f = e && e.target && e.target.files && e.target.files[0];
+    if (!f) return;
+    const ns = window.__rns || 'rumavi:';
+    f.text().then((txt) => {
+      const data = JSON.parse(txt);
+      const ks = Object.keys(data).filter((k) => /^rumavi(-demo)?:/.test(k) && typeof data[k] === 'string');
+      if (!ks.length) { window.alert('Esse arquivo não parece um backup do Rumavi.'); return; }
+      if (!window.confirm('Restaurar ' + ks.length + ' registros deste backup? O que for igual aqui será substituído.')) return;
+      ks.forEach((k) => window.localStorage.setItem(ns + k.replace(/^rumavi(-demo)?:/, ''), data[k]));
+      window.location.reload();
+    }).catch(() => window.alert('Não consegui ler esse arquivo.'));
+  }
   backup() {
     try {
       const data = {};
@@ -176,6 +192,8 @@ class Component extends DCLogic {
     const s = this.state || {};
     const out = {};
     out.backup = () => this.backup();
+    out.restore = (e) => this.restore(e);
+    out.dadosTxt = this.dadosTxt();
     out.conta = window.__rumaviModo === 'demo' ? 'Demonstração' : '';
     const now = new Date();
     const hoje = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -270,6 +288,26 @@ class Component extends DCLogic {
           })
         };
       });
+    }
+    // semana da saúde: sono e exercício vêm do Meu dia
+    if (c.semana) {
+      const t0 = new Date(); t0.setHours(12, 0, 0, 0);
+      const idx = (t0.getDay() + 6) % 7;
+      const nomes = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+      const pad = (n) => String(n).padStart(2, '0');
+      const dias = nomes.map((_, i) => { const d = new Date(t0); d.setDate(t0.getDate() - idx + i); return d; });
+      const reg = dias.map((d) => this.load('dia:' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), {}) || {});
+      const mins = reg.map((r) => r.sono ? r.sono.h * 60 + (r.sono.m || 0) : 0);
+      const ex = reg.map((r) => !!r.exercicio);
+      const barra = (on, h, i) => 'display: block; width: 100%; max-width: 40px; height: ' + h + 'px; border-radius: 10px; background: ' + (on ? (i === idx ? '#5552CC; box-shadow: 0 0 12px rgba(85,82,204,.5)' : '#1F2042') : '#DCDBF3');
+      const lab = (i) => 'white-space: pre-line; line-height: 1.3' + (i === idx ? '; color: #5552CC; font-weight: 600' : '');
+      out.sem_sono = mins.map((m, i) => ({ n: m ? Math.floor(m / 60) + 'h' + (m % 60 ? pad(m % 60) : '') : '', style: barra(!!m, m ? Math.max(12, Math.round(m / 600 * 80)) : 6, i), dia: nomes[i] + '\n' + dias[i].getDate(), lstyle: lab(i) }));
+      const comSono = mins.filter((m) => m);
+      const media = comSono.length ? Math.round(comSono.reduce((a, b) => a + b, 0) / comSono.length) : 0;
+      out.semT_sono = comSono.length ? 'Média de ' + Math.floor(media / 60) + 'h' + (media % 60 ? ' ' + media % 60 + 'min' : '') + ' nas noites registradas. O sono é registrado no Meu dia.' : 'Sem registro de sono nesta semana. O sono é registrado no Meu dia.';
+      out.sem_treino = ex.map((on, i) => ({ n: on ? '✓' : '', style: barra(on, on ? 60 : 6, i), dia: nomes[i] + '\n' + dias[i].getDate(), lstyle: lab(i) }));
+      const nEx = ex.filter((x) => x).length;
+      out.semT_treino = nEx ? nEx + (nEx === 1 ? ' dia' : ' dias') + ' com exercício nesta semana.' : 'Nenhum exercício marcado nesta semana. Marque em Meu dia.';
     }
     // energia
     out.energy = ['Baixa', 'Média baixa', 'Média', 'Boa', 'Alta'].map((label, i) => ({

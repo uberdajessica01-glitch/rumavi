@@ -76,6 +76,20 @@ BASE_JS = r'''
         lstyle: 'white-space: pre-line; line-height: 1.3' + (isHoje ? '; color: #0A6CFF; font-weight: 600' : '') };
     });
   }
+  dadosTxt() { const m = window.__rumaviModo; return m === 'dono' ? 'Seus dados ficam salvos na sua conta e aparecem em qualquer aparelho.' : (m === 'demo' ? 'Demonstração. Nada daqui fica guardado.' : 'Seus dados ficam só neste navegador.'); }
+  restore(e) {
+    const f = e && e.target && e.target.files && e.target.files[0];
+    if (!f) return;
+    const ns = window.__rns || 'rumavi:';
+    f.text().then((txt) => {
+      const data = JSON.parse(txt);
+      const ks = Object.keys(data).filter((k) => /^rumavi(-demo)?:/.test(k) && typeof data[k] === 'string');
+      if (!ks.length) { window.alert('Esse arquivo não parece um backup do Rumavi.'); return; }
+      if (!window.confirm('Restaurar ' + ks.length + ' registros deste backup? O que for igual aqui será substituído.')) return;
+      ks.forEach((k) => window.localStorage.setItem(ns + k.replace(/^rumavi(-demo)?:/, ''), data[k]));
+      window.location.reload();
+    }).catch(() => window.alert('Não consegui ler esse arquivo.'));
+  }
   backup() {
     try {
       const data = {};
@@ -207,7 +221,7 @@ DIA_JS = r'''class Component extends DCLogic {
   quotes() { return __QUOTES__; }
   renderVals() {
     const s = this.state || {};
-    const out = { backup: () => this.backup(), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '' };
+    const out = { backup: () => this.backup(), restore: (e) => this.restore(e), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '', dadosTxt: this.dadosTxt() };
     const off = s.off || 0;
     const d = this.dayOf(off);
     const k = this.key(d);
@@ -322,7 +336,7 @@ TRAB_JS = r'''class Component extends DCLogic {
 ''' + BASE_JS + r'''
   renderVals() {
     const s = this.state || {};
-    const out = { backup: () => this.backup(), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '' };
+    const out = { backup: () => this.backup(), restore: (e) => this.restore(e), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '', dadosTxt: this.dadosTxt() };
     const days = this.week(this.dayOf(0));
     const keys = days.map((d) => this.key(d));
     out.weekLabel = this.weekLabel(days);
@@ -437,7 +451,7 @@ EST_JS = r'''class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state || {};
-    const out = { backup: () => this.backup(), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '' };
+    const out = { backup: () => this.backup(), restore: (e) => this.restore(e), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '', dadosTxt: this.dadosTxt() };
     const M = this.modos();
     const days = this.week(this.dayOf(0));
     const keys = days.map((d) => this.key(d));
@@ -486,10 +500,99 @@ EST_JS = r'''class Component extends DCLogic {
   }
 }'''
 
+
+# ======================= HISTÓRICO =======================
+hist_top = head_row(
+    """<div style="display: inline-flex; align-items: center; gap: 4px; background: #F5F5F7; border-radius: 980px; padding: 4px">
+<button type="button" class="icon" onClick="{{prev}}" aria-label="Semana anterior" style="width: 36px; height: 36px">‹</button>
+<span style="font-size: 14px; font-weight: 500; padding: 0 6px">{{weekLabel}}</span>
+<button type="button" class="icon" onClick="{{next}}" aria-label="Semana seguinte" style="{{nextStyle}}">›</button>
+</div>
+<h1 class="h" style="font-weight: 700; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; margin-top: 12px">Histórico</h1>""",
+    """<span class="stat"><b>{{hTarefas}}</b>{{lTarefas}}</span><span class="stat"><b>{{hEstudo}}</b>de estudo</span><span class="stat"><b>{{hEx}}</b>{{lEx}}</span>""")
+
+HROW = """<li class="row" style="min-height: 56px; flex-wrap: wrap; gap: 6px 14px; padding: 10px 0">
+<span style="flex: 1 1 120px; font-weight: 600">{{d.nome}}</span>
+<span class="lbl" style="flex: none">{{d.reg}}</span>
+<span class="lbl" style="flex: none">{{d.sono}}</span>
+<span class="lbl" style="flex: none">{{d.ex}}</span>
+<span class="lbl" style="flex: none">{{d.est}}</span>
+<span class="lbl" style="flex: none">{{d.tar}}</span>
+</li>"""
+
+dias_card = card('Dia a dia', '<ul style="list-style: none; margin: 10px 0 0; padding: 0"><sc-for list="{{dias}}" as="d" hint-placeholder-count="7">' + HROW + '</sc-for></ul>')
+estudo_card = card('Estudo por dia', BARS.replace('[[list]]', 'bars'))
+meds_card = card('Medicamentos', """<sc-if value="{{noMeds}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhum medicamento cadastrado na Saúde.</p></sc-if>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0"><sc-for list="{{meds}}" as="m" hint-placeholder-count="0"><li class="row" style="min-height: 52px; gap: 12px">
+<span style="flex: 1; min-width: 0; overflow-wrap: anywhere">{{m.label}}</span>
+<span style="display: flex; gap: 4px" aria-hidden="true"><sc-for list="{{m.dots}}" as="o" hint-placeholder-count="7"><span style="{{o.style}}"></span></sc-for></span>
+<span style="font-weight: 600; min-width: 64px; text-align: right">{{m.n}}</span></li></sc-for></ul>""")
+notas_card = card('Notas da semana', """<sc-if value="{{noNotas}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhuma nota nesta semana.</p></sc-if>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0"><sc-for list="{{notas}}" as="n" hint-placeholder-count="0"><li style="border-top: 1px solid #D2D2D7; padding: 12px 0"><p class="lbl" style="margin: 0">{{n.dia}}</p><p style="margin: 4px 0 0; white-space: pre-line">{{n.txt}}</p></li></sc-for></ul>""")
+
+hist_main = '\n'.join([hist_top, two_cols(dias_card + notas_card, estudo_card + meds_card, '2 1 460px', '1 1 300px')])
+
+HIST_JS = r"""class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { off: 0, v: 0 }; }
+""" + BASE_JS + r"""
+  renderVals() {
+    const s = this.state || {};
+    const out = { backup: () => this.backup(), restore: (e) => this.restore(e), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '', dadosTxt: this.dadosTxt() };
+    const days = this.week(this.dayOf(7 * (s.off || 0)));
+    const keys = days.map((d) => this.key(d));
+    const hoje = this.key(this.dayOf(0));
+    out.weekLabel = this.weekLabel(days);
+    out.prev = () => this.setState({ off: (s.off || 0) - 1 });
+    out.next = () => { if ((s.off || 0) < 0) this.setState({ off: s.off + 1 }); };
+    out.nextStyle = 'width: 36px; height: 36px' + ((s.off || 0) >= 0 ? '; opacity: .3; cursor: default' : '');
+    const tarefas = this.tasks(), estudos = this.sessions();
+    const nomes = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+    let totT = 0, totE = 0, totX = 0;
+    const porDia = [];
+    out.notas = [];
+    out.dias = days.map((d, i) => {
+      const k = keys[i];
+      const dia = Object.assign({ refeicoes: {}, sono: null, lazer: [], exercicio: false, nota: '' }, this.load('dia:' + k, {}));
+      const meals = Object.keys(dia.refeicoes || {}).filter((x) => dia.refeicoes[x]).length;
+      const reg = meals + (dia.sono ? 1 : 0) + ((dia.lazer || []).length ? 1 : 0) + (dia.exercicio ? 1 : 0) + (dia.nota && dia.nota.trim() ? 1 : 0);
+      const min = estudos.filter((x) => x.date === k).reduce((a, x) => a + (x.min || 0), 0);
+      const tar = tarefas.filter((x) => x.done && (x.doneAt || x.date) === k).length;
+      totT += tar; totE += min; if (dia.exercicio) totX++;
+      porDia.push(min);
+      if (dia.nota && dia.nota.trim()) out.notas.push({ dia: nomes[i] + ', ' + d.getDate(), txt: dia.nota.trim() });
+      const futuro = k > hoje;
+      const nome = nomes[i] + ', ' + d.getDate() + (k === hoje ? ' · hoje' : '');
+      if (futuro) return { nome: nome, reg: 'ainda não chegou', sono: '', ex: '', est: '', tar: '' };
+      return { nome: nome,
+        reg: reg + ' de 8 registros',
+        sono: dia.sono ? 'Sono ' + dia.sono.h + 'h' + (dia.sono.m ? String(dia.sono.m).padStart(2, '0') : '') : 'Sono sem registro',
+        ex: dia.exercicio ? 'Exercício feito' : 'Sem exercício',
+        est: 'Estudo ' + this.fmtMin(min),
+        tar: this.plural(tar, '1 tarefa feita', '{n} tarefas feitas', '0 tarefas') };
+    });
+    out.noNotas = out.notas.length === 0;
+    out.hTarefas = String(totT); out.lTarefas = totT === 1 ? 'tarefa concluída' : 'tarefas concluídas';
+    out.hEstudo = this.fmtMin(totE);
+    out.hEx = String(totX); out.lEx = totX === 1 ? 'dia com exercício' : 'dias com exercício';
+    out.bars = this.barsFor(days, porDia, (v) => v ? this.fmtMin(v) : '0');
+    const seg = days[0];
+    const marks = this.load('meds:' + seg.getFullYear() + '-' + (seg.getMonth() + 1) + '-' + seg.getDate(), {});
+    const meds = this.load('medicamentos', []);
+    out.noMeds = meds.length === 0;
+    out.meds = meds.map((m) => {
+      const got = marks[m.id] || [];
+      return { label: m.label, n: got.length + ' de 7',
+        dots: [0, 1, 2, 3, 4, 5, 6].map((i) => ({ style: 'width: 10px; height: 10px; border-radius: 50%; background: ' + (got.indexOf(i) >= 0 ? '#0A6CFF' : '#D2D2D7') })) };
+    });
+    return out;
+  }
+}"""
+
 PAGES = [
     ('Painel.dc.html', 'Meu dia', dia_main, DIA_JS, 1700),
     ('Trabalho.dc.html', 'Trabalho', trab_main, TRAB_JS, 1100),
     ('Estudo.dc.html', 'Estudos', est_main, EST_JS, 1250),
+    ('Historico.dc.html', 'Histórico', hist_main, HIST_JS, 1100),
 ]
 
 if __name__ == '__main__':

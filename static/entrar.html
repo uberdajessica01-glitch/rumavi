@@ -23,6 +23,7 @@ input{width:100%;min-height:50px;padding:0 16px;font:inherit;font-size:16px;colo
 input:focus{border-color:#5552CC;box-shadow:0 0 0 3px rgba(85,82,204,.2)}
 button{width:100%;min-height:52px;margin-top:24px;border:0;border-radius:980px;background:#5552CC;color:#FFFFFF;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(85,82,204,.32)}
 .erro{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(240,140,120,.2);color:#B0402B;font-size:14px;font-weight:600}
+.sec{margin-top:12px;background:rgba(255,255,255,.6);color:#1F2042;border:1px solid #D3D3F2;box-shadow:none}
 .nota{margin-top:20px;font-size:13px;color:#4A4C74}
 </style>
 </head>
@@ -35,6 +36,7 @@ button{width:100%;min-height:52px;margin-top:24px;border:0;border-radius:980px;b
 <h1>Entrar</h1>
 <p>Rumo certo, vida inteira.</p>
 <div class="erro" id="erro" role="alert">Usuário ou senha não conferem.</div>
+<div class="erro" id="erro2" role="alert">Muitas tentativas. Espere 15 minutos e tente de novo.</div>
 <form method="post" action="/api/entrar" id="f">
 <label for="usuario">Usuário</label>
 <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
@@ -42,15 +44,19 @@ button{width:100%;min-height:52px;margin-top:24px;border:0;border-radius:980px;b
 <input id="senha" name="senha" type="password" autocomplete="current-password" inputmode="numeric" required>
 <button type="submit">Entrar</button>
 </form>
-<p class="nota">Seus dados ficam só neste navegador.</p>
+<button type="button" id="demo" class="sec">Ver demonstração</button>
+<p class="nota">Quer só conhecer? Toque em Ver demonstração. Tudo começa zerado.</p>
 </main>
 <script>
 if (/[?&]erro=1/.test(location.search)) document.getElementById('erro').style.display = 'block';
+if (/[?&]erro=2/.test(location.search)) document.getElementById('erro2').style.display = 'block';
+function limparDemo() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('rumavi-demo:') === 0) localStorage.removeItem(k); }); } catch (e) {} }
+function entrarDemo() { limparDemo(); document.getElementById('usuario').value = 'demo'; document.getElementById('senha').value = '123456789'; document.getElementById('f').submit(); }
+document.getElementById('demo').addEventListener('click', entrarDemo);
+if (/[?&]demo=1/.test(location.search)) entrarDemo();
 document.getElementById('f').addEventListener('submit', function () {
   // a demo sempre começa zerada
-  if (document.getElementById('usuario').value.trim().replace(/^@/, '').toLowerCase() === 'demo') {
-    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('rumavi-demo:') === 0) localStorage.removeItem(k); }); } catch (e) {}
-  }
+  if (document.getElementById('usuario').value.trim().replace(/^@/, '').toLowerCase() === 'demo') limparDemo();
 });
 </script>
 </body>

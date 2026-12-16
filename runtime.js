@@ -4,6 +4,69 @@
   window.__rumaviModo = m || '';
   window.__rns = m === 'demo' ? 'rumavi-demo:' : 'rumavi:';
 })();
+// Sincronização da conta da dona: o navegador continua sendo o lugar de trabalho,
+// e cada mudança vai para a nuvem (Cloudflare). Ao abrir, puxa o que for mais novo.
+(function () {
+  if (window.__rumaviModo !== 'dono' || !window.fetch) return;
+  const NS = 'rumavi:', META = 'rumavi-meta:t';
+  const ls = window.localStorage;
+  const origSet = Storage.prototype.setItem, origDel = Storage.prototype.removeItem;
+  let meta = {};
+  try { meta = JSON.parse(ls.getItem(META) || '{}'); } catch (e) {}
+  const saveMeta = () => origSet.call(ls, META, JSON.stringify(meta));
+  const pending = {};
+  let timer = null;
+  const entry = (k) => ({ v: ls.getItem(k), t: meta[k] || 1 });
+  function push(keep) {
+    clearTimeout(timer); timer = null;
+    const ks = Object.keys(pending);
+    if (!ks.length) return;
+    const body = {};
+    ks.forEach((k) => { body[k] = entry(k); delete pending[k]; });
+    fetch('/api/dados', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: !!keep, credentials: 'same-origin' })
+      .then((r) => { if (!r.ok) throw 0; })
+      .catch(() => { ks.forEach((k) => { pending[k] = true; }); });
+  }
+  const later = () => { if (!timer) timer = setTimeout(push, 800); };
+  Storage.prototype.setItem = function (k, v) {
+    origSet.call(this, k, v);
+    if (this === ls && String(k).indexOf(NS) === 0) { meta[k] = Date.now(); saveMeta(); pending[k] = true; later(); }
+  };
+  Storage.prototype.removeItem = function (k) {
+    origDel.call(this, k);
+    if (this === ls && String(k).indexOf(NS) === 0) { meta[k] = Date.now(); saveMeta(); pending[k] = true; later(); }
+  };
+  function pull() {
+    return fetch('/api/dados', { credentials: 'same-origin', cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((srv) => {
+      if (!srv) return false;
+      let mudou = false;
+      Object.keys(srv).forEach((k) => {
+        if (k.indexOf(NS) !== 0) return;
+        const e = srv[k];
+        if ((e.t || 0) > (meta[k] || 0)) {
+          if (e.v == null) origDel.call(ls, k); else origSet.call(ls, k, e.v);
+          meta[k] = e.t; mudou = true;
+        }
+      });
+      for (let i = 0; i < ls.length; i++) {
+        const k = ls.key(i);
+        if (k.indexOf(NS) !== 0) continue;
+        if (!meta[k]) meta[k] = 1;
+        if (!srv[k] || (srv[k].t || 0) < meta[k]) pending[k] = true;
+      }
+      saveMeta();
+      if (Object.keys(pending).length) later();
+      return mudou;
+    }).catch(() => false);
+  }
+  window.__rvReady = Promise.race([pull(), new Promise((r) => setTimeout(r, 2500))]);
+  window.addEventListener('pagehide', () => push(true));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { push(true); return; }
+    const ativo = document.activeElement;
+    pull().then((mudou) => { if (mudou && !(ativo && /INPUT|TEXTAREA/.test(ativo.tagName))) location.reload(); });
+  });
+})();
 // Pequeno motor de telas do Rumavi: {{campo}}, <sc-for>, <sc-if> e eventos.
 // A tela é atualizada por comparação (sem recriar tudo), para não perder cliques, foco nem o que foi digitado.
 class DCLogic {
@@ -106,6 +169,10 @@ function dcPatchChildren(parent, next) {
 }
 
 function mountDC(Comp) {
+  (window.__rvReady || Promise.resolve()).then(() => mountNow(Comp));
+}
+
+function mountNow(Comp) {
   const app = document.getElementById('app');
   const tpl = document.getElementById('tpl').content;
   const comp = new Comp({});

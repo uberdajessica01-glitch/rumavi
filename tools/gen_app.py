@@ -14,7 +14,7 @@ SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sa
 NAV = [('Painel.dc.html', 'Meu dia', ''), ('Trabalho.dc.html', 'Trabalho', '/trabalho'),
        ('Financas.dc.html', 'Finanças', '/financas'), ('Estudo.dc.html', 'Estudo', '/estudo'),
        ('Saude.dc.html', 'Saúde', '/saude'), ('Casa.dc.html', 'Casa', '/casa'),
-       ('Habitos.dc.html', 'Hábitos', '/habitos'), ('Metodo.dc.html', 'Método', '/metodo')]
+       ('Habitos.dc.html', 'Hábitos', '/habitos'), ('Metodo.dc.html', 'Método', '/metodo'), ('Historico.dc.html', 'Histórico', '/historico')]
 
 CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
 XICON = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>'
@@ -78,6 +78,15 @@ def week_empty(title, text):
 <div class="lbl" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; text-align: center; margin-top: 6px">{lab}</div>
 <p class="empty">{text}</p>
 </section>'''
+
+
+def semana_card(name, title):
+    return f"""<section class="card">
+<h2 class="h" style="font-weight: 700; font-size: 21px">{title}</h2>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 110px; margin-top: 16px"><sc-for list="{{{{sem_{name}}}}}" as="b" hint-placeholder-count="7"><div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%"><span class="lbl" style="font-size: 12px">{{{{b.n}}}}</span><span style="{{{{b.style}}}}"></span></div></sc-for></div>
+<div class="lbl" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; text-align: center; margin-top: 6px"><sc-for list="{{{{sem_{name}}}}}" as="b" hint-placeholder-count="7"><span style="{{{{b.lstyle}}}}">{{{{b.dia}}}}</span></sc-for></div>
+<p class="empty">{{{{semT_{name}}}}}</p>
+</section>"""
 
 
 def grid(*cards, min_w=320):
@@ -182,8 +191,9 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 [[nav]]
 </nav>
 <div class="side-foot" style="margin-top: 20px; padding: 16px 14px 0; border-top: 1px solid #D2D2D7">
-<p class="lbl" style="margin: 0; font-weight: 400; line-height: 1.5">Seus dados ficam só neste navegador.</p>
+<p class="lbl" style="margin: 0; font-weight: 400; line-height: 1.5">{{dadosTxt}}</p>
 <button type="button" class="ghost" onClick="{{backup}}" style="margin-top: 12px; font-size: 14px">Fazer backup</button>
+<label class="ghost" style="margin-top: 8px; font-size: 14px; display: inline-flex; align-items: center; cursor: pointer">Restaurar backup<input type="file" accept="application/json,.json" onChange="{{restore}}" style="display: none"></label>
 </div>
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
@@ -211,6 +221,20 @@ LOGIC = r'''class Component extends DCLogic {
   load(k, d) { try { const v = window.localStorage.getItem((window.__rns || 'rumavi:') + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   save(k, v) { try { window.localStorage.setItem((window.__rns || 'rumavi:') + k, JSON.stringify(v)); } catch (e) {} }
   aguaKey() { const d = new Date(); return 'agua:' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  dadosTxt() { const m = window.__rumaviModo; return m === 'dono' ? 'Seus dados ficam salvos na sua conta e aparecem em qualquer aparelho.' : (m === 'demo' ? 'Demonstração. Nada daqui fica guardado.' : 'Seus dados ficam só neste navegador.'); }
+  restore(e) {
+    const f = e && e.target && e.target.files && e.target.files[0];
+    if (!f) return;
+    const ns = window.__rns || 'rumavi:';
+    f.text().then((txt) => {
+      const data = JSON.parse(txt);
+      const ks = Object.keys(data).filter((k) => /^rumavi(-demo)?:/.test(k) && typeof data[k] === 'string');
+      if (!ks.length) { window.alert('Esse arquivo não parece um backup do Rumavi.'); return; }
+      if (!window.confirm('Restaurar ' + ks.length + ' registros deste backup? O que for igual aqui será substituído.')) return;
+      ks.forEach((k) => window.localStorage.setItem(ns + k.replace(/^rumavi(-demo)?:/, ''), data[k]));
+      window.location.reload();
+    }).catch(() => window.alert('Não consegui ler esse arquivo.'));
+  }
   backup() {
     try {
       const data = {};
@@ -228,6 +252,8 @@ LOGIC = r'''class Component extends DCLogic {
     const s = this.state || {};
     const out = {};
     out.backup = () => this.backup();
+    out.restore = (e) => this.restore(e);
+    out.dadosTxt = this.dadosTxt();
     out.conta = window.__rumaviModo === 'demo' ? 'Demonstração' : '';
     const now = new Date();
     const hoje = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -323,6 +349,26 @@ LOGIC = r'''class Component extends DCLogic {
         };
       });
     }
+    // semana da saúde: sono e exercício vêm do Meu dia
+    if (c.semana) {
+      const t0 = new Date(); t0.setHours(12, 0, 0, 0);
+      const idx = (t0.getDay() + 6) % 7;
+      const nomes = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+      const pad = (n) => String(n).padStart(2, '0');
+      const dias = nomes.map((_, i) => { const d = new Date(t0); d.setDate(t0.getDate() - idx + i); return d; });
+      const reg = dias.map((d) => this.load('dia:' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), {}) || {});
+      const mins = reg.map((r) => r.sono ? r.sono.h * 60 + (r.sono.m || 0) : 0);
+      const ex = reg.map((r) => !!r.exercicio);
+      const barra = (on, h, i) => 'display: block; width: 100%; max-width: 40px; height: ' + h + 'px; border-radius: 10px; background: ' + (on ? (i === idx ? '#0A6CFF; box-shadow: 0 0 12px rgba(10,108,255,.5)' : '#1D1D1F') : '#E3E3E8');
+      const lab = (i) => 'white-space: pre-line; line-height: 1.3' + (i === idx ? '; color: #0A6CFF; font-weight: 600' : '');
+      out.sem_sono = mins.map((m, i) => ({ n: m ? Math.floor(m / 60) + 'h' + (m % 60 ? pad(m % 60) : '') : '', style: barra(!!m, m ? Math.max(12, Math.round(m / 600 * 80)) : 6, i), dia: nomes[i] + '\n' + dias[i].getDate(), lstyle: lab(i) }));
+      const comSono = mins.filter((m) => m);
+      const media = comSono.length ? Math.round(comSono.reduce((a, b) => a + b, 0) / comSono.length) : 0;
+      out.semT_sono = comSono.length ? 'Média de ' + Math.floor(media / 60) + 'h' + (media % 60 ? ' ' + media % 60 + 'min' : '') + ' nas noites registradas. O sono é registrado no Meu dia.' : 'Sem registro de sono nesta semana. O sono é registrado no Meu dia.';
+      out.sem_treino = ex.map((on, i) => ({ n: on ? '✓' : '', style: barra(on, on ? 60 : 6, i), dia: nomes[i] + '\n' + dias[i].getDate(), lstyle: lab(i) }));
+      const nEx = ex.filter((x) => x).length;
+      out.semT_treino = nEx ? nEx + (nEx === 1 ? ' dia' : ' dias') + ' com exercício nesta semana.' : 'Nenhum exercício marcado nesta semana. Marque em Meu dia.';
+    }
     // energia
     out.energy = ['Baixa', 'Média baixa', 'Média', 'Boa', 'Alta'].map((label, i) => ({
       label: label,
@@ -383,9 +429,9 @@ def page(file, title, main, cfg, h):
 PAGES = []
 
 
-def area(file, name, h1, sub, right, tabs, panels, lists, h):
+def area(file, name, h1, sub, right, tabs, panels, lists, h, semana=False):
     main = heading(name, h1, sub, right) + '\n' + tabs_block(name, panels)
-    cfg = dict(tabs=tabs, lists=lists)
+    cfg = dict(tabs=tabs, lists=lists, semana=semana)
     PAGES.append((file, name, page(file, name, main, cfg, h), h))
 
 
@@ -464,9 +510,9 @@ area('Estudo.dc.html', 'Estudo', 'Estudo', 'Cursos, revisões e horas de estudo.
 area('Saude.dc.html', 'Saúde', 'Saúde', 'Água, medicamentos, movimento e consultas. Eu acompanho, você decide o ritmo.', '',
      [['hoje', 'Hoje'], ['semana', 'Semana'], ['consultas', 'Consultas']],
      [col(MEDS, grid(AGUA, lista('movimento', 'Movimento', 'Ex.: caminhada de 30 min', 'Nada planejado hoje. Pode ser só uma caminhada.'))),
-      grid(week_empty('Sono da semana', 'Sem registro de sono ainda.'), week_empty('Treinos', 'Nenhum treino registrado nesta semana.')),
+      grid(semana_card('sono', 'Sono da semana'), semana_card('treino', 'Exercício na semana')),
       grid(lista('consultas', 'Consultas e exames', 'Ex.: dentista, dia 22 às 10h', 'Nenhuma consulta marcada.'))],
-     ['medicamentos', 'movimento', 'consultas'], 1250)
+     ['medicamentos', 'movimento', 'consultas'], 1250, semana=True)
 
 area('Casa.dc.html', 'Casa', 'Casa', 'Tarefas da casa, lista de compras e o que precisa de conserto.', '',
      [['rotina', 'Rotina'], ['compras', 'Compras'], ['manutencao', 'Manutenção']],
@@ -486,7 +532,7 @@ area('Habitos.dc.html', 'Hábitos', 'Hábitos', 'Poucos hábitos, acompanhados d
 
 if __name__ == '__main__':
     for file, name, html, h in PAGES:
-        if file in ('Painel.dc.html', 'Trabalho.dc.html', 'Estudo.dc.html'):
+        if file in ('Painel.dc.html', 'Trabalho.dc.html', 'Estudo.dc.html', 'Historico.dc.html'):
             continue  # feitas por tools/gen_orbita.py
         from palette_orbita import apply as _pal
         open(os.path.join(OUT, file), 'w', encoding='utf-8').write(_pal(html))

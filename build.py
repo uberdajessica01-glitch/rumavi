@@ -17,6 +17,7 @@ ROUTES = {
     'Casa.dc.html': '/casa',
     'Habitos.dc.html': '/habitos',
     'Metodo.dc.html': '/metodo',
+    'Historico.dc.html': '/historico',
 }
 
 RUNTIME = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runtime.js')).read()
