@@ -20,6 +20,7 @@ ROUTES = {
     'Historico.dc.html': '/historico',
 }
 
+TEMA_JS = "<script>(function(){var t;try{t=localStorage.getItem('rumavi-tema')}catch(e){}if(t!=='claro'&&t!=='escuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';var h=document.documentElement;h.dataset.tema=t;if(t==='escuro'){h.style.background='#111A31';h.style.colorScheme='dark';var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0B1226'}})()</script>"
 RUNTIME = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runtime.js')).read()
 
 
@@ -48,6 +49,7 @@ def build(name, route):
 <title>{title}</title>
 <meta name="theme-color" content="#1F2042">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+{TEMA_JS}
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">

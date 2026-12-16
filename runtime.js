@@ -79,6 +79,41 @@ class DCLogic {
   forceUpdate() { if (this._render) this._render(); }
 }
 
+// Modo escuro: as cores claras viram as escuras na hora de desenhar a tela.
+const RV_ESCURO = document.documentElement.dataset.tema === 'escuro';
+const RV_BG = { '#FFFFFF': 'rgba(255,255,255,.08)', '#DCE7F7': '#111A31', '#E2E1F6': '#111A31', '#1F2042': '#2E3A66', '#5552CC': '#5A57D6',
+  '#ECEBFC': 'rgba(163,161,255,.18)', '#E4E3F7': 'rgba(255,255,255,.08)', '#DCDBF3': 'rgba(255,255,255,.1)', '#D3D3F2': 'rgba(255,255,255,.14)', '#A9A8D0': 'rgba(255,255,255,.25)',
+  'RGBA(255,255,255,.34)': 'rgba(22,34,70,.55)', 'RGBA(255,255,255,.6)': 'rgba(255,255,255,.08)', 'RGBA(255,255,255,.14)': 'rgba(255,255,255,.02)', 'RGBA(255,255,255,.55)': 'rgba(255,255,255,.06)',
+  'RGBA(255,255,255,.75)': 'rgba(80,110,210,.16)', 'RGBA(150,196,240,.6)': 'rgba(60,100,200,.35)', 'RGBA(170,205,245,.55)': 'rgba(50,80,170,.3)', 'RGBA(255,255,255,.5)': 'rgba(255,255,255,.07)',
+  'RGBA(255,255,255,.82)': 'rgba(24,34,66,.9)', 'RGBA(255,255,255,.35)': 'rgba(255,255,255,.12)' };
+const RV_FG = { '#1F2042': '#EEF1FC', '#4A4C74': '#AEB9DA', '#7C7EA3': '#8892B8', '#5552CC': '#A9B2FF', '#4644B8': '#C3CAFF', '#A9A8D0': '#6E7AA6', '#B0402B': '#FFAA9A',
+  '#2F3068': '#D5DBF5', '#D3D3F2': 'rgba(255,255,255,.25)' };
+const RV_LN = { '#D3D3F2': 'rgba(255,255,255,.12)', '#A9A8D0': 'rgba(255,255,255,.3)', '#DCDBF3': 'rgba(255,255,255,.1)', '#FFFFFF': 'rgba(255,255,255,.12)', '#E4E3F7': 'rgba(255,255,255,.1)',
+  '#1F2042': 'rgba(255,255,255,.7)', 'RGBA(255,255,255,.8)': 'rgba(255,255,255,.09)', 'RGBA(255,255,255,.95)': 'rgba(255,255,255,.07)', 'RGBA(255,255,255,.85)': 'rgba(255,255,255,.08)',
+  'RGBA(255,255,255,.9)': 'rgba(255,255,255,.1)' };
+function rvDecl(prop, val) {
+  prop = prop.trim().toLowerCase();
+  let map;
+  if (prop === 'color' || prop === 'fill' || prop === 'stroke' || prop === 'caret-color') map = RV_FG;
+  else if (prop.indexOf('background') === 0) map = RV_BG;
+  else if (prop.indexOf('border') === 0 || prop === 'outline' || prop === 'box-shadow') map = RV_LN;
+  else return val;
+  return val.replace(/#[0-9a-fA-F]{6}\b|rgba\([^)]*\)/g, (c) => {
+    const k = c.replace(/\s+/g, '').toUpperCase();
+    if (map[k]) return map[k];
+    if (map === RV_LN && (k.indexOf('RGBA(70,60,160,') === 0 || k.indexOf('RGBA(40,50,120,') === 0)) return 'rgba(2,6,22,.45)';
+    return c;
+  });
+}
+function rvCss(txt) { return RV_ESCURO ? txt.replace(/([a-zA-Z-]+)(\s*:\s*)([^;{}]+)/g, (m, p, sp, v) => p + sp + rvDecl(p, v)) : txt; }
+window.rvCss = rvCss;
+if (RV_ESCURO) document.querySelectorAll('style').forEach((st) => { st.textContent = rvCss(st.textContent); });
+document.addEventListener('click', (e) => {
+  if (!e.target.closest || !e.target.closest('[data-tema-btn]')) return;
+  try { window.localStorage.setItem('rumavi-tema', RV_ESCURO ? 'claro' : 'escuro'); } catch (err) {}
+  window.location.reload();
+});
+
 function dcLookup(path, scope) {
   path = path.trim();
   if (path === 'true') return true;
@@ -102,7 +137,7 @@ function dcListen(el) {
   });
 }
 
-function dcProcess(node, scope) {
+function dcProcess(node, scope, semTema) {
   const out = [];
   for (const child of Array.from(node.childNodes)) {
     if (child.nodeType === 3) {
@@ -116,19 +151,20 @@ function dcProcess(node, scope) {
       const list = m ? dcLookup(m[1], scope) : null;
       const as = child.getAttribute('as') || 'item';
       (list || []).forEach((item, i) => {
-        out.push(...dcProcess(child, Object.assign({}, scope, { [as]: item, $index: i })));
+        out.push(...dcProcess(child, Object.assign({}, scope, { [as]: item, $index: i }), semTema));
       });
       continue;
     }
     if (tag === 'sc-if') {
       const m = /^\{\{(.+)\}\}$/.exec((child.getAttribute('value') || '').trim());
-      if (m && dcLookup(m[1], scope)) out.push(...dcProcess(child, scope));
+      if (m && dcLookup(m[1], scope)) out.push(...dcProcess(child, scope, semTema));
       continue;
     }
     const el = child.namespaceURI === 'http://www.w3.org/2000/svg'
       ? document.createElementNS(child.namespaceURI, child.tagName)
       : document.createElement(child.tagName);
     el.__h = {};
+    const pular = semTema || (tag === 'header' && /background:\s*#1F2042/i.test(child.getAttribute('style') || '')) || (tag === 'svg' && !!child.querySelector('rect'));
     for (const a of Array.from(child.attributes)) {
       if (a.name.startsWith('hint-')) continue;
       const whole = /^\{\{([^}]+)\}\}$/.exec(a.value.trim());
@@ -137,10 +173,15 @@ function dcProcess(node, scope) {
         if (typeof fn === 'function') el.__h[a.name.slice(2)] = fn;
         continue;
       }
-      el.setAttribute(a.name, a.value.includes('{{') ? dcInterp(a.value, scope) : a.value);
+      let v = a.value.includes('{{') ? dcInterp(a.value, scope) : a.value;
+      if (RV_ESCURO && !pular) {
+        if (a.name === 'style') v = rvCss(v);
+        else if (a.name === 'fill' || a.name === 'stroke') v = rvDecl(a.name, v);
+      }
+      el.setAttribute(a.name, v);
     }
     dcListen(el);
-    for (const c of dcProcess(child, scope)) el.appendChild(c);
+    for (const c of dcProcess(child, scope, pular)) el.appendChild(c);
     out.push(el);
   }
   return out;

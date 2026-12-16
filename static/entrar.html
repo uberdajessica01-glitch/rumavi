@@ -6,6 +6,7 @@
 <title>Entrar · Rumavi</title>
 <meta name="theme-color" content="#1F2042">
 <meta name="robots" content="noindex">
+<script>(function(){var t;try{t=localStorage.getItem('rumavi-tema')}catch(e){}if(t!=='claro'&&t!=='escuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';document.documentElement.dataset.tema=t;if(t==='escuro'){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0B1226'}})()</script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -30,6 +31,17 @@ button{width:100%;min-height:52px;margin-top:24px;border:0;border-radius:980px;b
 .erro{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(240,140,120,.2);color:#B0402B;font-size:14px;font-weight:600}
 .sec{margin-top:12px;background:rgba(255,255,255,.6);color:#1F2042;border:1px solid #D3D3F2;box-shadow:none}
 .nota{margin-top:20px;font-size:13px;color:#4A4C74}
+html[data-tema=escuro]{color-scheme:dark}
+html[data-tema=escuro] body{color:#EEF1FC;background-color:#111A31;background-image:radial-gradient(900px 620px at 88% -8%,rgba(60,100,200,.35),transparent 62%),radial-gradient(760px 640px at -8% 55%,rgba(80,110,210,.16),transparent 60%),radial-gradient(700px 520px at 60% 110%,rgba(50,80,170,.3),transparent 60%)}
+html[data-tema=escuro] .card{background-color:rgba(22,34,70,.55);background-image:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px rgba(2,6,22,.45)}
+html[data-tema=escuro] .logo{color:#EEF1FC}
+html[data-tema=escuro] p,html[data-tema=escuro] .nota{color:#AEB9DA}
+html[data-tema=escuro] input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#EEF1FC}
+html[data-tema=escuro] .sec{background:rgba(255,255,255,.07);color:#EEF1FC;border-color:rgba(255,255,255,.14)}
+html[data-tema=escuro] button{background-color:#5A57D6}
+html[data-tema=escuro] .sec{background-color:rgba(255,255,255,.07)}
+html[data-tema=escuro] .nota a{color:#A9B2FF !important}
+html[data-tema=escuro] .logo rect{fill:#2E3A66}
 </style>
 </head>
 <body>

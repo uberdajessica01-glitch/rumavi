@@ -31,7 +31,7 @@
   function mostrar(forcar) {
     if (document.getElementById('rv-instalar')) return;
     if (!forcar) { try { var f = Number(localStorage.getItem(FECHADO)); if (f && Date.now() - f < 5 * 864e5) return; } catch (e) {} }
-    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var st = document.createElement('style'); st.textContent = window.rvCss ? window.rvCss(css) : css; document.head.appendChild(st);
     var b = document.createElement('div'); b.id = 'rv-instalar'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Baixar o Rumavi no celular');
     b.innerHTML = '<div class="t"><img src="/icon-192.png" alt="" width="44" height="44" style="border-radius:11px;flex:none"><div style="flex:1;min-width:0"><b>Baixe o Rumavi no celular</b><small>Abre como app, direto da tela de início.</small></div>' +
       '<button type="button" class="ok">' + (pedido ? 'Instalar' : 'Como baixar') + '</button><button type="button" class="x" aria-label="Fechar">×</button></div>';
