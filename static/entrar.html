@@ -8,6 +8,11 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rumavi">
+<script src="/instalar.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -46,6 +51,7 @@ button{width:100%;min-height:52px;margin-top:24px;border:0;border-radius:980px;b
 </form>
 <button type="button" id="demo" class="sec">Ver demonstração</button>
 <p class="nota">Quer só conhecer? Toque em Ver demonstração. Tudo começa zerado.</p>
+<p class="nota" id="baixar" style="display:none"><a href="#" style="color:#5552CC;font-weight:600">Baixar o Rumavi no celular</a></p>
 </main>
 <script>
 if (/[?&]erro=1/.test(location.search)) document.getElementById('erro').style.display = 'block';
@@ -54,6 +60,7 @@ function limparDemo() { try { Object.keys(localStorage).forEach(function (k) { i
 function entrarDemo() { limparDemo(); document.getElementById('usuario').value = 'demo'; document.getElementById('senha').value = '123456789'; document.getElementById('f').submit(); }
 document.getElementById('demo').addEventListener('click', entrarDemo);
 if (/[?&]demo=1/.test(location.search)) entrarDemo();
+window.addEventListener('load', function () { if (window.rumaviInstalar) { var b = document.getElementById('baixar'); b.style.display = 'block'; b.querySelector('a').onclick = function (e) { e.preventDefault(); window.rumaviInstalar(); }; } });
 document.getElementById('f').addEventListener('submit', function () {
   // a demo sempre começa zerada
   if (document.getElementById('usuario').value.trim().replace(/^@/, '').toLowerCase() === 'demo') limparDemo();

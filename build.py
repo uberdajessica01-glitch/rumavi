@@ -44,11 +44,17 @@ def build(name, route):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="theme-color" content="#1F2042">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rumavi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="/instalar.js" defer></script>
 {helmet}
 </head>
 <body>
@@ -72,7 +78,7 @@ if __name__ == '__main__':
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
-    for f in ('icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', '_headers'):
+    for f in ('icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', '_headers', 'sw.js', 'instalar.js'):
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', f), DIST)
     os.makedirs(os.path.join(DIST, 'entrar'), exist_ok=True)
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'entrar.html'), os.path.join(DIST, 'entrar', 'index.html'))
