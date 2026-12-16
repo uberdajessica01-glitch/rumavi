@@ -326,24 +326,17 @@ for f, label, key, what in [('Trabalho.dc.html', 'Trabalho', 's_trab', 'Tarefas,
 <span style="font-size: 15px; color: #6E6E73">{what}</span>
 <span style="margin-top: 8px; color: #0A6CFF; font-weight: 600; font-size: 15px">Abrir ›</span>
 </a>'''
-seg7 = ''.join(f'<li><span style="display: block; height: 6px; border-radius: 6px; background: #3A3A3C; margin-bottom: 8px"></span>{i}</li>' for i in range(1, 8))
-painel_main = heading('', '{{saudacao}}', 'Este é o seu painel. Ele começa vazio e vai ganhando forma conforme você configura cada área.') + f'''
-<section aria-label="Rumavi de 7 dias" style="background: #000000; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center">
-<div style="flex: 1 1 320px; min-width: 0">
-<p style="margin: 0; font-size: 13px; font-weight: 600; color: #A1A1A6">Rumavi de 7 dias · ainda não começou</p>
-<h2 class="h" style="color: #FFFFFF; font-weight: 700; font-size: 30px; margin-top: 8px">Dia 1 · Retrato</h2>
-<p style="margin: 8px 0 0; max-width: 460px; color: #D1D1D6">São sete dias, dez minutos por dia. Começo pelo retrato de como é a sua semana hoje.</p>
-</div>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<ol aria-label="0 de 7 dias feitos" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 13px; font-weight: 600; color: #A1A1A6">{seg7}</ol>
-<a href="Metodo.dc.html" class="pill" style="align-self: flex-start">Começar o dia 1 {ARROW}</a>
-</div>
-</section>
-{grid(lista('prioridades', 'Hoje, até três coisas', 'Ex.: terminar o relatório', 'Nada definido para hoje. Escolha no máximo três coisas que importam.'),
-      lista('agenda', 'Agenda do dia', 'Ex.: 14h reunião com a equipe', 'Agenda vazia. Anote os compromissos fixos do dia.'))}
+painel_main = heading('', '{{saudacao}}', 'Seu dia, seu trabalho e seus estudos num lugar só. Tudo começa vazio e ganha forma conforme você usa.') + '\n' + tabs_block('Painel', [
+    grid(lista('prioridades', 'Hoje, até três coisas', 'Ex.: terminar o relatório', 'Nada definido para hoje. Escolha no máximo três coisas que importam.'),
+         lista('agenda', 'Agenda do dia', 'Ex.: 14h reunião com a equipe', 'Agenda vazia. Anote os compromissos fixos do dia.')),
+    grid(lista('tarefas', 'Tarefas', 'Ex.: responder o cliente', 'Nenhuma tarefa ainda. Anote a primeira e eu separo o que é de hoje.'),
+         lista('projetos', 'Projetos', 'Ex.: relatório trimestral', 'Nenhum projeto ainda. Um projeto é tudo que leva mais de uma semana.')),
+    grid(lista('cursos', 'Cursos', 'Ex.: análise de dados', 'Nenhum curso cadastrado.'),
+         lista('sessoes', 'Próximas sessões', 'Ex.: qui 16h, 50 min', 'Nenhuma sessão marcada.')),
+]) + f'''
 <h2 class="h" style="font-weight: 700; font-size: 26px; margin-top: 8px">Minhas áreas</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px">{cards}</div>'''
-PAGES.append(('Painel.dc.html', 'Painel', page('Painel.dc.html', 'Painel', painel_main, dict(lists=['prioridades', 'agenda'], summaries=SUMS), 1300), 1300))
+PAGES.append(('Painel.dc.html', 'Painel', page('Painel.dc.html', 'Painel', painel_main, dict(tabs=[['dia', 'Dia'], ['trabalho', 'Trabalho'], ['estudos', 'Estudos']], lists=['prioridades', 'agenda', 'tarefas', 'projetos', 'cursos', 'sessoes'], summaries=SUMS), 1200), 1200))
 
 # ---------- Método (o antigo Órbita: Dia, Trabalho, Estudo) ----------
 area('Metodo.dc.html', 'Método', 'Meu plano', 'O dia, o trabalho e o estudo, do jeito que você montar. Se algo não couber, a gente ajusta no domingo.', 'Semana atual',
