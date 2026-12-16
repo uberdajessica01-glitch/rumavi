@@ -1,3 +1,5 @@
+import { avisar } from '../lib/push.js';
+
 // Trava do Rumavi: o painel só abre com usuário e senha.
 // A conta da dona fica nas variáveis secretas USUARIO e SENHA do Cloudflare (nunca no código).
 // A conta demo (demo / 123456789) abre tudo zerado, com dados separados.
@@ -166,6 +168,45 @@ async function dados(req, env) {
   return json({ ok: true });
 }
 
+// Lembretes no celular
+const json2 = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+async function push(req, env, p) {
+  if ((await sessao(req, env)) !== 'dono') return json2({ erro: 'sem acesso' }, 401);
+  if (!env.DADOS || !env.VAPID_PRIVATE) return json2({ erro: 'indisponível' }, 501);
+  const corpo = await req.json().catch(() => ({}));
+  const token = String(corpo.token || '');
+  if (!/^[a-f0-9]{32}$/.test(token)) return json2({ erro: 'token' }, 400);
+  const subs = (await env.DADOS.get('push:subs', 'json')) || {};
+  if (p === '/api/push/teste') {
+    const sub = subs[token];
+    if (!sub) return json2({ erro: 'não ativado' }, 404);
+    const st = await avisar(env, token, sub, [{ titulo: 'Lembretes ligados', texto: 'É assim que eu aviso. Pode fechar.', url: '/conta', tag: 'teste' }]);
+    return json2({ ok: st >= 200 && st < 300, status: st });
+  }
+  if (req.method === 'DELETE') { delete subs[token]; await env.DADOS.put('push:subs', JSON.stringify(subs)); return json2({ ok: true }); }
+  if (req.method !== 'POST') return json2({ erro: 'método' }, 405);
+  const sb = corpo.sub || {};
+  if (!sb.endpoint || !/^https:\/\//.test(sb.endpoint)) return json2({ erro: 'inscrição' }, 400);
+  const pr = corpo.prefs || {};
+  subs[token] = { endpoint: sb.endpoint, tz: String(corpo.tz || 'America/Sao_Paulo').slice(0, 60),
+    prefs: { med: pr.med !== false, hab: pr.hab !== false, contas: pr.contas !== false, horaContas: /^\d{2}:\d{2}$/.test(pr.horaContas || '') ? pr.horaContas : '09:00' }, em: Date.now() };
+  await env.DADOS.put('push:subs', JSON.stringify(subs));
+  return json2({ ok: true, prefs: subs[token].prefs });
+}
+// o celular busca o aviso quando acorda; o token é o segredo de cada aparelho
+async function avisos(req, env, url) {
+  const t = String(url.searchParams.get('t') || '');
+  if (!env.DADOS || !/^[a-f0-9]{32}$/.test(t)) return json2([]);
+  if (url.searchParams.get('prefs')) {
+    const subs = (await env.DADOS.get('push:subs', 'json')) || {};
+    return json2(subs[t] ? { ativo: true, prefs: subs[t].prefs } : { ativo: false });
+  }
+  const k = 'push:fila:' + t;
+  const fila = (await env.DADOS.get(k, 'json')) || [];
+  if (fila.length) await env.DADOS.delete(k);
+  return json2(fila);
+}
+
 export async function onRequest(ctx) {
   const { request, env } = ctx;
   const url = new URL(request.url);
@@ -175,6 +216,8 @@ export async function onRequest(ctx) {
   if (p === '/api/sair') return sair();
   if (p === '/api/dados') return dados(request, env);
   if (p === '/api/senha' && request.method === 'POST') return trocarSenha(request, env);
+  if (p === '/api/push' || p === '/api/push/teste') return push(request, env, p);
+  if (p === '/api/avisos') return avisos(request, env, url);
 
   if (PROTEGIDAS.includes(p)) {
     const modo = await sessao(request, env);

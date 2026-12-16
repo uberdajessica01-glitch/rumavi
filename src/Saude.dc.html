@@ -84,13 +84,15 @@ a{color:#5552CC}a:hover{color:#4644B8}
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 class="h" style="font-weight: 700; font-size: 21px">Medicamentos</h2><span class="lbl">{{medsLbl}}</span></div>
 <form class="add" onSubmit="{{add_medicamentos}}">
 <label class="sr" for="add-medicamentos">Medicamentos: novo item</label>
-<input id="add-medicamentos" name="q" autocomplete="off" placeholder="Ex.: vitamina D, 1 cápsula, 8h">
+<input id="add-medicamentos" name="q" autocomplete="off" placeholder="Ex.: vitamina D, 1 cápsula">
+<label class="sr" for="hora-medicamentos">Horário do lembrete (opcional)</label>
+<input id="hora-medicamentos" name="hora" type="time" title="Horário do lembrete (opcional)" style="flex: 0 0 120px">
 <button type="submit" class="pill">Cadastrar</button>
 </form>
-<sc-if value="{{e_medicamentos}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhum medicamento cadastrado. Cadastre uma vez e marque cada dia que tomar. A semana fica registrada e começa limpa toda segunda.</p></sc-if>
+<sc-if value="{{e_medicamentos}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhum medicamento cadastrado. Cadastre uma vez e marque cada dia que tomar. A semana fica registrada e começa limpa toda segunda. Com horário, eu aviso no celular.</p></sc-if>
 <sc-for list="{{meds}}" as="m" hint-placeholder-count="0">
 <div style="border-top: 1px solid #D3D3F2; padding: 12px 0 14px">
-<div style="display: flex; align-items: center; gap: 8px; justify-content: space-between"><span style="font-weight: 600; font-size: 16px; overflow-wrap: anywhere">{{m.label}}</span><span style="display: flex; align-items: center; gap: 6px"><span class="lbl">{{m.count}}</span><button type="button" class="x" onClick="{{m.remove}}" aria-label="Remover {{m.label}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></span></div>
+<div style="display: flex; align-items: center; gap: 8px; justify-content: space-between"><span style="font-weight: 600; font-size: 16px; overflow-wrap: anywhere">{{m.label}}</span><span style="display: flex; align-items: center; gap: 6px"><sc-if value="{{m.temHora}}" hint-placeholder-val="{{false}}"><span class="badge">{{m.hora}}</span></sc-if><span class="lbl">{{m.count}}</span><button type="button" class="x" onClick="{{m.remove}}" aria-label="Remover {{m.label}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></span></div>
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 8px">
 <sc-for list="{{m.days}}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{d.toggle}}" aria-pressed="{{d.pressed}}" aria-label="{{d.aria}}" style="{{d.style}}"><span style="font-size: 12px; font-weight: 600">{{d.wd}}</span><span style="{{d.mark}}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button></sc-for>
 </div></div>
@@ -251,7 +253,10 @@ class Component extends DCLogic {
         const v = input ? String(input.value || '').trim() : '';
         if (!v) return;
         input.value = '';
-        this.setList(n, (this.state.lists[n] || []).concat([{ id: String(Date.now()), label: v, done: false }]));
+        const item = { id: String(Date.now()), label: v, done: false };
+        const hr = f.elements.hora;
+        if (hr && /^\d{2}:\d{2}$/.test(hr.value)) { item.hora = hr.value; hr.value = ''; }
+        this.setList(n, (this.state.lists[n] || []).concat([item]));
       };
     });
     // água
@@ -278,7 +283,7 @@ class Component extends DCLogic {
       out.meds = meds.map((m) => {
         const got = marks[m.id] || [];
         return {
-          label: m.label,
+          label: m.label, hora: m.hora || '', temHora: !!m.hora,
           count: got.length + (got.length === 1 ? ' dia' : ' dias'),
           remove: () => this.setList('medicamentos', (this.state.lists.medicamentos || []).filter((x) => x.id !== m.id)),
           days: wds.map((wd, i) => {

@@ -30,12 +30,14 @@ input:focus{border-color:#5552CC;box-shadow:0 0 0 3px rgba(85,82,204,.2)}
 button{width:100%;min-height:52px;margin-top:24px;border:0;border-radius:980px;background:#5552CC;color:#FFFFFF;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(85,82,204,.32)}
 .erro{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(240,140,120,.2);color:#B0402B;font-size:14px;font-weight:600}
 .sec{margin-top:12px;background:rgba(255,255,255,.6);color:#1F2042;border:1px solid #D3D3F2;box-shadow:none}
+.op{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;margin:12px 0 0}.op input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:#5552CC}
 .nota{margin-top:20px;font-size:13px;color:#4A4C74}
 html[data-tema=escuro]{color-scheme:dark}
 html[data-tema=escuro] body{color:#EEF1FC;background-color:#111A31;background-image:radial-gradient(900px 620px at 88% -8%,rgba(60,100,200,.35),transparent 62%),radial-gradient(760px 640px at -8% 55%,rgba(80,110,210,.16),transparent 60%),radial-gradient(700px 520px at 60% 110%,rgba(50,80,170,.3),transparent 60%)}
 html[data-tema=escuro] .card{background-color:rgba(22,34,70,.55);background-image:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px rgba(2,6,22,.45)}
 html[data-tema=escuro] .logo{color:#EEF1FC}
-html[data-tema=escuro] p,html[data-tema=escuro] .nota{color:#AEB9DA}
+html[data-tema=escuro] p,html[data-tema=escuro] .op{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;margin:12px 0 0}.op input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:#5552CC}
+.nota{color:#AEB9DA}
 html[data-tema=escuro] input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#EEF1FC}
 html[data-tema=escuro] .sec{background:rgba(255,255,255,.07);color:#EEF1FC;border-color:rgba(255,255,255,.14)}
 html[data-tema=escuro] button{background-color:#5A57D6}
@@ -64,6 +66,18 @@ html[data-tema=escuro] .logo rect{fill:#2E3A66}
 <p class="nota" style="margin-top:8px">Pelo menos 8 caracteres. Uma frase curta funciona melhor do que só números.</p>
 <button type="submit">Trocar a senha</button>
 </form>
+<section id="lemb" style="margin-top:28px">
+<h2 style="font-size:19px;margin:0">Lembretes no celular</h2>
+<p class="nota" id="lembTxt" style="margin-top:6px">Eu aviso na hora do remédio, do hábito e no dia em que uma conta vence. Funciona com o app fechado.</p>
+<div id="lembOpc" style="display:none">
+<label class="op"><input type="checkbox" id="pMed" checked> Remédios, no horário de cada um</label>
+<label class="op"><input type="checkbox" id="pHab" checked> Hábitos que tiverem horário</label>
+<label class="op"><input type="checkbox" id="pContas" checked> Contas, na véspera e no dia, às <input type="time" id="pHora" value="09:00" style="width:auto;min-height:36px;padding:0 8px;display:inline-block"></label>
+</div>
+<button type="button" id="lembBtn">Ativar lembretes neste aparelho</button>
+<button type="button" class="sec" id="lembTeste" style="display:none">Mandar um aviso de teste</button>
+<button type="button" class="sec" id="lembOff" style="display:none">Desligar neste aparelho</button>
+</section>
 <h2 style="font-size:19px;margin:28px 0 0">Aparência</h2>
 <button type="button" class="sec" id="tema">Mudar para o tema escuro</button>
 <button type="button" class="sec" id="baixar" style="display:none">Baixar o Rumavi no celular</button>
@@ -85,6 +99,72 @@ var bt = document.getElementById('tema');
 bt.textContent = escuro ? 'Mudar para o tema claro' : 'Mudar para o tema escuro';
 bt.onclick = function () { try { localStorage.setItem('rumavi-tema', escuro ? 'claro' : 'escuro'); } catch (e) {} location.reload(); };
 window.addEventListener('load', function () { if (window.rumaviInstalar) { var b = document.getElementById('baixar'); b.style.display = 'block'; b.onclick = function () { window.rumaviInstalar(); }; } });
+</script>
+<script>
+(function () {
+  var CHAVE = 'BKrf_urgb6F4zph9oKyBxpG0JUiBVn0akdFrHWAAyJXhbuqnSHwA2_ZCBBRzZd41j4Aol6LOUVMXvMwDwp026tY';
+  var $ = function (id) { return document.getElementById(id); };
+  var txt = $('lembTxt'), btn = $('lembBtn'), opc = $('lembOpc'), teste = $('lembTeste'), off = $('lembOff');
+  var modo = (document.cookie.match(/(?:^|;\s*)rumavi_modo=(\w+)/) || [])[1];
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  function aviso(m) { txt.textContent = m; }
+  if (modo === 'demo') { aviso('Na demonstração os lembretes ficam desligados.'); btn.style.display = 'none'; return; }
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    if (ios && !instalado) aviso('No iPhone, primeiro adicione o Rumavi à Tela de Início, abra por lá e volte aqui.');
+    else aviso('Este navegador não aceita lembretes. No Android, use o Chrome. No iPhone, abra o Rumavi pela Tela de Início.');
+    btn.style.display = 'none'; return;
+  }
+  function b64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }
+  function prefs() { return { med: $('pMed').checked, hab: $('pHab').checked, contas: $('pContas').checked, horaContas: $('pHora').value || '09:00' }; }
+  async function token() {
+    var c = await caches.open('rumavi-push'); var m = await c.match('/push-id');
+    if (m) return m.text();
+    var a = new Uint8Array(16); crypto.getRandomValues(a);
+    var t = Array.from(a).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    await c.put('/push-id', new Response(t)); return t;
+  }
+  async function enviar(sub) {
+    var r = await fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+      body: JSON.stringify({ token: await token(), sub: sub.toJSON(), prefs: prefs(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone }) });
+    if (!r.ok) throw new Error('servidor');
+  }
+  function ligado(sim) {
+    opc.style.display = 'block'; teste.style.display = sim ? 'block' : 'none'; off.style.display = sim ? 'block' : 'none';
+    btn.textContent = sim ? 'Salvar as escolhas' : 'Ativar lembretes neste aparelho';
+    if (sim) aviso('Lembretes ligados neste aparelho. Os horários de remédios e hábitos você coloca na Saúde e nos Hábitos.');
+  }
+  (async function () {
+    try {
+      var reg = await navigator.serviceWorker.ready; var sub = await reg.pushManager.getSubscription();
+      var r = await fetch('/api/avisos?prefs=1&t=' + (await token()), { cache: 'no-store' }); var st = await r.json();
+      if (sub && st.ativo) { $('pMed').checked = st.prefs.med; $('pHab').checked = st.prefs.hab; $('pContas').checked = st.prefs.contas; $('pHora').value = st.prefs.horaContas; ligado(true); }
+      else opc.style.display = 'block';
+    } catch (e) { opc.style.display = 'block'; }
+  })();
+  btn.onclick = async function () {
+    btn.disabled = true;
+    try {
+      var perm = await Notification.requestPermission();
+      if (perm !== 'granted') { aviso('Sem permissão para avisar. Libere as notificações do Rumavi nos ajustes do celular.'); return; }
+      var reg = await navigator.serviceWorker.ready;
+      var sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(CHAVE) });
+      await enviar(sub); ligado(true);
+    } catch (e) { aviso('Não consegui ligar os lembretes agora. Tente de novo em instantes.'); }
+    finally { btn.disabled = false; }
+  };
+  teste.onclick = async function () {
+    teste.disabled = true;
+    try { var r = await fetch('/api/push/teste', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ token: await token() }) }); var j = await r.json();
+      aviso(j.ok ? 'Mandei. O aviso chega em alguns segundos.' : 'O aviso não saiu. Desligue e ligue de novo.'); }
+    catch (e) { aviso('O aviso não saiu agora.'); } finally { teste.disabled = false; }
+  };
+  off.onclick = async function () {
+    try { var reg = await navigator.serviceWorker.ready; var sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe();
+      await fetch('/api/push', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ token: await token() }) }); } catch (e) {}
+    ligado(false); aviso('Lembretes desligados neste aparelho.');
+  };
+})();
 </script>
 </body>
 </html>

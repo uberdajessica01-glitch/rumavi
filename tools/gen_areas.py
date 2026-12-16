@@ -80,19 +80,22 @@ hab_top = head_row(PILL + h1('Hábitos'),
 hab_add = '''<form class="card" onSubmit="{{addHab}}" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px; border-radius: 24px">
 <label class="sr" for="add-hab">Novo hábito</label>
 <input id="add-hab" name="q" autocomplete="off" placeholder="Ex.: ler 10 páginas" style="flex: 1 1 240px; min-width: 0; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid #D2D2D7; background: #FFFFFF; font: inherit; color: #1D1D1F">
+<label class="sr" for="hora-hab">Horário do lembrete (opcional)</label>
+<input id="hora-hab" name="hora" type="time" title="Horário do lembrete (opcional)" style="flex: 0 0 130px; min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid #D2D2D7; background: #FFFFFF; font: inherit; color: #1D1D1F">
 <button type="submit" class="pill">Adicionar</button>
 </form>'''
 hab_list = card('Esta semana', ('''<sc-if value="{{noHab}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhum hábito ainda. Comece por um só, pequeno o bastante para caber num dia ruim.</p></sc-if>
 <sc-for list="{{habs}}" as="m" hint-placeholder-count="0">
 <div style="border-top: 1px solid #D2D2D7; padding: 12px 0 14px; margin-top: 10px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; justify-content: space-between"><span style="flex: 1 1 140px; font-weight: 600; font-size: 16px; overflow-wrap: anywhere">{{m.label}}</span>
-<span style="display: flex; align-items: center; gap: 6px"><span class="badge" style="white-space: nowrap">{{m.streak}}</span><span class="lbl" style="white-space: nowrap">{{m.count}}</span><button type="button" class="x" onClick="{{m.remove}}" aria-label="Remover {{m.label}}">[[x]]</button></span></div>
+<span style="display: flex; align-items: center; gap: 6px"><sc-if value="{{m.temHora}}" hint-placeholder-val="{{false}}"><span class="lbl" style="white-space: nowrap">{{m.hora}}</span></sc-if><span class="badge" style="white-space: nowrap">{{m.streak}}</span><span class="lbl" style="white-space: nowrap">{{m.count}}</span><button type="button" class="x" onClick="{{m.remove}}" aria-label="Remover {{m.label}}">[[x]]</button></span></div>
 ''' + DAYCELLS + '''
 </div>
 </sc-for>''').replace('[[x]]', XICON))
 hab_side = card('Como eu conto', '''<p class="empty" style="margin-top: 10px">Eu conto a semana, não o dia. Se um dia falhar, tudo bem.</p>
 <p class="empty">Quatro hábitos já é bastante. Antes de criar outro, vale pausar um.</p>
-<p class="empty">A sequência mostra quantos dias seguidos você marcou até hoje.</p>''')
+<p class="empty">A sequência mostra quantos dias seguidos você marcou até hoje.</p>
+<p class="empty">Com horário, eu aviso no celular. Os lembretes se ligam em <a href="/conta">Minha conta</a>.</p>''')
 hab_main = '\n'.join([hab_top, hab_add, two_cols(hab_list, hab_side, '2 1 460px', '1 1 280px')])
 HAB_JS = logic('{ v: 0 }', r'''
     const days = this.week(this.dayOf(0));
@@ -107,14 +110,14 @@ HAB_JS = logic('{ v: 0 }', r'''
       const got = marks[h.id] || [];
       const st = this.streak('hab:', h.id);
       melhor = Math.max(melhor, st);
-      return { label: h.label, count: got.length + (got.length === 1 ? ' dia' : ' dias'),
+      return { label: h.label, hora: h.hora || '', temHora: !!h.hora, count: got.length + (got.length === 1 ? ' dia' : ' dias'),
         streak: st ? st + (st === 1 ? ' dia seguido' : ' dias seguidos') : 'começa hoje',
         remove: () => { this.save('habitos', this.load('habitos', []).filter((x) => x.id !== h.id)); this.bump(); },
         days: [0, 1, 2, 3, 4, 5, 6].map((i) => this.cell(h.label, i, idx, got.indexOf(i) >= 0, true, () => this.markToggle(wk, h.id, i))) };
     });
     out.hHoje = habs.filter((h) => (marks[h.id] || []).indexOf(idx) >= 0).length + ' de ' + habs.length;
     out.hMelhor = String(melhor); out.lMelhor = melhor === 1 ? 'dia seguido, o melhor' : 'dias seguidos, o melhor';
-    out.addHab = (e) => { const f = this.form(e); const v = String(f.elements.q.value || '').trim(); if (!v) return; f.elements.q.value = ''; this.save('habitos', this.load('habitos', []).concat([{ id: this.uid(), label: v }])); this.bump(); };''')
+    out.addHab = (e) => { const f = this.form(e); const v = String(f.elements.q.value || '').trim(); if (!v) return; f.elements.q.value = ''; const it = { id: this.uid(), label: v }; if (/^\d{2}:\d{2}$/.test(f.elements.hora.value)) { it.hora = f.elements.hora.value; f.elements.hora.value = ''; } this.save('habitos', this.load('habitos', []).concat([it])); this.bump(); };''')
 
 
 # ======================= FINANÇAS =======================

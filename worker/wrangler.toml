@@ -1,0 +1,16 @@
+# Serviço de lembretes do Rumavi (roda sozinho a cada 5 minutos).
+# Segredo necessário no Cloudflare: VAPID_PRIVATE. VAPID_PUBLIC fica em [vars].
+name = "rumavi-lembretes"
+main = "index.js"
+compatibility_date = "2024-11-01"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "DADOS"
+id = "3a5cc51ba76143ed867bc649af45e121"
+
+[vars]
+VAPID_PUBLIC = "BKrf_urgb6F4zph9oKyBxpG0JUiBVn0akdFrHWAAyJXhbuqnSHwA2_ZCBBRzZd41j4Aol6LOUVMXvMwDwp026tY"
