@@ -2,7 +2,7 @@ name: Publicar no Cloudflare Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, previa]
   workflow_dispatch:
 
 permissions:
@@ -23,4 +23,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 98be1adb3d063c45d23dbaf5781f2391
-          command: pages deploy dist --project-name rumavi --branch main --commit-dirty=true
+          command: pages deploy dist --project-name rumavi --branch ${{ github.ref_name }} --commit-dirty=true
