@@ -286,15 +286,24 @@ DIA_JS = r'''class Component extends DCLogic {
     const semana = this.week(this.dayOf(0)).map((x) => this.key(x));
     const minSem = this.sessions().filter((x) => semana.indexOf(x.date) >= 0).reduce((a, x) => a + x.min, 0);
     out.s_est = minSem ? this.fmtMin(minSem) + ' nesta semana' : 'Nada nesta semana';
-    const contas = this.load('contas', []).filter((t) => !t.done).length;
-    out.s_fin = this.plural(contas, '1 conta a pagar', '{n} contas a pagar', 'Nenhuma conta');
-    out.s_sau = this.load('agua:' + this.dayOf(0).getFullYear() + '-' + (this.dayOf(0).getMonth() + 1) + '-' + this.dayOf(0).getDate(), 0) + ' de 8 copos de água';
-    const casa = this.load('rotina', []).filter((t) => !t.done).length;
-    out.s_casa = this.plural(casa, '1 tarefa da casa', '{n} tarefas da casa', 'Nada pendente');
-    const hab = this.load('habitos', []).length;
-    out.s_hab = this.plural(hab, '1 hábito', '{n} hábitos', 'Nenhum hábito');
-    const blocos = this.load('blocos', []).length;
-    out.s_met = this.plural(blocos, '1 bloco no dia', '{n} blocos no dia', 'Plano vazio');
+    const hj = this.dayOf(0);
+    const ym = hj.getFullYear() + '-' + String(hj.getMonth() + 1).padStart(2, '0');
+    const pagas = this.load('fin:pagas:' + ym, []);
+    const contas = (this.load('fin:contas', null) || this.load('contas', [])).filter((c) => pagas.indexOf(c.id) < 0).length;
+    out.s_fin = this.plural(contas, '1 conta a pagar no mês', '{n} contas a pagar no mês', 'Nenhuma conta a pagar');
+    out.s_sau = this.load('agua:' + hj.getFullYear() + '-' + (hj.getMonth() + 1) + '-' + hj.getDate(), 0) + ' de 8 copos de água';
+    const seg = this.week(hj)[0];
+    const mkS = seg.getFullYear() + '-' + (seg.getMonth() + 1) + '-' + seg.getDate();
+    const idxH = (hj.getDay() + 6) % 7;
+    const cm = this.load('casa:' + mkS, {});
+    const rot = (this.load('casa:rotina', null) || []).filter((t) => t.dias.indexOf(idxH) >= 0 && (cm[t.id] || []).indexOf(idxH) < 0).length;
+    out.s_casa = this.plural(rot, '1 tarefa da casa hoje', '{n} tarefas da casa hoje', 'Nada pendente hoje');
+    const habs = this.load('habitos', []);
+    const hm = this.load('hab:' + mkS, {});
+    out.s_hab = habs.length ? habs.filter((h) => (hm[h.id] || []).indexOf(idxH) >= 0).length + ' de ' + habs.length + ' hábitos hoje' : 'Nenhum hábito';
+    const sd = (this.load('sete', { dias: {} }).dias) || {};
+    const nf = Object.keys(sd).filter((n) => sd[n] && sd[n].feito).length;
+    out.s_met = nf >= 7 ? 'Plano pronto' : (nf ? 'Rumavi de 7 dias: ' + nf + ' de 7' : 'Comece o Rumavi de 7 dias');
     return out;
   }
 }'''
@@ -530,7 +539,8 @@ meds_card = card('Medicamentos', """<sc-if value="{{noMeds}}" hint-placeholder-v
 notas_card = card('Notas da semana', """<sc-if value="{{noNotas}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhuma nota nesta semana.</p></sc-if>
 <ul style="list-style: none; margin: 10px 0 0; padding: 0"><sc-for list="{{notas}}" as="n" hint-placeholder-count="0"><li style="border-top: 1px solid #D2D2D7; padding: 12px 0"><p class="lbl" style="margin: 0">{{n.dia}}</p><p style="margin: 4px 0 0; white-space: pre-line">{{n.txt}}</p></li></sc-for></ul>""")
 
-hist_main = '\n'.join([hist_top, two_cols(dias_card + notas_card, estudo_card + meds_card, '2 1 460px', '1 1 300px')])
+habs_card = meds_card.replace('Medicamentos', 'Hábitos').replace('{{noMeds}}', '{{noHabs}}').replace('Nenhum medicamento cadastrado na Saúde.', 'Nenhum hábito cadastrado.').replace('{{meds}}', '{{habs}}')
+hist_main = '\n'.join([hist_top, two_cols(dias_card + notas_card, estudo_card + habs_card + meds_card, '2 1 460px', '1 1 300px')])
 
 HIST_JS = r"""class Component extends DCLogic {
   constructor(props) { super(props); this.state = { off: 0, v: 0 }; }
@@ -579,6 +589,11 @@ HIST_JS = r"""class Component extends DCLogic {
     const marks = this.load('meds:' + seg.getFullYear() + '-' + (seg.getMonth() + 1) + '-' + seg.getDate(), {});
     const meds = this.load('medicamentos', []);
     out.noMeds = meds.length === 0;
+    const hmarks = this.load('hab:' + seg.getFullYear() + '-' + (seg.getMonth() + 1) + '-' + seg.getDate(), {});
+    const habs = this.load('habitos', []);
+    out.noHabs = habs.length === 0;
+    out.habs = habs.map((m) => { const got = hmarks[m.id] || []; return { label: m.label, n: got.length + ' de 7',
+      dots: [0, 1, 2, 3, 4, 5, 6].map((i) => ({ style: 'width: 10px; height: 10px; border-radius: 50%; background: ' + (got.indexOf(i) >= 0 ? '#0A6CFF' : '#D2D2D7') })) }; });
     out.meds = meds.map((m) => {
       const got = marks[m.id] || [];
       return { label: m.label, n: got.length + ' de 7',

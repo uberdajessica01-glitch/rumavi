@@ -18,6 +18,7 @@ ROUTES = {
     'Habitos.dc.html': '/habitos',
     'Metodo.dc.html': '/metodo',
     'Historico.dc.html': '/historico',
+    'SeteDias.dc.html': '/sete-dias',
 }
 
 TEMA_JS = "<script>(function(){var t;try{t=localStorage.getItem('rumavi-tema')}catch(e){}if(t!=='claro'&&t!=='escuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';var h=document.documentElement;h.dataset.tema=t;if(t==='escuro'){h.style.background='#111A31';h.style.colorScheme='dark';var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0B1226'}})()</script>"
@@ -84,5 +85,7 @@ if __name__ == '__main__':
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', f), DIST)
     os.makedirs(os.path.join(DIST, 'entrar'), exist_ok=True)
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'entrar.html'), os.path.join(DIST, 'entrar', 'index.html'))
+    os.makedirs(os.path.join(DIST, 'conta'), exist_ok=True)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'conta.html'), os.path.join(DIST, 'conta', 'index.html'))
     for name, route in ROUTES.items():
         print(route, '->', build(name, route))

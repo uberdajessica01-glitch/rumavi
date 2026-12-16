@@ -11,7 +11,7 @@ OUT = os.path.join(ROOT, 'src')
 NEON = '#0A6CFF'
 SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif"
 
-NAV = [('Painel.dc.html', 'Meu dia', ''), ('Trabalho.dc.html', 'Trabalho', '/trabalho'),
+NAV = [('Painel.dc.html', 'Meu dia', ''), ('SeteDias.dc.html', '7 dias', '/sete-dias'), ('Trabalho.dc.html', 'Trabalho', '/trabalho'),
        ('Financas.dc.html', 'Finanças', '/financas'), ('Estudo.dc.html', 'Estudo', '/estudo'),
        ('Saude.dc.html', 'Saúde', '/saude'), ('Casa.dc.html', 'Casa', '/casa'),
        ('Habitos.dc.html', 'Hábitos', '/habitos'), ('Metodo.dc.html', 'Método', '/metodo'), ('Historico.dc.html', 'Histórico', '/historico')]
@@ -149,7 +149,7 @@ HEAD = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-.tema-sol{display:none}html[data-tema=escuro] .tema-sol{display:block}html[data-tema=escuro] .tema-lua{display:none}
+.tema-sol{display:none}@media (max-width:520px){.sair{display:none !important}}html[data-tema=escuro] .tema-sol{display:block}html[data-tema=escuro] .tema-lua{display:none}
 body{margin:0;background:#FFFFFF}
 a{color:#0A6CFF}a:hover{color:#0050CC}
 .h{font-family:[[sans]];color:#000000;margin:0;letter-spacing:-0.025em}
@@ -183,7 +183,7 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FFFFFF"></rect><path d="M10 12 L18.5 28 L29.5 10.5" fill="none" stroke="#000000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 10.5 H29.5 V17" fill="none" stroke="#0A6CFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <span class="h" style="font-weight: 700; font-size: 19px; letter-spacing: 0.06em; color: #FFFFFF">RUMA<span style="color: #3D8BFF">V</span>I</span>
 </a>
-<span style="display: flex; align-items: center; gap: 14px"><span style="color: #FFFFFF; font-size: 13px; font-weight: 600; opacity: .75">{{conta}}</span><button type="button" data-tema-btn aria-label="Mudar entre tema claro e escuro" title="Tema claro ou escuro" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #FFFFFF; display: grid; place-items: center; cursor: pointer; padding: 0"><svg class="tema-lua" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg><svg class="tema-sol" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button><a href="/api/sair" style="color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 980px; padding: 6px 14px">Sair</a></span>
+<span style="display: flex; align-items: center; gap: 14px"><span style="color: #FFFFFF; font-size: 13px; font-weight: 600; opacity: .75">{{conta}}</span><button type="button" data-tema-btn aria-label="Mudar entre tema claro e escuro" title="Tema claro ou escuro" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #FFFFFF; display: grid; place-items: center; cursor: pointer; padding: 0"><svg class="tema-lua" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg><svg class="tema-sol" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button><a href="/conta" aria-label="Minha conta" title="Minha conta" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); color: #FFFFFF; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></a><a href="/api/sair" class="sair" style="color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 980px; padding: 6px 14px">Sair</a></span>
 </div>
 </header>
 <div style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
@@ -533,7 +533,7 @@ area('Habitos.dc.html', 'Hábitos', 'Hábitos', 'Poucos hábitos, acompanhados d
 
 if __name__ == '__main__':
     for file, name, html, h in PAGES:
-        if file in ('Painel.dc.html', 'Trabalho.dc.html', 'Estudo.dc.html', 'Historico.dc.html'):
+        if file in ('Painel.dc.html', 'Trabalho.dc.html', 'Estudo.dc.html', 'Historico.dc.html', 'Habitos.dc.html', 'Financas.dc.html', 'Casa.dc.html', 'Metodo.dc.html'):
             continue  # feitas por tools/gen_orbita.py
         from palette_orbita import apply as _pal
         open(os.path.join(OUT, file), 'w', encoding='utf-8').write(_pal(html))

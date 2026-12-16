@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rumavi · Rumavi de 7 dias</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.tema-sol{display:none}@media (max-width:520px){.sair{display:none !important}}html[data-tema=escuro] .tema-sol{display:block}html[data-tema=escuro] .tema-lua{display:none}
+body{margin:0;background-color:#DCE7F7;background-image:radial-gradient(900px 620px at 88% -8%, rgba(150,196,240,.6), transparent 62%), radial-gradient(760px 640px at -8% 55%, rgba(255,255,255,.75), transparent 60%), radial-gradient(700px 520px at 60% 110%, rgba(170,205,245,.55), transparent 60%);background-attachment:fixed}
+a{color:#5552CC}a:hover{color:#4644B8}
+.h{font-family:'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;color:#1F2042;margin:0;letter-spacing:-0.025em}
+.card{background-color:rgba(255,255,255,.34);background-image:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 50px rgba(70,60,160,.16);border-radius:22px;padding:24px;box-sizing:border-box;min-width:0}
+.lbl{font-size:13px;font-weight:600;color:#4A4C74}
+.empty{margin:14px 0 0;color:#4A4C74;font-size:15px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:#1F2042}
+.nav a:hover{background:rgba(255,255,255,.55);color:#1F2042}
+.nav a[aria-current]{background:#5552CC;color:#FFFFFF;box-shadow:0 4px 16px rgba(85,82,204,.35)}
+.path{margin-left:auto;font-size:13px;opacity:.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.add{display:flex;gap:8px;margin-top:16px}
+.add input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #D3D3F2;background:#FFFFFF;font:inherit;color:#1F2042}
+.add input:focus,textarea:focus{outline:2px solid #5552CC;outline-offset:1px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:980px;border:0;background:#5552CC;color:#FFFFFF;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:0 4px 18px rgba(85,82,204,.35)}
+.pill:hover{color:#FFFFFF;filter:brightness(1.08)}
+.ghost{min-height:44px;padding:0 18px;border-radius:980px;border:1px solid #D3D3F2;background:#FFFFFF;color:#1F2042;font:inherit;font-weight:600;cursor:pointer}
+.chk{flex:1;min-width:0;min-height:52px;display:flex;align-items:center;gap:14px;background:none;border:0;padding:8px 0;text-align:left;font:inherit;color:#1F2042;cursor:pointer}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #A9A8D0;box-sizing:border-box;display:grid;place-items:center}
+.dot.on{background:#5552CC;border-color:#5552CC;box-shadow:0 0 10px rgba(85,82,204,.55)}
+.lab{overflow-wrap:anywhere}.lab.done{color:#4A4C74;text-decoration:line-through}
+.x{flex:none;width:44px;height:44px;border:0;background:none;color:#4A4C74;cursor:pointer;border-radius:50%;display:grid;place-items:center}
+.x:hover{background:#E4E3F7}
+.row{display:flex;align-items:center;gap:8px;border-top:1px solid #D3D3F2}
+.badge{flex:none;font-size:12px;font-weight:600;color:#4644B8;background:#ECEBFC;border-radius:980px;padding:3px 10px}
+.field{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.field input{width:100%;box-sizing:border-box}
+.chip{min-height:40px;padding:0 16px;border-radius:980px;border:1px solid #D3D3F2;background:#FFFFFF;color:#1F2042;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.chip.on{background:#5552CC;border-color:#5552CC;color:#FFFFFF;box-shadow:0 4px 14px rgba(85,82,204,.35)}
+.chip.dash{border-style:dashed;color:#4A4C74}
+.toggle{min-height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:14px;border:0;background:#FFFFFF;font:inherit;color:#1F2042;cursor:pointer;text-align:left}
+.stat{background:rgba(255,255,255,.55);border-radius:980px;padding:10px 18px;font-size:14px;color:#1F2042;white-space:nowrap}
+.stat b{font-size:18px;margin-right:4px}
+.track{height:6px;border-radius:6px;background:#DCDBF3;overflow:hidden}
+.fill{height:6px;border-radius:6px;background:#5552CC;box-shadow:0 0 10px rgba(85,82,204,.6)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:160px;margin-top:16px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:12px;color:#4A4C74;text-align:center}
+.icon{width:44px;height:44px;border-radius:50%;border:0;background:#FFFFFF;color:#1F2042;display:grid;place-items:center;cursor:pointer}
+@media (max-width:760px){.side-foot{display:none}.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:rgba(255,255,255,.55)}.path{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #1F2042; background-color: #DCE7F7; background-image: radial-gradient(900px 620px at 88% -8%, rgba(150,196,240,.6), transparent 62%), radial-gradient(760px 640px at -8% 55%, rgba(255,255,255,.75), transparent 60%), radial-gradient(700px 520px at 60% 110%, rgba(170,205,245,.55), transparent 60%); background-attachment: fixed; font-size: 16px; line-height: 1.5; min-height: 100vh">
+<header style="background: #1F2042">
+<div style="max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Painel.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="Rumavi, visão geral">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FFFFFF"></rect><path d="M10 12 L18.5 28 L29.5 10.5" fill="none" stroke="#1F2042" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 10.5 H29.5 V17" fill="none" stroke="#5552CC" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="h" style="font-weight: 700; font-size: 19px; letter-spacing: 0.06em; color: #FFFFFF">RUMA<span style="color: #8F8CF0">V</span>I</span>
+</a>
+<span style="display: flex; align-items: center; gap: 14px"><span style="color: #FFFFFF; font-size: 13px; font-weight: 600; opacity: .75">{{conta}}</span><button type="button" data-tema-btn aria-label="Mudar entre tema claro e escuro" title="Tema claro ou escuro" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #FFFFFF; display: grid; place-items: center; cursor: pointer; padding: 0"><svg class="tema-lua" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg><svg class="tema-sol" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button><a href="/conta" aria-label="Minha conta" title="Minha conta" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); color: #FFFFFF; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></a><a href="/api/sair" class="sair" style="color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 980px; padding: 6px 14px">Sair</a></span>
+</div>
+</header>
+<div style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<aside style="flex: 1 1 210px; min-width: 0">
+<nav class="nav" aria-label="Áreas" style="display: flex; flex-direction: column; gap: 2px">
+<a href="Painel.dc.html">Meu dia </a>
+<a href="SeteDias.dc.html" aria-current="page">7 dias <span class="path">/sete-dias</span></a>
+<a href="Trabalho.dc.html">Trabalho <span class="path">/trabalho</span></a>
+<a href="Financas.dc.html">Finanças <span class="path">/financas</span></a>
+<a href="Estudo.dc.html">Estudo <span class="path">/estudo</span></a>
+<a href="Saude.dc.html">Saúde <span class="path">/saude</span></a>
+<a href="Casa.dc.html">Casa <span class="path">/casa</span></a>
+<a href="Habitos.dc.html">Hábitos <span class="path">/habitos</span></a>
+<a href="Metodo.dc.html">Método <span class="path">/metodo</span></a>
+<a href="Historico.dc.html">Histórico <span class="path">/historico</span></a>
+</nav>
+<div class="side-foot" style="margin-top: 20px; padding: 16px 14px 0; border-top: 1px solid #D3D3F2">
+<p class="lbl" style="margin: 0; font-weight: 400; line-height: 1.5">{{dadosTxt}}</p>
+<button type="button" class="ghost" onClick="{{backup}}" style="margin-top: 12px; font-size: 14px">Fazer backup</button>
+<label class="ghost" style="margin-top: 8px; font-size: 14px; display: inline-flex; align-items: center; cursor: pointer">Restaurar backup<input type="file" accept="application/json,.json" onChange="{{restore}}" style="display: none"></label>
+</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between">
+<div style="min-width: 0"><span style="display: inline-block; background: rgba(255,255,255,.55); border-radius: 980px; padding: 8px 16px; font-size: 14px; font-weight: 500">{{sub}}</span><h1 class="h" style="font-weight: 700; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; margin-top: 12px">Rumavi de 7 dias</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px" aria-label="{{progAria}}"><sc-for list="{{prog}}" as="p" hint-placeholder-count="7"><span style="{{p.style}}"></span></sc-for></div>
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{pronto}}" hint-placeholder-val="{{false}}"><section class="card" style="border: 2px solid #5552CC">
+<p class="lbl" style="margin: 0">Seu plano</p>
+<h2 class="h" style="font-weight: 700; font-size: 28px; margin-top: 6px">Pronto. Este é o seu rumo.</h2>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0"><sc-for list="{{plano}}" as="p" hint-placeholder-count="0"><li class="row" style="min-height: 52px; gap: 14px; align-items: baseline; padding: 10px 0"><span class="lbl" style="flex: none; width: 130px">{{p.k}}</span><span style="flex: 1; min-width: 0; overflow-wrap: anywhere">{{p.v}}</span></li></sc-for></ul>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px"><a class="pill" href="Painel.dc.html">Ir para o Meu dia</a><a class="ghost" href="Metodo.dc.html" style="display: inline-flex; align-items: center; text-decoration: none">Ver no Método</a></div>
+</section></sc-if>
+<sc-if value="{{ver1}}" hint-placeholder-val="{{true}}"><form class="card" onSubmit="{{concluir1}}">
+<p class="lbl" style="margin: 0">Dia 1 de 7</p>
+<h2 class="h" style="font-weight: 700; font-size: 28px; margin-top: 6px">Onde o seu tempo vai</h2>
+<p style="margin: 8px 0 0; color: #4A4C74">Eu começo olhando a sua vida como ela está. Sem meta ainda. Só retrato.</p>
+<div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Quais áreas pesam mais agora?</p><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><sc-for list="{{areas}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.sel}}">{{c.label}}</button></sc-for></div></div><div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Numa frase, como está a sua semana?</p><textarea name="frase" rows="3" placeholder="Ex.: corrida, com pouco tempo para mim." style="font: inherit; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px 16px; border: 1px solid #D3D3F2; border-radius: 12px; background: #FFFFFF; color: #1F2042; resize: vertical"></textarea></div>
+<p class="lbl" style="margin: 14px 0 0; color: #B0402B">{{erro}}</p>
+<button type="submit" class="pill" style="margin-top: 14px">Concluir o dia 1</button>
+</form></sc-if>
+<sc-if value="{{ver2}}" hint-placeholder-val="{{false}}"><form class="card" onSubmit="{{concluir2}}">
+<p class="lbl" style="margin: 0">Dia 2 de 7</p>
+<h2 class="h" style="font-weight: 700; font-size: 28px; margin-top: 6px">Seu melhor horário</h2>
+<p style="margin: 8px 0 0; color: #4A4C74">Todo mundo rende mais em alguma parte do dia. Eu quero saber qual é a sua.</p>
+<div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Em que parte do dia você rende mais?</p><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><sc-for list="{{horas}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.sel}}">{{c.label}}</button></sc-for></div></div><div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Quanto tempo de foco cabe num dia comum?</p><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><sc-for list="{{focos}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.sel}}">{{c.label}}</button></sc-for></div></div>
+<p class="lbl" style="margin: 14px 0 0; color: #B0402B">{{erro}}</p>
+<button type="submit" class="pill" style="margin-top: 14px">Concluir o dia 2</button>
+</form></sc-if>
+<sc-if value="{{ver3}}" hint-placeholder-val="{{false}}"><form class="card" onSubmit="{{concluir3}}">
+<p class="lbl" style="margin: 0">Dia 3 de 7</p>
+<h2 class="h" style="font-weight: 700; font-size: 28px; margin-top: 6px">Três coisas da semana</h2>
+<p style="margin: 8px 0 0; color: #4A4C74">Três já é bastante. O resto pode esperar a próxima semana.</p>
+<div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Quais são as três coisas desta semana?</p><input name="p1" autocomplete="off" placeholder="Primeira" style="min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #D3D3F2; background: #FFFFFF; font: inherit; color: #1F2042; box-sizing: border-box; width: 100%; margin-top: 8px"><input name="p2" autocomplete="off" placeholder="Segunda" style="min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #D3D3F2; background: #FFFFFF; font: inherit; color: #1F2042; box-sizing: border-box; width: 100%; margin-top: 8px"><input name="p3" autocomplete="off" placeholder="Terceira" style="min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #D3D3F2; background: #FFFFFF; font: inherit; color: #1F2042; box-sizing: border-box; width: 100%; margin-top: 8px"></div><p class="lbl" style="margin: 10px 0 0; font-weight: 500">Eu coloco as três no seu Trabalho, para esta semana.</p>
+<p class="lbl" style="margin: 14px 0 0; color: #B0402B">{{erro}}</p>
+<button type="submit" class="pill" style="margin-top: 14px">Concluir o dia 3</button>
+</form></sc-if>
+<sc-if value="{{ver4}}" hint-placeholder-val="{{false}}"><form class="card" onSubmit="{{concluir4}}">
+<p class="lbl" style="margin: 0">Dia 4 de 7</p>
+<h2 class="h" style="font-weight: 700; font-size: 28px; margin-top: 6px">Dinheiro sem susto</h2>
+<p style="margin: 8px 0 0; color: #4A4C74">Uma conta esquecida pesa mais do que dez lembradas. Vamos começar por ela.</p>
+<div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Qual conta você mais esquece?</p><input name="conta" autocomplete="off" placeholder="Ex.: cartão de crédito" style="min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #D3D3F2; background: #FFFFFF; font: inherit; color: #1F2042; box-sizing: border-box; width: 100%; margin-top: 8px"></div><div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Em que dia ela vence?</p><input name="dia" autocomplete="off" placeholder="Dia do mês" inputmode="numeric" style="min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #D3D3F2; background: #FFFFFF; font: inherit; color: #1F2042; box-sizing: border-box; width: 100%; margin-top: 8px"></div><div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Quanto costuma ser? Se não souber, pode deixar em branco.</p><input name="valor" autocomplete="off" placeholder="R$ 0,00" inputmode="decimal" style="min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #D3D3F2; background: #FFFFFF; font: inherit; color: #1F2042; box-sizing: border-box; width: 100%; margin-top: 8px"></div><p class="lbl" style="margin: 10px 0 0; font-weight: 500">Eu cadastro essa conta nas suas Finanças e aviso quando estiver perto.</p>
+<p class="lbl" style="margin: 14px 0 0; color: #B0402B">{{erro}}</p>
+<button type="submit" class="pill" style="margin-top: 14px">Concluir o dia 4</button>
+</form></sc-if>
+<sc-if value="{{ver5}}" hint-placeholder-val="{{false}}"><form class="card" onSubmit="{{concluir5}}">
+<p class="lbl" style="margin: 0">Dia 5 de 7</p>
+<h2 class="h" style="font-weight: 700; font-size: 28px; margin-top: 6px">Um hábito pequeno</h2>
+<p style="margin: 8px 0 0; color: #4A4C74">Pequeno de verdade. Algo que caiba em dois minutos, mesmo num dia ruim.</p>
+<div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Qual hábito cabe em dois minutos?</p><input name="habito" autocomplete="off" placeholder="Ex.: beber um copo de água ao acordar" style="min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #D3D3F2; background: #FFFFFF; font: inherit; color: #1F2042; box-sizing: border-box; width: 100%; margin-top: 8px"></div><p class="lbl" style="margin: 10px 0 0; font-weight: 500">Eu coloco esse hábito nos seus Hábitos, para marcar dia a dia.</p>
+<p class="lbl" style="margin: 14px 0 0; color: #B0402B">{{erro}}</p>
+<button type="submit" class="pill" style="margin-top: 14px">Concluir o dia 5</button>
+</form></sc-if>
+<sc-if value="{{ver6}}" hint-placeholder-val="{{false}}"><form class="card" onSubmit="{{concluir6}}">
+<p class="lbl" style="margin: 0">Dia 6 de 7</p>
+<h2 class="h" style="font-weight: 700; font-size: 28px; margin-top: 6px">A casa em dia</h2>
+<p style="margin: 8px 0 0; color: #4A4C74">Uma tarefa fixa, num dia fixo. A casa agradece e a cabeça também.</p>
+<div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Qual tarefa da casa você quer deixar fixa?</p><input name="casa" autocomplete="off" placeholder="Ex.: lavar a roupa" style="min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #D3D3F2; background: #FFFFFF; font: inherit; color: #1F2042; box-sizing: border-box; width: 100%; margin-top: 8px"></div><div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">Em que dia da semana?</p><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><sc-for list="{{diasCasa}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.sel}}">{{c.label}}</button></sc-for></div></div><p class="lbl" style="margin: 10px 0 0; font-weight: 500">Eu coloco essa tarefa na rotina da Casa.</p>
+<p class="lbl" style="margin: 14px 0 0; color: #B0402B">{{erro}}</p>
+<button type="submit" class="pill" style="margin-top: 14px">Concluir o dia 6</button>
+</form></sc-if>
+<sc-if value="{{ver7}}" hint-placeholder-val="{{false}}"><form class="card" onSubmit="{{concluir7}}">
+<p class="lbl" style="margin: 0">Dia 7 de 7</p>
+<h2 class="h" style="font-weight: 700; font-size: 28px; margin-top: 6px">O que fica</h2>
+<p style="margin: 8px 0 0; color: #4A4C74">Hoje eu fecho a semana com você e monto o seu plano.</p>
+<div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">O que funcionou nesta semana?</p><textarea name="funcionou" rows="3" placeholder="Ex.: as três prioridades. Ficou mais leve." style="font: inherit; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px 16px; border: 1px solid #D3D3F2; border-radius: 12px; background: #FFFFFF; color: #1F2042; resize: vertical"></textarea></div><div style="margin-top: 18px"><p style="margin: 0; font-weight: 600">O que você quer manter daqui para frente?</p><textarea name="manter" rows="3" placeholder="Ex.: o bloco de foco de manhã." style="font: inherit; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px 16px; border: 1px solid #D3D3F2; border-radius: 12px; background: #FFFFFF; color: #1F2042; resize: vertical"></textarea></div>
+<p class="lbl" style="margin: 14px 0 0; color: #B0402B">{{erro}}</p>
+<button type="submit" class="pill" style="margin-top: 14px">Concluir o dia 7</button>
+</form></sc-if>
+
+<sc-if value="{{espera}}" hint-placeholder-val="{{false}}"><section class="card"><h2 class="h" style="font-weight: 700; font-size: 24px">{{esperaTit}}</h2><p class="empty">{{esperaTxt}}</p></section></sc-if>
+<sc-if value="{{temFeitos}}" hint-placeholder-val="{{false}}"><section class="card"><h2 class="h" style="font-weight: 700; font-size: 21px">Dias feitos</h2>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0"><sc-for list="{{feitos}}" as="f" hint-placeholder-count="0"><li class="row" style="min-height: 50px; gap: 12px"><span class="dot on"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="flex: 1; min-width: 0">{{f.t}}</span><span class="lbl">{{f.d}}</span></li></sc-for></ul>
+<sc-if value="{{podeRecomecar}}" hint-placeholder-val="{{false}}"><button type="button" class="ghost" onClick="{{recomecar}}" style="margin-top: 14px; font-size: 14px">Recomeçar os 7 dias</button></sc-if>
+</section></sc-if>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { v: 0, sel: {}, erro: '' }; }
+
+  load(k, d) { try { const v = window.localStorage.getItem((window.__rns || 'rumavi:') + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  save(k, v) { try { window.localStorage.setItem((window.__rns || 'rumavi:') + k, JSON.stringify(v)); } catch (e) {} }
+  bump() { this.setState({ v: (this.state.v || 0) + 1 }); }
+  key(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  dayOf(off) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + off); return d; }
+  week(base) { const d = new Date(base); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return Array.from({ length: 7 }, (_, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return x; }); }
+  weekLabel(w) { const a = w[0], b = w[6]; const m = (x) => x.toLocaleDateString('pt-BR', { month: 'long' }); return a.getMonth() === b.getMonth() ? 'Semana de ' + a.getDate() + ' a ' + b.getDate() + ' de ' + m(b) : 'Semana de ' + a.getDate() + ' de ' + m(a) + ' a ' + b.getDate() + ' de ' + m(b); }
+  cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  fmtMin(m) { m = Math.round(m || 0); const h = Math.floor(m / 60), r = m % 60; return h ? h + 'h' + (r ? ' ' + r + 'min' : '') : r + ' min'; }
+  plural(n, um, varios, zero) { return n === 0 ? zero : (n === 1 ? um : varios.replace('{n}', n)); }
+  tasks() { const hoje = this.key(this.dayOf(0)); return this.load('tarefas', []).map((t) => t.date ? t : Object.assign({}, t, { date: hoje })); }
+  setTasks(l) { this.save('tarefas', l); this.bump(); }
+  sessions() { return this.load('estudos', []); }
+  setSessions(l) { this.save('estudos', l); this.bump(); }
+  form(e) { if (e && e.preventDefault) e.preventDefault(); return e && (e.currentTarget || e.target); }
+  taskVM(t) {
+    return { label: t.label, alta: !!t.alta, done: !!t.done, open: !t.done, pressed: t.done ? 'true' : 'false',
+      toggle: () => this.setTasks(this.tasks().map((x) => x.id === t.id ? Object.assign({}, x, { done: !x.done, doneAt: !x.done ? this.key(this.dayOf(0)) : null }) : x)),
+      remove: () => this.setTasks(this.tasks().filter((x) => x.id !== t.id)) };
+  }
+  barsFor(days, values, fmt) {
+    const max = Math.max(1, ...values);
+    const hoje = this.key(this.dayOf(0));
+    const nomes = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+    return days.map((d, i) => {
+      const isHoje = this.key(d) === hoje;
+      const h = values[i] ? Math.max(10, Math.round(values[i] / max * 110)) : 6;
+      return { n: fmt ? fmt(values[i]) : String(values[i]), dia: nomes[i] + '\n' + d.getDate(),
+        style: 'display: block; width: 100%; max-width: 44px; height: ' + h + 'px; border-radius: 10px; background: ' + (isHoje ? '#5552CC; box-shadow: 0 0 12px rgba(85,82,204,.55)' : (values[i] ? '#1F2042' : '#D3D3F2')),
+        lstyle: 'white-space: pre-line; line-height: 1.3' + (isHoje ? '; color: #5552CC; font-weight: 600' : '') };
+    });
+  }
+  dadosTxt() { const m = window.__rumaviModo; return m === 'dono' ? 'Seus dados ficam salvos na sua conta e aparecem em qualquer aparelho.' : (m === 'demo' ? 'Demonstração. Nada daqui fica guardado.' : 'Seus dados ficam só neste navegador.'); }
+  restore(e) {
+    const f = e && e.target && e.target.files && e.target.files[0];
+    if (!f) return;
+    const ns = window.__rns || 'rumavi:';
+    f.text().then((txt) => {
+      const data = JSON.parse(txt);
+      const ks = Object.keys(data).filter((k) => /^rumavi(-demo)?:/.test(k) && typeof data[k] === 'string');
+      if (!ks.length) { window.alert('Esse arquivo não parece um backup do Rumavi.'); return; }
+      if (!window.confirm('Restaurar ' + ks.length + ' registros deste backup? O que for igual aqui será substituído.')) return;
+      ks.forEach((k) => window.localStorage.setItem(ns + k.replace(/^rumavi(-demo)?:/, ''), data[k]));
+      window.location.reload();
+    }).catch(() => window.alert('Não consegui ler esse arquivo.'));
+  }
+  backup() {
+    try {
+      const data = {};
+      for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k.indexOf(window.__rns || 'rumavi:') === 0) data[k] = window.localStorage.getItem(k); }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.download = 'rumavi-backup-' + this.key(new Date()) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) {}
+  }
+
+  mk(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  brl(v) { return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  num(s) { s = String(s == null ? '' : s).trim().replace(/[R$\s]/g, ''); if (s.indexOf(',') >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); const n = parseFloat(s); return isFinite(n) ? Math.round(n * 100) / 100 : 0; }
+  uid() { return String(Date.now()) + Math.random().toString(36).slice(2, 6); }
+  cell(label, i, idx, on, enabled, toggle) {
+    const wds = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+    const fut = i > idx, today = i === idx, off = fut || !enabled;
+    return {
+      wd: wds[i], pressed: on ? 'true' : 'false',
+      aria: label + ', ' + wds[i] + (on ? ', feito' : (enabled ? ', não feito' : ', não se aplica')),
+      style: 'min-height: 58px; padding: 6px 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: inherit; cursor: ' + (off ? 'default' : 'pointer') + '; ' +
+        (on ? 'background: #5552CC; color: #FFFFFF; border: 1px solid #5552CC; box-shadow: 0 0 10px rgba(85,82,204,.45)'
+            : (enabled ? 'background: #FFFFFF; color: ' + (today ? '#5552CC' : '#4A4C74') + '; border: ' + (today ? '2px solid #5552CC' : '1px solid #D3D3F2')
+                       : 'background: transparent; color: #7C7EA3; border: 1px dashed #D3D3F2')) +
+        (fut && enabled ? '; opacity: .4' : ''),
+      mark: 'display: grid; place-items: center; height: 16px; visibility: ' + (on ? 'visible' : 'hidden'),
+      toggle: () => { if (!off) toggle(); }
+    };
+  }
+  markToggle(key, id, i) {
+    const all = this.load(key, {});
+    const cur = all[id] || [];
+    all[id] = cur.indexOf(i) >= 0 ? cur.filter((x) => x !== i) : cur.concat([i]);
+    this.save(key, all);
+    this.bump();
+  }
+  streak(prefix, id) {
+    const cache = {};
+    const marked = (x) => { const w = this.week(x); const k = prefix + this.mk(w[0]); if (!(k in cache)) cache[k] = this.load(k, {}); return (cache[k][id] || []).indexOf((x.getDay() + 6) % 7) >= 0; };
+    const x = this.dayOf(0);
+    if (!marked(x)) x.setDate(x.getDate() - 1);
+    let n = 0;
+    while (n < 400 && marked(x)) { n++; x.setDate(x.getDate() - 1); }
+    return n;
+  }
+  baseOut() { return { backup: () => this.backup(), restore: (e) => this.restore(e), conta: window.__rumaviModo === 'demo' ? 'Demonstração' : '', dadosTxt: this.dadosTxt() }; }
+  renderVals() {
+    const s = this.state || {};
+    const out = this.baseOut();
+
+    const TIT = ["Onde o seu tempo vai", "Seu melhor horário", "Três coisas da semana", "Dinheiro sem susto", "Um hábito pequeno", "A casa em dia", "O que fica"];
+    const AREAS = ["Trabalho", "Finanças", "Estudo", "Saúde", "Casa", "Hábitos"];
+    const demo = window.__rumaviModo === 'demo';
+    const hoje = this.key(this.dayOf(0));
+    const st = this.load('sete', { dias: {} });
+    const feitos = Object.keys(st.dias || {}).map(Number).filter((n) => st.dias[n] && st.dias[n].feito).sort((a, b) => a - b);
+    const prox = feitos.length ? feitos[feitos.length - 1] + 1 : 1;
+    const ultimoDia = feitos.length ? st.dias[feitos[feitos.length - 1]].data : null;
+    const liberado = prox <= 7 && (prox === 1 || demo || ultimoDia < hoje);
+    out.sub = prox > 7 ? 'Concluído' : (feitos.length ? 'Dia ' + Math.min(prox, 7) + ' de 7' : 'Dez minutos por dia, durante uma semana');
+    out.progAria = feitos.length + ' de 7 dias feitos';
+    out.prog = [1, 2, 3, 4, 5, 6, 7].map((n) => ({ style: 'height: 8px; border-radius: 4px; background: ' + (feitos.indexOf(n) >= 0 ? '#5552CC; box-shadow: 0 0 10px rgba(85,82,204,.45)' : (n === prox && liberado ? '#1F2042' : '#D3D3F2')) }));
+    for (let n = 1; n <= 7; n++) out['ver' + n] = liberado && n === prox;
+    out.espera = prox <= 7 && !liberado;
+    out.esperaTit = 'O dia ' + prox + ' abre amanhã.';
+    out.esperaTxt = 'Um dia por vez. Enquanto isso, o que você montou já está no seu painel.';
+    out.pronto = prox > 7;
+    out.erro = s.erro || '';
+    out.temFeitos = feitos.length > 0;
+    out.feitos = feitos.map((n) => ({ t: 'Dia ' + n + '. ' + TIT[n - 1], d: st.dias[n].data.split('-').reverse().slice(0, 2).join('/') }));
+    out.podeRecomecar = prox > 7 || demo;
+    out.recomecar = () => { if (window.confirm('Recomeçar os 7 dias? O que já foi para o painel continua lá.')) { this.save('sete', { dias: {} }); this.setState({ sel: {}, erro: '' }); } };
+    const sel = s.sel || {};
+    const pick = (grp, val, multi) => () => {
+      const cur = sel[grp];
+      let nv;
+      if (multi) { const arr = cur || []; nv = arr.indexOf(val) >= 0 ? arr.filter((x) => x !== val) : arr.concat([val]); }
+      else nv = cur === val ? null : val;
+      this.setState({ sel: Object.assign({}, sel, { [grp]: nv }), erro: '' });
+    };
+    const chipList = (grp, vals, multi) => vals.map((v) => { const on = multi ? (sel[grp] || []).indexOf(v) >= 0 : sel[grp] === v; return { label: v, cls: on ? 'chip on' : 'chip', sel: on ? 'true' : 'false', pick: pick(grp, v, multi) }; });
+    out.areas = chipList('areas', AREAS, true);
+    out.horas = chipList('hora', ['Manhã', 'Tarde', 'Noite'], false);
+    out.focos = chipList('foco', ['30 min', '1 hora', '2 horas', 'Mais de 2 horas'], false);
+    out.diasCasa = chipList('diaCasa', ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'], false);
+    const salvar = (n, dados) => {
+      const cur = this.load('sete', { dias: {} });
+      cur.dias = cur.dias || {};
+      cur.dias[n] = Object.assign({ feito: true, data: hoje }, dados);
+      if (n === 1) cur.inicio = hoje;
+      this.save('sete', cur);
+      this.setState({ sel: {}, erro: '' });
+      window.scrollTo(0, 0);
+    };
+    const falta = (msg) => this.setState({ erro: msg });
+    const val = (f, k) => String((f.elements[k] && f.elements[k].value) || '').trim();
+    out.concluir1 = (e) => { const f = this.form(e); if (!(sel.areas || []).length) return falta('Escolha pelo menos uma área.'); salvar(1, { areas: sel.areas, frase: val(f, 'frase') }); };
+    out.concluir2 = (e) => { this.form(e); if (!sel.hora || !sel.foco) return falta('Escolha o horário e o tempo de foco.'); salvar(2, { hora: sel.hora, foco: sel.foco }); };
+    out.concluir3 = (e) => {
+      const f = this.form(e); const ps = ['p1', 'p2', 'p3'].map((k) => val(f, k)).filter((x) => x);
+      if (!ps.length) return falta('Escreva pelo menos uma coisa.');
+      const w = this.week(this.dayOf(0)); const fim = this.key(w[6]);
+      this.save('tarefas', this.load('tarefas', []).concat(ps.map((p, i) => ({ id: this.uid() + i, label: p, date: fim, alta: true, done: false }))));
+      salvar(3, { prioridades: ps });
+    };
+    out.concluir4 = (e) => {
+      const f = this.form(e); const nome = val(f, 'conta'); if (!nome) return falta('Escreva o nome da conta.');
+      const dia = parseInt(val(f, 'dia'), 10);
+      this.save('fin:contas', this.load('fin:contas', []).concat([{ id: this.uid(), nome: nome, valor: this.num(val(f, 'valor')), dia: dia >= 1 && dia <= 31 ? dia : null }]));
+      salvar(4, { conta: nome, dia: dia >= 1 && dia <= 31 ? dia : null });
+    };
+    out.concluir5 = (e) => { const f = this.form(e); const h = val(f, 'habito'); if (!h) return falta('Escreva o hábito.');
+      this.save('habitos', this.load('habitos', []).concat([{ id: this.uid(), label: h }])); salvar(5, { habito: h }); };
+    out.concluir6 = (e) => {
+      const f = this.form(e); const t = val(f, 'casa'); if (!t || !sel.diaCasa) return falta('Escreva a tarefa e escolha o dia.');
+      const i = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].indexOf(sel.diaCasa);
+      this.save('casa:rotina', (this.load('casa:rotina', null) || []).concat([{ id: this.uid(), label: t, dias: [i] }]));
+      salvar(6, { casa: t, diaCasa: sel.diaCasa });
+    };
+    out.concluir7 = (e) => { const f = this.form(e); const a = val(f, 'funcionou'), b = val(f, 'manter'); if (!a && !b) return falta('Escreva pelo menos uma das duas.'); salvar(7, { funcionou: a, manter: b }); };
+    // o plano, montado com as respostas
+    const d = st.dias || {};
+    const plano = [];
+    if (d[1]) plano.push({ k: 'O que pesa', v: (d[1].areas || []).join(', ') + (d[1].frase ? '. ' + d[1].frase : '') });
+    if (d[2]) plano.push({ k: 'Meu horário', v: 'Rendo mais de ' + (d[2].hora || '').toLowerCase() + '. Cabe ' + d[2].foco + ' de foco por dia.' });
+    if (d[3]) plano.push({ k: 'Prioridades', v: (d[3].prioridades || []).join(' · ') });
+    if (d[4]) plano.push({ k: 'Dinheiro', v: d[4].conta + (d[4].dia ? ', vence dia ' + d[4].dia : '') });
+    if (d[5]) plano.push({ k: 'Hábito', v: d[5].habito });
+    const TODO = { Seg: 'toda segunda', Ter: 'toda terça', Qua: 'toda quarta', Qui: 'toda quinta', Sex: 'toda sexta', 'Sáb': 'todo sábado', Dom: 'todo domingo' };
+    if (d[6]) plano.push({ k: 'Casa', v: d[6].casa + ', ' + (TODO[d[6].diaCasa] || '') });
+    if (d[7]) { if (d[7].funcionou) plano.push({ k: 'Funcionou', v: d[7].funcionou }); if (d[7].manter) plano.push({ k: 'Fica', v: d[7].manter }); }
+    out.plano = plano;
+    return out;
+  }
+}
+</script>
+</body>
+</html>

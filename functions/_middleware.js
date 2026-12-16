@@ -2,7 +2,7 @@
 // A conta da dona fica nas variáveis secretas USUARIO e SENHA do Cloudflare (nunca no código).
 // A conta demo (demo / 123456789) abre tudo zerado, com dados separados.
 
-const PROTEGIDAS = ['/painel', '/trabalho', '/financas', '/estudo', '/saude', '/casa', '/habitos', '/metodo', '/historico'];
+const PROTEGIDAS = ['/painel', '/trabalho', '/financas', '/estudo', '/saude', '/casa', '/habitos', '/metodo', '/historico', '/sete-dias', '/conta'];
 const DEMO_USER = 'demo';
 const DEMO_PASS = '123456789';
 const DIAS = 30;
@@ -31,7 +31,27 @@ function cookies(req) {
   return out;
 }
 
-function chave(env) { return 'rumavi|' + (env.USUARIO || '') + '|' + (env.SENHA || ''); }
+async function senhaGuardada(env) {
+  if (!env.DADOS) return null;
+  return await env.DADOS.get('conta:senha', 'json');
+}
+
+async function pbkdf2(senha, salt) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(senha), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash: 'SHA-256' }, k, 256);
+  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function senhaConfere(env, senha) {
+  const g = await senhaGuardada(env);
+  if (g && g.hash && g.salt) return igual(await pbkdf2(senha, g.salt), g.hash);
+  return !!env.SENHA && igual(senha, env.SENHA);
+}
+
+async function chave(env) {
+  const g = await senhaGuardada(env);
+  return 'rumavi|' + (env.USUARIO || '') + '|' + (g && g.hash ? g.hash : (env.SENHA || ''));
+}
 
 async function sessao(req, env) {
   const v = cookies(req).rumavi_sessao;
@@ -40,7 +60,7 @@ async function sessao(req, env) {
   if (!modo || !exp || !sig || Number(exp) < Date.now()) return null;
   if (modo !== 'dono' && modo !== 'demo') return null;
   if (modo === 'dono' && !env.SENHA) return null;
-  const ok = igual(sig, await assinar(chave(env), modo + '.' + exp));
+  const ok = igual(sig, await assinar(await chave(env), modo + '.' + exp));
   return ok ? modo : null;
 }
 
@@ -53,32 +73,69 @@ function redirecionar(para, headers) {
 
 const LIMITE = 8;
 
+function destino(v) {
+  const p = String(v || '').replace(/\/$/, '');
+  return PROTEGIDAS.includes(p) ? p : '/painel';
+}
+
+// trocar a senha: só a dona, conferindo a atual
+async function trocarSenha(req, env) {
+  const volta = (c) => redirecionar('/conta?r=' + c);
+  if ((await sessao(req, env)) !== 'dono') return volta('demo');
+  if (!env.DADOS) return volta('erro');
+  const ip = req.headers.get('CF-Connecting-IP') || 'local';
+  const tk = 'tent:' + ip;
+  const tent = Number(await env.DADOS.get(tk)) || 0;
+  if (tent >= LIMITE) return volta('bloqueado');
+  const form = await req.formData().catch(() => null);
+  const atual = String((form && form.get('atual')) || '');
+  const nova = String((form && form.get('nova')) || '');
+  const conf = String((form && form.get('confirma')) || '');
+  if (!(await senhaConfere(env, atual))) { await env.DADOS.put(tk, String(tent + 1), { expirationTtl: 900 }); await new Promise((r) => setTimeout(r, 900)); return volta('atual'); }
+  if (nova.length < 8) return volta('curta');
+  if (nova !== conf) return volta('diferente');
+  const salt = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  await env.DADOS.put('conta:senha', JSON.stringify({ salt: salt, hash: await pbkdf2(nova, salt), em: Date.now() }));
+  // a sessão antiga deixa de valer; esta continua com uma nova assinatura
+  const exp = Date.now() + DIAS * 864e5;
+  const sig = await assinar(await chave(env), 'dono.' + exp);
+  const h = new Headers();
+  const base = '; Path=/; Max-Age=' + DIAS * 86400 + '; Secure; SameSite=Lax';
+  h.append('Set-Cookie', 'rumavi_sessao=dono.' + exp + '.' + sig + base + '; HttpOnly');
+  h.append('Set-Cookie', 'rumavi_modo=dono' + base);
+  h.set('Location', '/conta?r=ok');
+  h.set('Cache-Control', 'no-store');
+  return new Response(null, { status: 303, headers: h });
+}
+
 async function entrar(req, env) {
   const ip = req.headers.get('CF-Connecting-IP') || 'local';
   const tk = 'tent:' + ip;
   const tent = env.DADOS ? Number(await env.DADOS.get(tk)) || 0 : 0;
-  if (tent >= LIMITE) return redirecionar('/entrar?erro=2');
   const form = await req.formData().catch(() => null);
+  const para = destino(form && form.get('para'));
+  const q = para !== '/painel' ? '&para=' + encodeURIComponent(para) : '';
+  if (tent >= LIMITE) return redirecionar('/entrar?erro=2' + q);
   const user = String((form && form.get('usuario')) || '').trim().replace(/^@/, '').toLowerCase();
   const pass = String((form && form.get('senha')) || '');
   let modo = null;
   const dono = String(env.USUARIO || '').replace(/^@/, '').toLowerCase();
-  if (dono && env.SENHA && igual(user, dono) && igual(pass, env.SENHA)) modo = 'dono';
+  if (dono && igual(user, dono) && (await senhaConfere(env, pass))) modo = 'dono';
   else if (igual(user, DEMO_USER) && igual(pass, DEMO_PASS)) modo = 'demo';
   if (!modo) {
     if (env.DADOS) await env.DADOS.put(tk, String(tent + 1), { expirationTtl: 900 });
     await new Promise((r) => setTimeout(r, 900));
-    if (tent + 1 >= LIMITE) return redirecionar('/entrar?erro=2');
-    return redirecionar('/entrar?erro=1');
+    if (tent + 1 >= LIMITE) return redirecionar('/entrar?erro=2' + q);
+    return redirecionar('/entrar?erro=1' + q);
   }
   if (env.DADOS && tent) await env.DADOS.delete(tk);
   const exp = Date.now() + DIAS * 864e5;
-  const sig = await assinar(chave(env), modo + '.' + exp);
+  const sig = await assinar(await chave(env), modo + '.' + exp);
   const h = new Headers();
   const base = '; Path=/; Max-Age=' + DIAS * 86400 + '; Secure; SameSite=Lax';
   h.append('Set-Cookie', 'rumavi_sessao=' + modo + '.' + exp + '.' + sig + base + '; HttpOnly');
   h.append('Set-Cookie', 'rumavi_modo=' + modo + base);
-  return redirecionar('/painel', h);
+  return redirecionar(para, h);
 }
 
 function sair() {
@@ -117,15 +174,16 @@ export async function onRequest(ctx) {
   if (p === '/api/entrar' && request.method === 'POST') return entrar(request, env);
   if (p === '/api/sair') return sair();
   if (p === '/api/dados') return dados(request, env);
+  if (p === '/api/senha' && request.method === 'POST') return trocarSenha(request, env);
 
   if (PROTEGIDAS.includes(p)) {
     const modo = await sessao(request, env);
-    if (!modo) return redirecionar('/entrar');
+    if (!modo) return redirecionar(p === '/painel' ? '/entrar' : '/entrar?para=' + encodeURIComponent(p));
     const res = await ctx.next();
     const r = new Response(res.body, res);
     r.headers.set('Cache-Control', 'no-store');
     return r;
   }
-  if (p === '/entrar' && (await sessao(request, env))) return redirecionar('/painel');
+  if (p === '/entrar' && (await sessao(request, env))) return redirecionar(destino(url.searchParams.get('para')));
   return ctx.next();
 }

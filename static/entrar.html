@@ -55,6 +55,7 @@ html[data-tema=escuro] .logo rect{fill:#2E3A66}
 <div class="erro" id="erro" role="alert">Usuário ou senha não conferem.</div>
 <div class="erro" id="erro2" role="alert">Muitas tentativas. Espere 15 minutos e tente de novo.</div>
 <form method="post" action="/api/entrar" id="f">
+<input type="hidden" name="para" id="para">
 <label for="usuario">Usuário</label>
 <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 <label for="senha">Senha</label>
@@ -66,6 +67,7 @@ html[data-tema=escuro] .logo rect{fill:#2E3A66}
 <p class="nota" id="baixar" style="display:none"><a href="#" style="color:#5552CC;font-weight:600">Baixar o Rumavi no celular</a></p>
 </main>
 <script>
+(function () { var m = /[?&]para=([^&]+)/.exec(location.search); if (m) document.getElementById('para').value = decodeURIComponent(m[1]); })();
 if (/[?&]erro=1/.test(location.search)) document.getElementById('erro').style.display = 'block';
 if (/[?&]erro=2/.test(location.search)) document.getElementById('erro2').style.display = 'block';
 function limparDemo() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('rumavi-demo:') === 0) localStorage.removeItem(k); }); } catch (e) {} }
