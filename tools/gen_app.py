@@ -487,5 +487,6 @@ if __name__ == '__main__':
     for file, name, html, h in PAGES:
         if file in ('Painel.dc.html', 'Trabalho.dc.html', 'Estudo.dc.html'):
             continue  # feitas por tools/gen_orbita.py
-        open(os.path.join(OUT, file), 'w', encoding='utf-8').write(html)
+        from palette_orbita import apply as _pal
+        open(os.path.join(OUT, file), 'w', encoding='utf-8').write(_pal(html))
         print(file, len(html))

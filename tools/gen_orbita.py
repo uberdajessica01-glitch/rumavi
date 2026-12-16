@@ -495,5 +495,6 @@ PAGES = [
 if __name__ == '__main__':
     for file, title, main, logic, h in PAGES:
         html = page(file, title, main, logic, h)
-        open(os.path.join(OUT, file), 'w', encoding='utf-8').write(html)
+        from palette_orbita import apply as _pal
+        open(os.path.join(OUT, file), 'w', encoding='utf-8').write(_pal(html))
         print(file, len(html))

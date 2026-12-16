@@ -11,38 +11,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FFFFFF}
-a{color:#0A6CFF}a:hover{color:#0050CC}
-.h{font-family:'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;color:#000000;margin:0;letter-spacing:-0.025em}
-.card{background:#F5F5F7;border-radius:22px;padding:24px;box-sizing:border-box;min-width:0}
-.lbl{font-size:13px;font-weight:600;color:#6E6E73}
-.empty{margin:14px 0 0;color:#6E6E73;font-size:15px}
-.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:#1D1D1F}
-.nav a:hover{background:#F5F5F7;color:#1D1D1F}
-.nav a[aria-current]{background:#0A6CFF;color:#FFFFFF;box-shadow:0 4px 16px rgba(10,108,255,.35)}
+body{margin:0;background-color:#DCE7F7;background-image:radial-gradient(900px 620px at 88% -8%, rgba(150,196,240,.6), transparent 62%), radial-gradient(760px 640px at -8% 55%, rgba(255,255,255,.75), transparent 60%), radial-gradient(700px 520px at 60% 110%, rgba(170,205,245,.55), transparent 60%);background-attachment:fixed}
+a{color:#5552CC}a:hover{color:#4644B8}
+.h{font-family:'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;color:#1F2042;margin:0;letter-spacing:-0.025em}
+.card{background-color:rgba(255,255,255,.34);background-image:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 50px rgba(70,60,160,.16);border-radius:22px;padding:24px;box-sizing:border-box;min-width:0}
+.lbl{font-size:13px;font-weight:600;color:#4A4C74}
+.empty{margin:14px 0 0;color:#4A4C74;font-size:15px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:#1F2042}
+.nav a:hover{background:rgba(255,255,255,.55);color:#1F2042}
+.nav a[aria-current]{background:#5552CC;color:#FFFFFF;box-shadow:0 4px 16px rgba(85,82,204,.35)}
 .path{margin-left:auto;font-size:13px;opacity:.7}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .add{display:flex;gap:8px;margin-top:16px}
-.add input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #D2D2D7;background:#FFFFFF;font:inherit;color:#1D1D1F}
-.add input:focus,textarea:focus{outline:2px solid #0A6CFF;outline-offset:1px}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:980px;border:0;background:#0A6CFF;color:#FFFFFF;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:0 4px 18px rgba(10,108,255,.35)}
+.add input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #D3D3F2;background:#FFFFFF;font:inherit;color:#1F2042}
+.add input:focus,textarea:focus{outline:2px solid #5552CC;outline-offset:1px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:980px;border:0;background:#5552CC;color:#FFFFFF;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:0 4px 18px rgba(85,82,204,.35)}
 .pill:hover{color:#FFFFFF;filter:brightness(1.08)}
-.ghost{min-height:44px;padding:0 18px;border-radius:980px;border:1px solid #D2D2D7;background:#FFFFFF;color:#1D1D1F;font:inherit;font-weight:600;cursor:pointer}
-.chk{flex:1;min-width:0;min-height:52px;display:flex;align-items:center;gap:14px;background:none;border:0;padding:8px 0;text-align:left;font:inherit;color:#1D1D1F;cursor:pointer}
-.dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #C7C7CC;box-sizing:border-box;display:grid;place-items:center}
-.dot.on{background:#0A6CFF;border-color:#0A6CFF;box-shadow:0 0 10px rgba(10,108,255,.55)}
-.lab{overflow-wrap:anywhere}.lab.done{color:#6E6E73;text-decoration:line-through}
-.x{flex:none;width:44px;height:44px;border:0;background:none;color:#6E6E73;cursor:pointer;border-radius:50%;display:grid;place-items:center}
-.x:hover{background:#E8E8ED}
-@media (max-width:760px){.side-foot{display:none}.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#F5F5F7}.path{display:none}}
+.ghost{min-height:44px;padding:0 18px;border-radius:980px;border:1px solid #D3D3F2;background:#FFFFFF;color:#1F2042;font:inherit;font-weight:600;cursor:pointer}
+.chk{flex:1;min-width:0;min-height:52px;display:flex;align-items:center;gap:14px;background:none;border:0;padding:8px 0;text-align:left;font:inherit;color:#1F2042;cursor:pointer}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #A9A8D0;box-sizing:border-box;display:grid;place-items:center}
+.dot.on{background:#5552CC;border-color:#5552CC;box-shadow:0 0 10px rgba(85,82,204,.55)}
+.lab{overflow-wrap:anywhere}.lab.done{color:#4A4C74;text-decoration:line-through}
+.x{flex:none;width:44px;height:44px;border:0;background:none;color:#4A4C74;cursor:pointer;border-radius:50%;display:grid;place-items:center}
+.x:hover{background:#E4E3F7}
+@media (max-width:760px){.side-foot{display:none}.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:rgba(255,255,255,.55)}.path{display:none}}
 </style>
 </helmet>
-<div style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #1D1D1F; background: #FFFFFF; font-size: 16px; line-height: 1.5; min-height: 100vh">
-<header style="background: #000000">
+<div style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #1F2042; background-color: #DCE7F7; background-image: radial-gradient(900px 620px at 88% -8%, rgba(150,196,240,.6), transparent 62%), radial-gradient(760px 640px at -8% 55%, rgba(255,255,255,.75), transparent 60%), radial-gradient(700px 520px at 60% 110%, rgba(170,205,245,.55), transparent 60%); background-attachment: fixed; font-size: 16px; line-height: 1.5; min-height: 100vh">
+<header style="background: #1F2042">
 <div style="max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
 <a href="Painel.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="Rumavi, visão geral">
-<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FFFFFF"></rect><path d="M10 12 L18.5 28 L29.5 10.5" fill="none" stroke="#000000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 10.5 H29.5 V17" fill="none" stroke="#0A6CFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<span class="h" style="font-weight: 700; font-size: 19px; letter-spacing: 0.06em; color: #FFFFFF">RUMA<span style="color: #3D8BFF">V</span>I</span>
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FFFFFF"></rect><path d="M10 12 L18.5 28 L29.5 10.5" fill="none" stroke="#1F2042" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 10.5 H29.5 V17" fill="none" stroke="#5552CC" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="h" style="font-weight: 700; font-size: 19px; letter-spacing: 0.06em; color: #FFFFFF">RUMA<span style="color: #8F8CF0">V</span>I</span>
 </a>
 <a href="Main.dc.html" style="color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none; opacity: .8">rumavi.com.br</a>
 </div>
@@ -59,20 +59,20 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 <a href="Habitos.dc.html" aria-current="page">Hábitos <span class="path">/habitos</span></a>
 <a href="Metodo.dc.html">Método <span class="path">/metodo</span></a>
 </nav>
-<div class="side-foot" style="margin-top: 20px; padding: 16px 14px 0; border-top: 1px solid #D2D2D7">
+<div class="side-foot" style="margin-top: 20px; padding: 16px 14px 0; border-top: 1px solid #D3D3F2">
 <p class="lbl" style="margin: 0; font-weight: 400; line-height: 1.5">Seus dados ficam só neste navegador.</p>
 <button type="button" class="ghost" onClick="{{backup}}" style="margin-top: 12px; font-size: 14px">Fazer backup</button>
 </div>
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div>
-<p class="lbl" style="margin: 0 0 6px"><a href="Painel.dc.html" style="color: #6E6E73">Painel</a> / Hábitos</p>
+<p class="lbl" style="margin: 0 0 6px"><a href="Painel.dc.html" style="color: #4A4C74">Painel</a> / Hábitos</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: end; justify-content: space-between">
 <h1 class="h" style="font-weight: 700; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05">Hábitos</h1>
 </div>
-<p style="margin: 10px 0 0; max-width: 640px; color: #6E6E73; font-size: 17px">Poucos hábitos, acompanhados dia a dia. Sem cobrança e sem ranking.</p>
+<p style="margin: 10px 0 0; max-width: 640px; color: #4A4C74; font-size: 17px">Poucos hábitos, acompanhados dia a dia. Sem cobrança e sem ranking.</p>
 </div>
-<div role="tablist" aria-label="Partes de Hábitos" style="display: inline-flex; gap: 2px; background: #F5F5F7; border-radius: 980px; padding: 4px; align-self: flex-start; max-width: 100%; overflow-x: auto; box-sizing: border-box">
+<div role="tablist" aria-label="Partes de Hábitos" style="display: inline-flex; gap: 2px; background: rgba(255,255,255,.55); border-radius: 980px; padding: 4px; align-self: flex-start; max-width: 100%; overflow-x: auto; box-sizing: border-box">
 <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{tab.sel}}" onClick="{{tab.pick}}" style="{{tab.style}}">{{tab.label}}</button></sc-for>
 </div>
 <sc-if value="{{is0}}" hint-placeholder-val="{{true}}">
@@ -86,7 +86,7 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 <sc-if value="{{e_habitos}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhum hábito escolhido. Comece por um só.</p></sc-if>
 <ul style="list-style: none; margin: 10px 0 0; padding: 0">
 <sc-for list="{{l_habitos}}" as="t" hint-placeholder-count="0">
-<li style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #D2D2D7">
+<li style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #D3D3F2">
 <button type="button" class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}">
 <sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><span class="dot on"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="lab done">{{t.label}}</span></sc-if>
 <sc-if value="{{t.open}}" hint-placeholder-val="{{true}}"><span class="dot"></span><span class="lab">{{t.label}}</span></sc-if>
@@ -104,7 +104,7 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 <sc-if value="{{is1}}" hint-placeholder-val="{{false}}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start"><section class="card">
 <h2 class="h" style="font-weight: 700; font-size: 21px">Esta semana</h2>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 90px; margin-top: 16px"><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span></div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 90px; margin-top: 16px"><span style="height: 8px; border-radius: 8px; background: #DCDBF3"></span><span style="height: 8px; border-radius: 8px; background: #DCDBF3"></span><span style="height: 8px; border-radius: 8px; background: #DCDBF3"></span><span style="height: 8px; border-radius: 8px; background: #DCDBF3"></span><span style="height: 8px; border-radius: 8px; background: #DCDBF3"></span><span style="height: 8px; border-radius: 8px; background: #DCDBF3"></span><span style="height: 8px; border-radius: 8px; background: #DCDBF3"></span></div>
 <div class="lbl" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; text-align: center; margin-top: 6px"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
 <p class="empty">Os pontos aparecem quando você marcar o primeiro hábito.</p>
 </section></div>
@@ -160,7 +160,7 @@ class Component extends DCLogic {
       out.tabs = c.tabs.map(([id, label]) => ({
         label: label,
         sel: s.tab === id ? 'true' : 'false',
-        style: base + (s.tab === id ? 'background: #FFFFFF; color: #000000; box-shadow: 0 1px 4px rgba(0,0,0,.14)' : 'background: transparent; color: #1D1D1F'),
+        style: base + (s.tab === id ? 'background: #FFFFFF; color: #1F2042; box-shadow: 0 1px 4px rgba(70,60,160,.14)' : 'background: transparent; color: #1F2042'),
         pick: () => this.setState({ tab: id })
       }));
       c.tabs.forEach(([id], i) => { out['is' + i] = s.tab === id; });
@@ -199,7 +199,7 @@ class Component extends DCLogic {
     const setAgua = (v) => { this.save(this.aguaKey(), v); this.setState({ agua: v }); };
     out.inc = () => setAgua(Math.min((this.state.agua || 0) + 1, max));
     out.dec = () => setAgua(Math.max((this.state.agua || 0) - 1, 0));
-    out.cups = Array.from({ length: max }, (_, i) => ({ style: i < agua ? 'height: 40px; border-radius: 10px; background: #0A6CFF; box-shadow: 0 0 10px rgba(10,108,255,.5)' : 'height: 40px; border-radius: 10px; border: 2px solid #D2D2D7; box-sizing: border-box' }));
+    out.cups = Array.from({ length: max }, (_, i) => ({ style: i < agua ? 'height: 40px; border-radius: 10px; background: #5552CC; box-shadow: 0 0 10px rgba(85,82,204,.5)' : 'height: 40px; border-radius: 10px; border: 2px solid #D3D3F2; box-sizing: border-box' }));
     // medicamentos: grade da semana, de segunda a domingo
     if ((c.lists || []).indexOf('medicamentos') >= 0) {
       const t0 = new Date(); t0.setHours(0, 0, 0, 0);
@@ -227,8 +227,8 @@ class Component extends DCLogic {
               pressed: on ? 'true' : 'false',
               aria: m.label + ', ' + wd + ' ' + dd.getDate() + (on ? ', tomado' : ', não tomado'),
               style: 'min-height: 58px; padding: 6px 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: inherit; cursor: ' + (fut ? 'default' : 'pointer') + '; ' +
-                (on ? 'background: #0A6CFF; color: #FFFFFF; border: 1px solid #0A6CFF; box-shadow: 0 0 10px rgba(10,108,255,.45)'
-                    : 'background: #FFFFFF; color: ' + (today ? '#0A6CFF' : '#6E6E73') + '; border: ' + (today ? '2px solid #0A6CFF' : '1px solid #D2D2D7')) +
+                (on ? 'background: #5552CC; color: #FFFFFF; border: 1px solid #5552CC; box-shadow: 0 0 10px rgba(85,82,204,.45)'
+                    : 'background: #FFFFFF; color: ' + (today ? '#5552CC' : '#4A4C74') + '; border: ' + (today ? '2px solid #5552CC' : '1px solid #D3D3F2')) +
                 (fut ? '; opacity: .4' : ''),
               mark: 'display: grid; place-items: center; height: 16px; visibility: ' + (on ? 'visible' : 'hidden'),
               toggle: () => {
@@ -248,7 +248,7 @@ class Component extends DCLogic {
     out.energy = ['Baixa', 'Média baixa', 'Média', 'Boa', 'Alta'].map((label, i) => ({
       label: label,
       sel: s.energy === i + 1 ? 'true' : 'false',
-      style: 'min-height: 44px; padding: 0 16px; border-radius: 980px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (s.energy === i + 1 ? 'background: #0A6CFF; color: #FFFFFF; border: 1px solid #0A6CFF' : 'background: #FFFFFF; color: #1D1D1F; border: 1px solid #D2D2D7'),
+      style: 'min-height: 44px; padding: 0 16px; border-radius: 980px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (s.energy === i + 1 ? 'background: #5552CC; color: #FFFFFF; border: 1px solid #5552CC' : 'background: #FFFFFF; color: #1F2042; border: 1px solid #D3D3F2'),
       pick: () => this.setState({ energy: i + 1 })
     }));
     // resumos do painel, lidos do que foi salvo em cada área
