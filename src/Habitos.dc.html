@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rumavi · Hábitos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF5EC}
+a{color:#16283F}a:hover{color:#2B2B2B}
+.h{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#16283F;margin:0}
+.card{background:#FFFDF8;border:1.5px solid #E7DDCB;border-radius:20px;padding:22px;box-sizing:border-box;min-width:0}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#16283F}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{background:#E7DDCB}
+.tk{background:#FAF5EC;border:1.5px solid #E7DDCB;border-radius:14px;padding:12px 14px;font-size:15px}
+@media (max-width:760px){.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#E7DDCB}.path{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #2B2B2B; background: #FAF5EC; font-size: 16px; line-height: 1.55; min-height: 100vh">
+<header style="background: #16283F">
+<div style="max-width: 1320px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Painel.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none" aria-label="Rumavi, voltar ao painel">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FAF5EC"></rect><path d="M10 12 L18.5 28 L29.5 10.5" fill="none" stroke="#16283F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 10.5 H29.5 V17" fill="none" stroke="#16283F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="h" style="font-weight: 800; font-size: 21px; letter-spacing: 0.04em; color: #FAF5EC">RUMA<span style="color: #E85B36">V</span>I</span>
+</a>
+<button type="button" aria-label="Minha conta" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #E7DDCB; color: #16283F; font-weight: 600; font-size: 15px; cursor: pointer; font-family: inherit">VC</button>
+</div>
+</header>
+<div style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<aside style="flex: 1 1 210px; min-width: 0">
+<nav class="nav" aria-label="Áreas" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Painel.dc.html" style="color: #16283F">Visão geral </a>
+<a href="Trabalho.dc.html" style="color: #16283F">Trabalho <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/trabalho</span></a>
+<a href="Financas.dc.html" style="color: #16283F">Finanças <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/financas</span></a>
+<a href="Estudo.dc.html" style="color: #16283F">Estudo <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/estudo</span></a>
+<a href="Saude.dc.html" style="color: #16283F">Saúde <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/saude</span></a>
+<a href="Casa.dc.html" style="color: #16283F">Casa <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/casa</span></a>
+<a href="Habitos.dc.html" aria-current="page" style="background: #16283F; color: #FAF5EC">Hábitos <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/habitos</span></a>
+<a href="Metodo.dc.html" style="color: #16283F">Método <span class="path" style="margin-left: auto; font-weight: 400; font-size: 13px">/metodo</span></a>
+</nav>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div>
+<p style="margin: 0 0 6px; font-size: 15px"><a href="Painel.dc.html">Painel</a> / Hábitos</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between">
+<h1 class="h" style="font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1.05">Hábitos</h1>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #16283F">4 hábitos ativos</p>
+</div>
+<p style="margin: 10px 0 0; max-width: 640px">Poucos hábitos, acompanhados dia a dia. Sem cobrança e sem ranking.</p>
+</div>
+<div role="tablist" aria-label="Partes de Hábitos" style="display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1.5px solid #E7DDCB; padding-bottom: 12px">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{tab.sel}}" onClick="{{tab.pick}}" style="{{tab.style}}">{{tab.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{is0}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px"><section class="card" style="">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 800; font-size: 22px">Hábitos de hoje</h2><span style="font-size: 14px; font-weight: 600">{{c_hoje}}</span></div>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0">
+<sc-for list="{{l_hoje}}" as="t" hint-placeholder-count="4">
+<li style="border-top: 1px solid #E7DDCB">
+<button type="button" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}" style="width: 100%; min-height: 54px; display: flex; align-items: center; gap: 14px; background: none; border: none; padding: 8px 0; text-align: left; font: inherit; color: #2B2B2B; cursor: pointer">
+<sc-if value="{{t.done}}" hint-placeholder-val="{{false}}">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 8px; background: #6F8F73; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FAF5EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="flex: 1; min-width: 0; text-decoration: line-through; text-decoration-color: #6F8F73">{{t.label}}</span>
+</sc-if>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{true}}">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid #16283F; box-sizing: border-box"></span>
+<span style="flex: 1; min-width: 0">{{t.label}}</span>
+</sc-if>
+<span style="font-size: 13px; font-weight: 600; color: #16283F; white-space: nowrap">{{t.meta}}</span>
+</button>
+</li>
+</sc-for>
+</ul><p style="margin: 14px 0 0; font-size: 15px; border-top: 1px solid #E7DDCB; padding-top: 12px">Se um dia falhar, tudo bem. Eu conto a semana, não o dia.</p>
+</section>
+<section style="background: #16283F; color: #FAF5EC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">Sequência mais longa</span>
+<p class="h" style="color: #FAF5EC; font-weight: 800; font-size: 56px; line-height: 1">3 dias</p>
+<p style="margin: 0">Leitura. Seu recorde é de 9 dias, em outubro.</p></section></div>
+</sc-if>
+<sc-if value="{{is1}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px"><section class="card" style="">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 800; font-size: 22px">Esta semana</h2></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) repeat(7, 22px); gap: 10px 8px; align-items: center; margin-top: 14px"><span></span><span style="font-size: 12px; text-align: center; font-weight: 600">S</span><span style="font-size: 12px; text-align: center; font-weight: 600">T</span><span style="font-size: 12px; text-align: center; font-weight: 600">Q</span><span style="font-size: 12px; text-align: center; font-weight: 600">Q</span><span style="font-size: 12px; text-align: center; font-weight: 600">S</span><span style="font-size: 12px; text-align: center; font-weight: 600">S</span><span style="font-size: 12px; text-align: center; font-weight: 600">D</span><span style="font-size: 15px">Ler 10 páginas</span><span style="height: 22px; border-radius: 50%; background: #6F8F73"></span><span style="height: 22px; border-radius: 50%; background: #6F8F73"></span><span style="height: 22px; border-radius: 50%; background: #6F8F73"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="font-size: 15px">Dormir antes da meia-noite</span><span style="height: 22px; border-radius: 50%; background: #6F8F73"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; background: #6F8F73"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="font-size: 15px">8 copos de água</span><span style="height: 22px; border-radius: 50%; background: #6F8F73"></span><span style="height: 22px; border-radius: 50%; background: #6F8F73"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E85B36; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="font-size: 15px">Fechar o dia</span><span style="height: 22px; border-radius: 50%; background: #6F8F73"></span><span style="height: 22px; border-radius: 50%; background: #6F8F73"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E85B36; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span><span style="height: 22px; border-radius: 50%; border: 2px solid #E7DDCB; box-sizing: border-box"></span></div><p style="margin: 14px 0 0; font-size: 15px; border-top: 1px solid #E7DDCB; padding-top: 12px">Até agora, 9 de 12 marcações. Quarta ainda está aberta.</p>
+</section>
+<section class="card" style="">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 800; font-size: 22px">Últimas 4 semanas</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px"><div><p class="h" style="font-weight: 800; font-size: 28px; line-height: 1.1">74%</p><p style="margin: 2px 0 0; font-size: 14px">dos dias cumpridos</p></div><div><p class="h" style="font-weight: 800; font-size: 28px; line-height: 1.1">Leitura</p><p style="margin: 2px 0 0; font-size: 14px">o mais constante</p></div></div><p style="margin: 14px 0 0; font-size: 15px; border-top: 1px solid #E7DDCB; padding-top: 12px">Dormir cedo é o mais difícil. Talvez valha começar meia hora antes, não uma.</p>
+</section></div>
+</sc-if>
+<sc-if value="{{is2}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px"><section class="card" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; background: #E7DDCB; color: #16283F">Todo dia</span><button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E7DDCB; background: transparent; color: #16283F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Pausar</button></div>
+<h2 class="h" style="font-weight: 800; font-size: 22px">Ler 10 páginas</h2><p style="margin: 0; font-size: 15px">Para voltar a terminar livros.</p></section><section class="card" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; background: #E7DDCB; color: #16283F">Todo dia</span><button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E7DDCB; background: transparent; color: #16283F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Pausar</button></div>
+<h2 class="h" style="font-weight: 800; font-size: 22px">Dormir antes da meia-noite</h2><p style="margin: 0; font-size: 15px">Para acordar sem arrastar a manhã.</p></section><section class="card" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; background: #E7DDCB; color: #16283F">Todo dia</span><button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E7DDCB; background: transparent; color: #16283F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Pausar</button></div>
+<h2 class="h" style="font-weight: 800; font-size: 22px">Beber 8 copos de água</h2><p style="margin: 0; font-size: 15px">Para ter menos dor de cabeça à tarde.</p></section><section class="card" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; background: #E7DDCB; color: #16283F">Dias úteis</span><button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E7DDCB; background: transparent; color: #16283F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Pausar</button></div>
+<h2 class="h" style="font-weight: 800; font-size: 22px">Fechar o dia em 10 minutos</h2><p style="margin: 0; font-size: 15px">Para não levar o trabalho para a noite.</p></section>
+<section style="border: 2px dashed #E7DDCB; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px; justify-content: center">
+<h2 class="h" style="font-weight: 800; font-size: 20px">Quatro já é bastante.</h2><p style="margin: 0; font-size: 15px">Antes de criar outro, vale pausar um. Eu ajudo a escolher.</p>
+<button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1.5px solid #16283F; background: transparent; color: #16283F; font: inherit; font-weight: 600; cursor: pointer">Novo hábito</button></section></div>
+</sc-if>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  cfg() { return {"tabs": [["hoje", "Hoje"], ["semana", "Semana"], ["meus", "Meus hábitos"]], "lists": {"hoje": [{"id": "0", "label": "Ler 10 páginas", "meta": "3 dias seguidos", "done": true}, {"id": "1", "label": "Dormir antes da meia-noite", "meta": "ontem sim", "done": false}, {"id": "2", "label": "Beber 8 copos de água", "meta": "5 de 8", "done": false}, {"id": "3", "label": "Fechar o dia em 10 minutos", "meta": "18h", "done": false}]}}; }
+  constructor(props) {
+    super(props);
+    const c = this.cfg();
+    const done = {};
+    Object.keys(c.lists || {}).forEach((k) => c.lists[k].forEach((i) => { if (i.done) done[k + i.id] = true; }));
+    this.state = { tab: c.tabs[0][0], done: done, n: c.n || 0 };
+  }
+  renderVals() {
+    const c = this.cfg();
+    const s = this.state || {};
+    const tab = s.tab || c.tabs[0][0];
+    const done = s.done || {};
+    const base = 'min-height: 44px; padding: 0 20px; border-radius: 12px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ';
+    const out = {};
+    out.tabs = c.tabs.map(([id, label]) => ({
+      label: label,
+      sel: tab === id ? 'true' : 'false',
+      style: base + (tab === id ? 'background: #16283F; color: #FAF5EC; border: 1.5px solid #16283F' : 'background: transparent; color: #16283F; border: 1.5px solid #E7DDCB'),
+      pick: () => this.setState({ tab: id })
+    }));
+    c.tabs.forEach(([id], i) => { out['is' + i] = tab === id; });
+    Object.keys(c.lists || {}).forEach((k) => {
+      const items = c.lists[k].map((t) => {
+        const key = k + t.id;
+        const d = !!done[key];
+        return Object.assign({}, t, { done: d, open: !d, pressed: d ? 'true' : 'false',
+          toggle: () => this.setState({ done: Object.assign({}, this.state.done, { [key]: !d }) }) });
+      });
+      out['l_' + k] = items;
+      out['c_' + k] = items.filter((t) => t.done).length + ' de ' + items.length + (c.countWord ? ' ' + c.countWord : '');
+    });
+    const n = s.n || 0;
+    const max = c.nMax || 0;
+    out.n = n + ' de ' + max;
+    out.inc = () => this.setState({ n: Math.min((this.state.n || 0) + 1, max) });
+    out.dec = () => this.setState({ n: Math.max((this.state.n || 0) - 1, 0) });
+    out.cups = Array.from({ length: max }, (_, i) => ({ style: i < n ? 'height: 40px; border-radius: 10px; background: #6F8F73' : 'height: 40px; border-radius: 10px; border: 2px solid #E7DDCB; box-sizing: border-box' }));
+    return out;
+  }
+}
+</script>
+</body>
+</html>
