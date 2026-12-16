@@ -34,7 +34,7 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 .lab{overflow-wrap:anywhere}.lab.done{color:#6E6E73;text-decoration:line-through}
 .x{flex:none;width:44px;height:44px;border:0;background:none;color:#6E6E73;cursor:pointer;border-radius:50%;display:grid;place-items:center}
 .x:hover{background:#E8E8ED}
-@media (max-width:760px){.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#F5F5F7}.path{display:none}}
+@media (max-width:760px){.side-foot{display:none}.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#F5F5F7}.path{display:none}}
 </style>
 </helmet>
 <div style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #1D1D1F; background: #FFFFFF; font-size: 16px; line-height: 1.5; min-height: 100vh">
@@ -50,7 +50,7 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 <div style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <aside style="flex: 1 1 210px; min-width: 0">
 <nav class="nav" aria-label="Áreas" style="display: flex; flex-direction: column; gap: 2px">
-<a href="Painel.dc.html">Visão geral </a>
+<a href="Painel.dc.html">Meu dia </a>
 <a href="Trabalho.dc.html">Trabalho <span class="path">/trabalho</span></a>
 <a href="Financas.dc.html" aria-current="page">Finanças <span class="path">/financas</span></a>
 <a href="Estudo.dc.html">Estudo <span class="path">/estudo</span></a>
@@ -59,6 +59,10 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 <a href="Habitos.dc.html">Hábitos <span class="path">/habitos</span></a>
 <a href="Metodo.dc.html">Método <span class="path">/metodo</span></a>
 </nav>
+<div class="side-foot" style="margin-top: 20px; padding: 16px 14px 0; border-top: 1px solid #D2D2D7">
+<p class="lbl" style="margin: 0; font-weight: 400; line-height: 1.5">Seus dados ficam só neste navegador.</p>
+<button type="button" class="ghost" onClick="{{backup}}" style="margin-top: 12px; font-size: 14px">Fazer backup</button>
+</div>
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div>
@@ -147,11 +151,23 @@ class Component extends DCLogic {
   load(k, d) { try { const v = window.localStorage.getItem('rumavi:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   save(k, v) { try { window.localStorage.setItem('rumavi:' + k, JSON.stringify(v)); } catch (e) {} }
   aguaKey() { const d = new Date(); return 'agua:' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  backup() {
+    try {
+      const data = {};
+      for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k.indexOf('rumavi:') === 0) data[k] = window.localStorage.getItem(k); }
+      const d = new Date();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.download = 'rumavi-backup-' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) {}
+  }
   setList(n, items) { this.save(n, items); this.setState({ lists: Object.assign({}, this.state.lists, { [n]: items }) }); }
   renderVals() {
     const c = this.cfg();
     const s = this.state || {};
     const out = {};
+    out.backup = () => this.backup();
     const now = new Date();
     const hoje = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
     out.hoje = hoje.charAt(0).toUpperCase() + hoje.slice(1);
@@ -169,14 +185,20 @@ class Component extends DCLogic {
     }
     (c.lists || []).forEach((n) => {
       const items = (s.lists && s.lists[n]) || [];
+      const daily = (c.daily || []).indexOf(n) >= 0;
+      const dk = n + ':' + this.aguaKey().slice(5);
+      const tomados = daily ? this.load(dk, []) : null;
+      const isDone = (t) => daily ? tomados.indexOf(t.id) >= 0 : !!t.done;
       out['l_' + n] = items.map((t) => ({
         label: t.label,
-        done: !!t.done, open: !t.done, pressed: t.done ? 'true' : 'false',
-        toggle: () => this.setList(n, (this.state.lists[n] || []).map((x) => x.id === t.id ? Object.assign({}, x, { done: !x.done }) : x)),
+        done: isDone(t), open: !isDone(t), pressed: isDone(t) ? 'true' : 'false',
+        toggle: daily
+          ? () => { const cur = this.load(dk, []); this.save(dk, cur.indexOf(t.id) >= 0 ? cur.filter((x) => x !== t.id) : cur.concat([t.id])); this.setState({ tick: Date.now() }); }
+          : () => this.setList(n, (this.state.lists[n] || []).map((x) => x.id === t.id ? Object.assign({}, x, { done: !x.done }) : x)),
         remove: () => this.setList(n, (this.state.lists[n] || []).filter((x) => x.id !== t.id))
       }));
-      const feitos = items.filter((t) => t.done).length;
-      out['c_' + n] = items.length ? feitos + ' de ' + items.length : 'vazio';
+      const feitos = items.filter(isDone).length;
+      out['c_' + n] = items.length ? feitos + ' de ' + items.length + (daily ? ' hoje' : '') : 'vazio';
       out['e_' + n] = items.length === 0;
       out['add_' + n] = (e) => {
         if (e && e.preventDefault) e.preventDefault();
@@ -196,6 +218,50 @@ class Component extends DCLogic {
     out.inc = () => setAgua(Math.min((this.state.agua || 0) + 1, max));
     out.dec = () => setAgua(Math.max((this.state.agua || 0) - 1, 0));
     out.cups = Array.from({ length: max }, (_, i) => ({ style: i < agua ? 'height: 40px; border-radius: 10px; background: #0A6CFF; box-shadow: 0 0 10px rgba(10,108,255,.5)' : 'height: 40px; border-radius: 10px; border: 2px solid #D2D2D7; box-sizing: border-box' }));
+    // medicamentos: grade da semana, de segunda a domingo
+    if ((c.lists || []).indexOf('medicamentos') >= 0) {
+      const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+      const idx = (t0.getDay() + 6) % 7;
+      const seg = new Date(t0); seg.setDate(t0.getDate() - idx);
+      const dom = new Date(seg); dom.setDate(seg.getDate() + 6);
+      const wk = 'meds:' + seg.getFullYear() + '-' + (seg.getMonth() + 1) + '-' + seg.getDate();
+      const marks = this.load(wk, {});
+      const meds = (s.lists && s.lists.medicamentos) || [];
+      const wds = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+      const mes = (d) => d.toLocaleDateString('pt-BR', { month: 'long' });
+      out.medsLbl = 'Semana de ' + seg.getDate() + (seg.getMonth() !== dom.getMonth() ? ' de ' + mes(seg) : '') + ' a ' + dom.getDate() + ' de ' + mes(dom);
+      if (meds.length) out.medsLbl += ' · ' + meds.filter((m) => (marks[m.id] || []).indexOf(idx) >= 0).length + ' de ' + meds.length + ' hoje';
+      out.meds = meds.map((m) => {
+        const got = marks[m.id] || [];
+        return {
+          label: m.label,
+          count: got.length + (got.length === 1 ? ' dia' : ' dias'),
+          remove: () => this.setList('medicamentos', (this.state.lists.medicamentos || []).filter((x) => x.id !== m.id)),
+          days: wds.map((wd, i) => {
+            const on = got.indexOf(i) >= 0, fut = i > idx, today = i === idx;
+            const dd = new Date(seg); dd.setDate(seg.getDate() + i);
+            return {
+              wd: wd,
+              pressed: on ? 'true' : 'false',
+              aria: m.label + ', ' + wd + ' ' + dd.getDate() + (on ? ', tomado' : ', não tomado'),
+              style: 'min-height: 58px; padding: 6px 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: inherit; cursor: ' + (fut ? 'default' : 'pointer') + '; ' +
+                (on ? 'background: #0A6CFF; color: #FFFFFF; border: 1px solid #0A6CFF; box-shadow: 0 0 10px rgba(10,108,255,.45)'
+                    : 'background: #FFFFFF; color: ' + (today ? '#0A6CFF' : '#6E6E73') + '; border: ' + (today ? '2px solid #0A6CFF' : '1px solid #D2D2D7')) +
+                (fut ? '; opacity: .4' : ''),
+              mark: 'display: grid; place-items: center; height: 16px; visibility: ' + (on ? 'visible' : 'hidden'),
+              toggle: () => {
+                if (fut) return;
+                const all = this.load(wk, {});
+                const cur = all[m.id] || [];
+                all[m.id] = cur.indexOf(i) >= 0 ? cur.filter((x) => x !== i) : cur.concat([i]);
+                this.save(wk, all);
+                this.setState({ tick: Date.now() });
+              }
+            };
+          })
+        };
+      });
+    }
     // energia
     out.energy = ['Baixa', 'Média baixa', 'Média', 'Boa', 'Alta'].map((label, i) => ({
       label: label,

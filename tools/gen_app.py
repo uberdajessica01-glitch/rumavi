@@ -11,7 +11,7 @@ OUT = os.path.join(ROOT, 'src')
 NEON = '#0A6CFF'
 SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif"
 
-NAV = [('Painel.dc.html', 'Visão geral', ''), ('Trabalho.dc.html', 'Trabalho', '/trabalho'),
+NAV = [('Painel.dc.html', 'Meu dia', ''), ('Trabalho.dc.html', 'Trabalho', '/trabalho'),
        ('Financas.dc.html', 'Finanças', '/financas'), ('Estudo.dc.html', 'Estudo', '/estudo'),
        ('Saude.dc.html', 'Saúde', '/saude'), ('Casa.dc.html', 'Casa', '/casa'),
        ('Habitos.dc.html', 'Hábitos', '/habitos'), ('Metodo.dc.html', 'Método', '/metodo')]
@@ -96,6 +96,23 @@ AGUA = '''<section class="card">
 <button type="button" onClick="{{inc}}" class="pill" style="flex: 1; justify-content: center">Bebi um copo</button>
 </div></section>'''
 
+MEDS = '''<section class="card" style="grid-column: 1 / -1">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 class="h" style="font-weight: 700; font-size: 21px">Medicamentos</h2><span class="lbl">{{medsLbl}}</span></div>
+<form class="add" onSubmit="{{add_medicamentos}}">
+<label class="sr" for="add-medicamentos">Medicamentos: novo item</label>
+<input id="add-medicamentos" name="q" autocomplete="off" placeholder="Ex.: vitamina D, 1 cápsula, 8h">
+<button type="submit" class="pill">Cadastrar</button>
+</form>
+<sc-if value="{{e_medicamentos}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhum medicamento cadastrado. Cadastre uma vez e marque cada dia que tomar. A semana fica registrada e começa limpa toda segunda.</p></sc-if>
+<sc-for list="{{meds}}" as="m" hint-placeholder-count="0">
+<div style="border-top: 1px solid #D2D2D7; padding: 12px 0 14px">
+<div style="display: flex; align-items: center; gap: 8px; justify-content: space-between"><span style="font-weight: 600; font-size: 16px; overflow-wrap: anywhere">{{m.label}}</span><span style="display: flex; align-items: center; gap: 6px"><span class="lbl">{{m.count}}</span><button type="button" class="x" onClick="{{m.remove}}" aria-label="Remover {{m.label}}">@@X@@</button></span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 8px">
+<sc-for list="{{m.days}}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{d.toggle}}" aria-pressed="{{d.pressed}}" aria-label="{{d.aria}}" style="{{d.style}}"><span style="font-size: 12px; font-weight: 600">{{d.wd}}</span><span style="{{d.mark}}">@@CHECK@@</span></button></sc-for>
+</div></div>
+</sc-for>
+</section>'''.replace('@@X@@', XICON).replace('@@CHECK@@', CHECK)
+
 ENERGIA = '''<section class="card" style="display: flex; flex-direction: column; gap: 12px">
 <h2 class="h" style="font-weight: 700; font-size: 21px">Fechamento do dia</h2>
 <label for="andou" style="font-weight: 600; font-size: 15px">O que andou hoje?</label>
@@ -146,7 +163,7 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 .lab{overflow-wrap:anywhere}.lab.done{color:#6E6E73;text-decoration:line-through}
 .x{flex:none;width:44px;height:44px;border:0;background:none;color:#6E6E73;cursor:pointer;border-radius:50%;display:grid;place-items:center}
 .x:hover{background:#E8E8ED}
-@media (max-width:760px){.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#F5F5F7}.path{display:none}}
+@media (max-width:760px){.side-foot{display:none}.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#F5F5F7}.path{display:none}}
 </style>
 </helmet>
 <div style="font-family: [[sans]]; color: #1D1D1F; background: #FFFFFF; font-size: 16px; line-height: 1.5; min-height: 100vh">
@@ -164,6 +181,10 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 <nav class="nav" aria-label="Áreas" style="display: flex; flex-direction: column; gap: 2px">
 [[nav]]
 </nav>
+<div class="side-foot" style="margin-top: 20px; padding: 16px 14px 0; border-top: 1px solid #D2D2D7">
+<p class="lbl" style="margin: 0; font-weight: 400; line-height: 1.5">Seus dados ficam só neste navegador.</p>
+<button type="button" class="ghost" onClick="{{backup}}" style="margin-top: 12px; font-size: 14px">Fazer backup</button>
+</div>
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 [[main]]
@@ -190,11 +211,23 @@ LOGIC = r'''class Component extends DCLogic {
   load(k, d) { try { const v = window.localStorage.getItem('rumavi:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   save(k, v) { try { window.localStorage.setItem('rumavi:' + k, JSON.stringify(v)); } catch (e) {} }
   aguaKey() { const d = new Date(); return 'agua:' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  backup() {
+    try {
+      const data = {};
+      for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k.indexOf('rumavi:') === 0) data[k] = window.localStorage.getItem(k); }
+      const d = new Date();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.download = 'rumavi-backup-' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) {}
+  }
   setList(n, items) { this.save(n, items); this.setState({ lists: Object.assign({}, this.state.lists, { [n]: items }) }); }
   renderVals() {
     const c = this.cfg();
     const s = this.state || {};
     const out = {};
+    out.backup = () => this.backup();
     const now = new Date();
     const hoje = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
     out.hoje = hoje.charAt(0).toUpperCase() + hoje.slice(1);
@@ -212,14 +245,20 @@ LOGIC = r'''class Component extends DCLogic {
     }
     (c.lists || []).forEach((n) => {
       const items = (s.lists && s.lists[n]) || [];
+      const daily = (c.daily || []).indexOf(n) >= 0;
+      const dk = n + ':' + this.aguaKey().slice(5);
+      const tomados = daily ? this.load(dk, []) : null;
+      const isDone = (t) => daily ? tomados.indexOf(t.id) >= 0 : !!t.done;
       out['l_' + n] = items.map((t) => ({
         label: t.label,
-        done: !!t.done, open: !t.done, pressed: t.done ? 'true' : 'false',
-        toggle: () => this.setList(n, (this.state.lists[n] || []).map((x) => x.id === t.id ? Object.assign({}, x, { done: !x.done }) : x)),
+        done: isDone(t), open: !isDone(t), pressed: isDone(t) ? 'true' : 'false',
+        toggle: daily
+          ? () => { const cur = this.load(dk, []); this.save(dk, cur.indexOf(t.id) >= 0 ? cur.filter((x) => x !== t.id) : cur.concat([t.id])); this.setState({ tick: Date.now() }); }
+          : () => this.setList(n, (this.state.lists[n] || []).map((x) => x.id === t.id ? Object.assign({}, x, { done: !x.done }) : x)),
         remove: () => this.setList(n, (this.state.lists[n] || []).filter((x) => x.id !== t.id))
       }));
-      const feitos = items.filter((t) => t.done).length;
-      out['c_' + n] = items.length ? feitos + ' de ' + items.length : 'vazio';
+      const feitos = items.filter(isDone).length;
+      out['c_' + n] = items.length ? feitos + ' de ' + items.length + (daily ? ' hoje' : '') : 'vazio';
       out['e_' + n] = items.length === 0;
       out['add_' + n] = (e) => {
         if (e && e.preventDefault) e.preventDefault();
@@ -239,6 +278,50 @@ LOGIC = r'''class Component extends DCLogic {
     out.inc = () => setAgua(Math.min((this.state.agua || 0) + 1, max));
     out.dec = () => setAgua(Math.max((this.state.agua || 0) - 1, 0));
     out.cups = Array.from({ length: max }, (_, i) => ({ style: i < agua ? 'height: 40px; border-radius: 10px; background: #0A6CFF; box-shadow: 0 0 10px rgba(10,108,255,.5)' : 'height: 40px; border-radius: 10px; border: 2px solid #D2D2D7; box-sizing: border-box' }));
+    // medicamentos: grade da semana, de segunda a domingo
+    if ((c.lists || []).indexOf('medicamentos') >= 0) {
+      const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+      const idx = (t0.getDay() + 6) % 7;
+      const seg = new Date(t0); seg.setDate(t0.getDate() - idx);
+      const dom = new Date(seg); dom.setDate(seg.getDate() + 6);
+      const wk = 'meds:' + seg.getFullYear() + '-' + (seg.getMonth() + 1) + '-' + seg.getDate();
+      const marks = this.load(wk, {});
+      const meds = (s.lists && s.lists.medicamentos) || [];
+      const wds = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+      const mes = (d) => d.toLocaleDateString('pt-BR', { month: 'long' });
+      out.medsLbl = 'Semana de ' + seg.getDate() + (seg.getMonth() !== dom.getMonth() ? ' de ' + mes(seg) : '') + ' a ' + dom.getDate() + ' de ' + mes(dom);
+      if (meds.length) out.medsLbl += ' · ' + meds.filter((m) => (marks[m.id] || []).indexOf(idx) >= 0).length + ' de ' + meds.length + ' hoje';
+      out.meds = meds.map((m) => {
+        const got = marks[m.id] || [];
+        return {
+          label: m.label,
+          count: got.length + (got.length === 1 ? ' dia' : ' dias'),
+          remove: () => this.setList('medicamentos', (this.state.lists.medicamentos || []).filter((x) => x.id !== m.id)),
+          days: wds.map((wd, i) => {
+            const on = got.indexOf(i) >= 0, fut = i > idx, today = i === idx;
+            const dd = new Date(seg); dd.setDate(seg.getDate() + i);
+            return {
+              wd: wd,
+              pressed: on ? 'true' : 'false',
+              aria: m.label + ', ' + wd + ' ' + dd.getDate() + (on ? ', tomado' : ', não tomado'),
+              style: 'min-height: 58px; padding: 6px 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: inherit; cursor: ' + (fut ? 'default' : 'pointer') + '; ' +
+                (on ? 'background: #0A6CFF; color: #FFFFFF; border: 1px solid #0A6CFF; box-shadow: 0 0 10px rgba(10,108,255,.45)'
+                    : 'background: #FFFFFF; color: ' + (today ? '#0A6CFF' : '#6E6E73') + '; border: ' + (today ? '2px solid #0A6CFF' : '1px solid #D2D2D7')) +
+                (fut ? '; opacity: .4' : ''),
+              mark: 'display: grid; place-items: center; height: 16px; visibility: ' + (on ? 'visible' : 'hidden'),
+              toggle: () => {
+                if (fut) return;
+                const all = this.load(wk, {});
+                const cur = all[m.id] || [];
+                all[m.id] = cur.indexOf(i) >= 0 ? cur.filter((x) => x !== i) : cur.concat([i]);
+                this.save(wk, all);
+                this.setState({ tick: Date.now() });
+              }
+            };
+          })
+        };
+      });
+    }
     // energia
     out.energy = ['Baixa', 'Média baixa', 'Média', 'Boa', 'Alta'].map((label, i) => ({
       label: label,
@@ -317,7 +400,7 @@ SUMS = [
 ]
 cards = ''
 for f, label, key, what in [('Trabalho.dc.html', 'Trabalho', 's_trab', 'Tarefas, projetos e reuniões.'), ('Financas.dc.html', 'Finanças', 's_fin', 'Contas, mês e metas.'),
-                            ('Estudo.dc.html', 'Estudo', 's_est', 'Cursos, revisões e sessões.'), ('Saude.dc.html', 'Saúde', 's_sau', 'Água, movimento e consultas.'),
+                            ('Estudo.dc.html', 'Estudo', 's_est', 'Cursos, revisões e sessões.'), ('Saude.dc.html', 'Saúde', 's_sau', 'Água, medicamentos e consultas.'),
                             ('Casa.dc.html', 'Casa', 's_casa', 'Rotina, compras e consertos.'), ('Habitos.dc.html', 'Hábitos', 's_hab', 'Poucos, acompanhados dia a dia.'),
                             ('Metodo.dc.html', 'Método', 's_met', 'Seu plano do dia e da semana.')]:
     cards += f'''<a href="{f}" class="card" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #1D1D1F">
@@ -377,12 +460,12 @@ area('Estudo.dc.html', 'Estudo', 'Estudo', 'Cursos, revisões e horas de estudo.
            lista('sessoes', 'Próximas sessões', 'Ex.: qui 16h, 50 min', 'Nenhuma sessão marcada.'))],
      ['cursos', 'revisoes', 'sessoes'], 950)
 
-area('Saude.dc.html', 'Saúde', 'Saúde', 'Água, movimento e consultas. Eu acompanho, você decide o ritmo.', '',
+area('Saude.dc.html', 'Saúde', 'Saúde', 'Água, medicamentos, movimento e consultas. Eu acompanho, você decide o ritmo.', '',
      [['hoje', 'Hoje'], ['semana', 'Semana'], ['consultas', 'Consultas']],
-     [grid(AGUA, lista('movimento', 'Movimento', 'Ex.: caminhada de 30 min', 'Nada planejado hoje. Pode ser só uma caminhada.')),
+     [col(MEDS, grid(AGUA, lista('movimento', 'Movimento', 'Ex.: caminhada de 30 min', 'Nada planejado hoje. Pode ser só uma caminhada.'))),
       grid(week_empty('Sono da semana', 'Sem registro de sono ainda.'), week_empty('Treinos', 'Nenhum treino registrado nesta semana.')),
       grid(lista('consultas', 'Consultas e exames', 'Ex.: dentista, dia 22 às 10h', 'Nenhuma consulta marcada.'))],
-     ['movimento', 'consultas'], 950)
+     ['medicamentos', 'movimento', 'consultas'], 1250)
 
 area('Casa.dc.html', 'Casa', 'Casa', 'Tarefas da casa, lista de compras e o que precisa de conserto.', '',
      [['rotina', 'Rotina'], ['compras', 'Compras'], ['manutencao', 'Manutenção']],
@@ -402,5 +485,7 @@ area('Habitos.dc.html', 'Hábitos', 'Hábitos', 'Poucos hábitos, acompanhados d
 
 if __name__ == '__main__':
     for file, name, html, h in PAGES:
+        if file in ('Painel.dc.html', 'Trabalho.dc.html', 'Estudo.dc.html'):
+            continue  # feitas por tools/gen_orbita.py
         open(os.path.join(OUT, file), 'w', encoding='utf-8').write(html)
         print(file, len(html))

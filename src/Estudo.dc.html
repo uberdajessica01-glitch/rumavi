@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Rumavi · Estudo</title>
+<title>Rumavi · Estudos</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -34,7 +34,22 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 .lab{overflow-wrap:anywhere}.lab.done{color:#6E6E73;text-decoration:line-through}
 .x{flex:none;width:44px;height:44px;border:0;background:none;color:#6E6E73;cursor:pointer;border-radius:50%;display:grid;place-items:center}
 .x:hover{background:#E8E8ED}
-@media (max-width:760px){.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#F5F5F7}.path{display:none}}
+.row{display:flex;align-items:center;gap:8px;border-top:1px solid #D2D2D7}
+.badge{flex:none;font-size:12px;font-weight:600;color:#0050CC;background:#E6EEFF;border-radius:980px;padding:3px 10px}
+.field{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.field input{width:100%;box-sizing:border-box}
+.chip{min-height:40px;padding:0 16px;border-radius:980px;border:1px solid #D2D2D7;background:#FFFFFF;color:#1D1D1F;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.chip.on{background:#0A6CFF;border-color:#0A6CFF;color:#FFFFFF;box-shadow:0 4px 14px rgba(10,108,255,.35)}
+.chip.dash{border-style:dashed;color:#6E6E73}
+.toggle{min-height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:14px;border:0;background:#FFFFFF;font:inherit;color:#1D1D1F;cursor:pointer;text-align:left}
+.stat{background:#F5F5F7;border-radius:980px;padding:10px 18px;font-size:14px;color:#1D1D1F;white-space:nowrap}
+.stat b{font-size:18px;margin-right:4px}
+.track{height:6px;border-radius:6px;background:#E3E3E8;overflow:hidden}
+.fill{height:6px;border-radius:6px;background:#0A6CFF;box-shadow:0 0 10px rgba(10,108,255,.6)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:160px;margin-top:16px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:12px;color:#6E6E73;text-align:center}
+.icon{width:44px;height:44px;border-radius:50%;border:0;background:#FFFFFF;color:#1D1D1F;display:grid;place-items:center;cursor:pointer}
+@media (max-width:760px){.side-foot{display:none}.nav{flex-direction:row !important;overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.nav a{flex:none;background:#F5F5F7}.path{display:none}}
 </style>
 </helmet>
 <div style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #1D1D1F; background: #FFFFFF; font-size: 16px; line-height: 1.5; min-height: 100vh">
@@ -50,7 +65,7 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 <div style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <aside style="flex: 1 1 210px; min-width: 0">
 <nav class="nav" aria-label="Áreas" style="display: flex; flex-direction: column; gap: 2px">
-<a href="Painel.dc.html">Visão geral </a>
+<a href="Painel.dc.html">Meu dia </a>
 <a href="Trabalho.dc.html">Trabalho <span class="path">/trabalho</span></a>
 <a href="Financas.dc.html">Finanças <span class="path">/financas</span></a>
 <a href="Estudo.dc.html" aria-current="page">Estudo <span class="path">/estudo</span></a>
@@ -59,183 +74,171 @@ a{color:#0A6CFF}a:hover{color:#0050CC}
 <a href="Habitos.dc.html">Hábitos <span class="path">/habitos</span></a>
 <a href="Metodo.dc.html">Método <span class="path">/metodo</span></a>
 </nav>
+<div class="side-foot" style="margin-top: 20px; padding: 16px 14px 0; border-top: 1px solid #D2D2D7">
+<p class="lbl" style="margin: 0; font-weight: 400; line-height: 1.5">Seus dados ficam só neste navegador.</p>
+<button type="button" class="ghost" onClick="{{backup}}" style="margin-top: 12px; font-size: 14px">Fazer backup</button>
+</div>
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div>
-<p class="lbl" style="margin: 0 0 6px"><a href="Painel.dc.html" style="color: #6E6E73">Painel</a> / Estudo</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: end; justify-content: space-between">
-<h1 class="h" style="font-weight: 700; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05">Estudo</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between">
+<div style="min-width: 0"><span style="display: inline-block; background: #F5F5F7; border-radius: 980px; padding: 8px 16px; font-size: 14px; font-weight: 500">{{weekLabel}}</span>
+<h1 class="h" style="font-weight: 700; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; margin-top: 12px">Estudos</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><div class="card" style="padding: 14px 18px; min-width: 260px; border-radius: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px"><p style="margin: 0; font-size: 14px">Meta da semana: <b>{{metaTxt}}</b></p>
+<span style="display: inline-flex; gap: 4px"><button type="button" class="x" onClick="{{metaMenos}}" aria-label="Diminuir a meta em 1 hora" style="width: 32px; height: 32px; background: #FFFFFF; color: #1D1D1F">−</button><button type="button" class="x" onClick="{{metaMais}}" aria-label="Aumentar a meta em 1 hora" style="width: 32px; height: 32px; background: #FFFFFF; color: #1D1D1F">+</button></span></div>
+<div class="track"><div class="fill" style="{{metaStyle}}"></div></div></div></div>
 </div>
-<p style="margin: 10px 0 0; max-width: 640px; color: #6E6E73; font-size: 17px">Cursos, revisões e horas de estudo. O ritmo é o que cabe na sua semana.</p>
-</div>
-<div role="tablist" aria-label="Partes de Estudo" style="display: inline-flex; gap: 2px; background: #F5F5F7; border-radius: 980px; padding: 4px; align-self: flex-start; max-width: 100%; overflow-x: auto; box-sizing: border-box">
-<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{tab.sel}}" onClick="{{tab.pick}}" style="{{tab.style}}">{{tab.label}}</button></sc-for>
-</div>
-<sc-if value="{{is0}}" hint-placeholder-val="{{true}}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start"><section class="card">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 700; font-size: 21px">Cursos</h2><span class="lbl">{{c_cursos}}</span></div>
-<form class="add" onSubmit="{{add_cursos}}">
-<label class="sr" for="add-cursos">Cursos: novo item</label>
-<input id="add-cursos" name="q" autocomplete="off" placeholder="Ex.: análise de dados">
-<button type="submit" class="pill">Adicionar</button>
-</form>
-<sc-if value="{{e_cursos}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhum curso cadastrado.</p></sc-if>
-<ul style="list-style: none; margin: 10px 0 0; padding: 0">
-<sc-for list="{{l_cursos}}" as="t" hint-placeholder-count="0">
-<li style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #D2D2D7">
-<button type="button" class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}">
-<sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><span class="dot on"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="lab done">{{t.label}}</span></sc-if>
-<sc-if value="{{t.open}}" hint-placeholder-val="{{true}}"><span class="dot"></span><span class="lab">{{t.label}}</span></sc-if>
-</button>
-<button type="button" class="x" onClick="{{t.remove}}" aria-label="Remover {{t.label}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
-</li>
-</sc-for>
-</ul>
-</section>
-<section class="card">
-<h2 class="h" style="font-weight: 700; font-size: 21px">Um de cada vez</h2>
-<p class="empty">Se tiver mais de um, eu ajudo a escolher qual vem primeiro e qual espera.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch"><section class="card" style="flex: 2 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h2 class="h" style="font-weight: 700; font-size: 21px">Cronômetro</h2>
+<div role="group" aria-label="Modo" style="display: inline-flex; gap: 2px; background: #E8E8ED; border-radius: 980px; padding: 4px"><sc-for list="{{modos}}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.sel}}" style="{{m.style}}">{{m.label}}</button></sc-for></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center">
+<p role="timer" aria-live="off" class="h" style="font-weight: 600; font-size: clamp(64px, 8vw, 104px); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; {{relStyle}}">{{relogio}}</p>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<label class="sr" for="tema-timer">O que você está estudando?</label>
+<input id="tema-timer" autocomplete="off" placeholder="O que você está estudando?" onBlur="{{setTema}}" style="min-height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid #D2D2D7; background: #FFFFFF; font: inherit; color: #1D1D1F">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" class="pill" onClick="{{startStop}}" style="flex: 1 1 120px; justify-content: center; min-height: 48px">{{startLabel}}</button>
+<button type="button" class="ghost" onClick="{{concluir}}" style="min-height: 48px">Concluir</button>
+<button type="button" class="icon" onClick="{{reset}}" aria-label="Zerar o cronômetro" style="width: 48px; height: 48px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div></div></div>
+<p class="empty" style="margin: 0">Ao terminar um foco, a sessão entra sozinha no registro de hoje.</p>
+</section><div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 12px"><div class="card" style="padding: 18px 20px"><p class="lbl" style="margin: 0">Hoje</p><p class="h" style="font-weight: 700; font-size: 30px; margin-top: 8px; line-height: 1.1">{{tHoje}}</p></div><div class="card" style="padding: 18px 20px"><p class="lbl" style="margin: 0">Na semana</p><p class="h" style="font-weight: 700; font-size: 30px; margin-top: 8px; line-height: 1.1">{{tSemana}}</p></div><div class="card" style="padding: 18px 20px"><p class="lbl" style="margin: 0">Sequência</p><p class="h" style="font-weight: 700; font-size: 30px; margin-top: 8px; line-height: 1.1">{{tSeq}}</p></div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start"><section class="card" style="flex: 3 1 420px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 700; font-size: 21px">Minutos por dia</h2></div>
+<div class="bars" aria-hidden="true"><sc-for list="{{bars}}" as="b" hint-placeholder-count="7"><div class="bar"><span>{{b.n}}</span><span style="{{b.style}}"></span><span style="{{b.lstyle}}">{{b.dia}}</span></div></sc-for></div>
+</section><section class="card" style="flex: 2 1 300px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 700; font-size: 21px">Por matéria</h2></div>
+<sc-if value="{{noMat}}" hint-placeholder-val="{{true}}"><p class="empty">Aparece quando você registrar a primeira sessão da semana.</p></sc-if>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px"><sc-for list="{{materias}}" as="m" hint-placeholder-count="0"><li><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 6px"><span style="overflow-wrap: anywhere">{{m.tema}}</span><b style="font-weight: 600; white-space: nowrap">{{m.min}}</b></div><div class="track"><div class="fill" style="{{m.style}}"></div></div></li></sc-for></ul>
 </section></div>
-</sc-if>
-<sc-if value="{{is1}}" hint-placeholder-val="{{false}}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start"><section class="card">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 700; font-size: 21px">Fila de revisão</h2><span class="lbl">{{c_revisoes}}</span></div>
-<form class="add" onSubmit="{{add_revisoes}}">
-<label class="sr" for="add-revisoes">Fila de revisão: novo item</label>
-<input id="add-revisoes" name="q" autocomplete="off" placeholder="Ex.: módulo 1, sábado">
-<button type="submit" class="pill">Adicionar</button>
+<section class="card" style="">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 700; font-size: 21px">Sessões de hoje</h2></div>
+<sc-if value="{{noSes}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhuma sessão hoje.</p></sc-if>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0"><sc-for list="{{sesHoje}}" as="x" hint-placeholder-count="0"><li class="row" style="min-height: 52px"><span style="flex: 1; min-width: 0; overflow-wrap: anywhere">{{x.tema}}</span><span style="font-weight: 600">{{x.min}}</span>
+<button type="button" class="x" onClick="{{x.remove}}" aria-label="Remover {{x.tema}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></li></sc-for></ul>
+<form class="add" onSubmit="{{addSession}}" style="align-items: flex-end; border-top: 1px solid #D2D2D7; padding-top: 16px">
+<div class="field" style="flex: 3 1 0"><label class="lbl" for="tema-manual">Registrar sessão manualmente</label><input id="tema-manual" name="tema" autocomplete="off" placeholder="Tema"></div>
+<div class="field"><label class="lbl" for="min-manual">Minutos</label><input id="min-manual" name="min" type="number" min="1" inputmode="numeric" placeholder="30"></div>
+<button type="submit" class="pill">Registrar</button>
 </form>
-<sc-if value="{{e_revisoes}}" hint-placeholder-val="{{true}}"><p class="empty">Nada para revisar ainda.</p></sc-if>
-<ul style="list-style: none; margin: 10px 0 0; padding: 0">
-<sc-for list="{{l_revisoes}}" as="t" hint-placeholder-count="0">
-<li style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #D2D2D7">
-<button type="button" class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}">
-<sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><span class="dot on"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="lab done">{{t.label}}</span></sc-if>
-<sc-if value="{{t.open}}" hint-placeholder-val="{{true}}"><span class="dot"></span><span class="lab">{{t.label}}</span></sc-if>
-</button>
-<button type="button" class="x" onClick="{{t.remove}}" aria-label="Remover {{t.label}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
-</li>
-</sc-for>
-</ul>
 </section>
-<section class="card">
-<h2 class="h" style="font-weight: 700; font-size: 21px">Como eu marco</h2>
-<p class="empty">Revisar no dia seguinte, depois de uma semana e depois de um mês.</p>
-</section></div>
-</sc-if>
-<sc-if value="{{is2}}" hint-placeholder-val="{{false}}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start"><section class="card">
-<h2 class="h" style="font-weight: 700; font-size: 21px">Horas de estudo</h2>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 90px; margin-top: 16px"><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span><span style="height: 8px; border-radius: 8px; background: #E3E3E8"></span></div>
-<div class="lbl" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; text-align: center; margin-top: 6px"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
-<p class="empty">0h nesta semana. As barras aparecem conforme você estuda.</p>
-</section>
-<section class="card">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="font-weight: 700; font-size: 21px">Próximas sessões</h2><span class="lbl">{{c_sessoes}}</span></div>
-<form class="add" onSubmit="{{add_sessoes}}">
-<label class="sr" for="add-sessoes">Próximas sessões: novo item</label>
-<input id="add-sessoes" name="q" autocomplete="off" placeholder="Ex.: qui 16h, 50 min">
-<button type="submit" class="pill">Adicionar</button>
-</form>
-<sc-if value="{{e_sessoes}}" hint-placeholder-val="{{true}}"><p class="empty">Nenhuma sessão marcada.</p></sc-if>
-<ul style="list-style: none; margin: 10px 0 0; padding: 0">
-<sc-for list="{{l_sessoes}}" as="t" hint-placeholder-count="0">
-<li style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #D2D2D7">
-<button type="button" class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}">
-<sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><span class="dot on"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="lab done">{{t.label}}</span></sc-if>
-<sc-if value="{{t.open}}" hint-placeholder-val="{{true}}"><span class="dot"></span><span class="lab">{{t.label}}</span></sc-if>
-</button>
-<button type="button" class="x" onClick="{{t.remove}}" aria-label="Remover {{t.label}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
-</li>
-</sc-for>
-</ul>
-</section></div>
-</sc-if>
-
 </main>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":950}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
 class Component extends DCLogic {
-  cfg() { return {"tabs": [["cursos", "Cursos"], ["revisoes", "Revisões"], ["agenda", "Agenda"]], "lists": ["cursos", "revisoes", "sessoes"]}; }
-  constructor(props) {
-    super(props);
-    const c = this.cfg();
-    const lists = {};
-    (c.lists || []).forEach((n) => { lists[n] = this.load(n, []); });
-    this.state = { tab: c.tabs ? c.tabs[0][0] : '', lists: lists, agua: this.load(this.aguaKey(), 0), energy: 0 };
-  }
+  constructor(props) { super(props); this.state = { modo: 'f25', restante: 1500, rodando: false, fim: 0, tema: '', v: 0 }; }
+
   load(k, d) { try { const v = window.localStorage.getItem('rumavi:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   save(k, v) { try { window.localStorage.setItem('rumavi:' + k, JSON.stringify(v)); } catch (e) {} }
-  aguaKey() { const d = new Date(); return 'agua:' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-  setList(n, items) { this.save(n, items); this.setState({ lists: Object.assign({}, this.state.lists, { [n]: items }) }); }
-  renderVals() {
-    const c = this.cfg();
-    const s = this.state || {};
-    const out = {};
-    const now = new Date();
-    const hoje = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-    out.hoje = hoje.charAt(0).toUpperCase() + hoje.slice(1);
-    const hr = now.getHours();
-    out.saudacao = hr < 12 ? 'Bom dia.' : (hr < 18 ? 'Boa tarde.' : 'Boa noite.');
-    if (c.tabs) {
-      const base = 'min-height: 40px; padding: 0 18px; border-radius: 980px; border: 0; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; ';
-      out.tabs = c.tabs.map(([id, label]) => ({
-        label: label,
-        sel: s.tab === id ? 'true' : 'false',
-        style: base + (s.tab === id ? 'background: #FFFFFF; color: #000000; box-shadow: 0 1px 4px rgba(0,0,0,.14)' : 'background: transparent; color: #1D1D1F'),
-        pick: () => this.setState({ tab: id })
-      }));
-      c.tabs.forEach(([id], i) => { out['is' + i] = s.tab === id; });
+  bump() { this.setState({ v: (this.state.v || 0) + 1 }); }
+  key(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  dayOf(off) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + off); return d; }
+  week(base) { const d = new Date(base); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return Array.from({ length: 7 }, (_, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return x; }); }
+  weekLabel(w) { const a = w[0], b = w[6]; const m = (x) => x.toLocaleDateString('pt-BR', { month: 'long' }); return a.getMonth() === b.getMonth() ? 'Semana de ' + a.getDate() + ' a ' + b.getDate() + ' de ' + m(b) : 'Semana de ' + a.getDate() + ' de ' + m(a) + ' a ' + b.getDate() + ' de ' + m(b); }
+  cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  fmtMin(m) { m = Math.round(m || 0); const h = Math.floor(m / 60), r = m % 60; return h ? h + 'h' + (r ? ' ' + r + 'min' : '') : r + ' min'; }
+  plural(n, um, varios, zero) { return n === 0 ? zero : (n === 1 ? um : varios.replace('{n}', n)); }
+  tasks() { const hoje = this.key(this.dayOf(0)); return this.load('tarefas', []).map((t) => t.date ? t : Object.assign({}, t, { date: hoje })); }
+  setTasks(l) { this.save('tarefas', l); this.bump(); }
+  sessions() { return this.load('estudos', []); }
+  setSessions(l) { this.save('estudos', l); this.bump(); }
+  form(e) { if (e && e.preventDefault) e.preventDefault(); return e && (e.currentTarget || e.target); }
+  taskVM(t) {
+    return { label: t.label, alta: !!t.alta, done: !!t.done, open: !t.done, pressed: t.done ? 'true' : 'false',
+      toggle: () => this.setTasks(this.tasks().map((x) => x.id === t.id ? Object.assign({}, x, { done: !x.done, doneAt: !x.done ? this.key(this.dayOf(0)) : null }) : x)),
+      remove: () => this.setTasks(this.tasks().filter((x) => x.id !== t.id)) };
+  }
+  barsFor(days, values, fmt) {
+    const max = Math.max(1, ...values);
+    const hoje = this.key(this.dayOf(0));
+    const nomes = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+    return days.map((d, i) => {
+      const isHoje = this.key(d) === hoje;
+      const h = values[i] ? Math.max(10, Math.round(values[i] / max * 110)) : 6;
+      return { n: fmt ? fmt(values[i]) : String(values[i]), dia: nomes[i] + '\n' + d.getDate(),
+        style: 'display: block; width: 100%; max-width: 44px; height: ' + h + 'px; border-radius: 10px; background: ' + (isHoje ? '#0A6CFF; box-shadow: 0 0 12px rgba(10,108,255,.55)' : (values[i] ? '#1D1D1F' : '#D2D2D7')),
+        lstyle: 'white-space: pre-line; line-height: 1.3' + (isHoje ? '; color: #0A6CFF; font-weight: 600' : '') };
+    });
+  }
+  backup() {
+    try {
+      const data = {};
+      for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k.indexOf('rumavi:') === 0) data[k] = window.localStorage.getItem(k); }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.download = 'rumavi-backup-' + this.key(new Date()) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) {}
+  }
+
+  modos() { return { f25: { label: 'Foco 25', sec: 1500, foco: true }, f50: { label: 'Foco 50', sec: 3000, foco: true }, p5: { label: 'Pausa 5', sec: 300, foco: false } }; }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (!this.state.rodando) return;
+      const r = Math.max(0, Math.round((this.state.fim - Date.now()) / 1000));
+      if (r <= 0) this.concluir(); else if (r !== this.state.restante) this.setState({ restante: r });
+    }, 500);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  restanteAgora() { return this.state.rodando ? Math.max(0, Math.round((this.state.fim - Date.now()) / 1000)) : this.state.restante; }
+  concluir() {
+    const m = this.modos()[this.state.modo];
+    const usados = Math.round((m.sec - this.restanteAgora()) / 60);
+    if (m.foco && usados > 0) {
+      const tema = String(this.state.tema || '').trim() || 'Sem tema';
+      this.save('estudos', this.sessions().concat([{ id: String(Date.now()), tema: tema, min: usados, date: this.key(this.dayOf(0)) }]));
     }
-    (c.lists || []).forEach((n) => {
-      const items = (s.lists && s.lists[n]) || [];
-      out['l_' + n] = items.map((t) => ({
-        label: t.label,
-        done: !!t.done, open: !t.done, pressed: t.done ? 'true' : 'false',
-        toggle: () => this.setList(n, (this.state.lists[n] || []).map((x) => x.id === t.id ? Object.assign({}, x, { done: !x.done }) : x)),
-        remove: () => this.setList(n, (this.state.lists[n] || []).filter((x) => x.id !== t.id))
-      }));
-      const feitos = items.filter((t) => t.done).length;
-      out['c_' + n] = items.length ? feitos + ' de ' + items.length : 'vazio';
-      out['e_' + n] = items.length === 0;
-      out['add_' + n] = (e) => {
-        if (e && e.preventDefault) e.preventDefault();
-        const f = e && (e.currentTarget || e.target);
-        const input = f && f.elements ? f.elements.q : null;
-        const v = input ? String(input.value || '').trim() : '';
-        if (!v) return;
-        input.value = '';
-        this.setList(n, (this.state.lists[n] || []).concat([{ id: String(Date.now()), label: v, done: false }]));
-      };
-    });
-    // água
-    const max = 8;
-    const agua = s.agua || 0;
-    out.agua = agua + ' de ' + max;
-    const setAgua = (v) => { this.save(this.aguaKey(), v); this.setState({ agua: v }); };
-    out.inc = () => setAgua(Math.min((this.state.agua || 0) + 1, max));
-    out.dec = () => setAgua(Math.max((this.state.agua || 0) - 1, 0));
-    out.cups = Array.from({ length: max }, (_, i) => ({ style: i < agua ? 'height: 40px; border-radius: 10px; background: #0A6CFF; box-shadow: 0 0 10px rgba(10,108,255,.5)' : 'height: 40px; border-radius: 10px; border: 2px solid #D2D2D7; box-sizing: border-box' }));
-    // energia
-    out.energy = ['Baixa', 'Média baixa', 'Média', 'Boa', 'Alta'].map((label, i) => ({
-      label: label,
-      sel: s.energy === i + 1 ? 'true' : 'false',
-      style: 'min-height: 44px; padding: 0 16px; border-radius: 980px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (s.energy === i + 1 ? 'background: #0A6CFF; color: #FFFFFF; border: 1px solid #0A6CFF' : 'background: #FFFFFF; color: #1D1D1F; border: 1px solid #D2D2D7'),
-      pick: () => this.setState({ energy: i + 1 })
-    }));
-    // resumos do painel, lidos do que foi salvo em cada área
-    (c.summaries || []).forEach((m) => {
-      let n = 0;
-      if (m.list === 'agua') { n = this.load(this.aguaKey(), 0); }
-      else {
-        const items = this.load(m.list, []);
-        n = m.mode === 'open' ? items.filter((t) => !t.done).length : items.length;
-      }
-      out[m.key] = n === 0 ? m.zero : (n === 1 ? m.one : m.many.replace('{n}', n));
-      out[m.key + '_n'] = String(n);
-    });
+    this.setState({ rodando: false, restante: m.sec, v: (this.state.v || 0) + 1 });
+  }
+  renderVals() {
+    const s = this.state || {};
+    const out = { backup: () => this.backup() };
+    const M = this.modos();
+    const days = this.week(this.dayOf(0));
+    const keys = days.map((d) => this.key(d));
+    const kH = this.key(this.dayOf(0));
+    out.weekLabel = this.weekLabel(days);
+    // cronômetro
+    const base = 'min-height: 40px; padding: 0 14px; border-radius: 980px; border: 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; ';
+    out.modos = Object.keys(M).map((id) => ({ label: M[id].label, sel: s.modo === id ? 'true' : 'false', style: base + (s.modo === id ? 'background: #0A6CFF; color: #FFFFFF; box-shadow: 0 4px 14px rgba(10,108,255,.35)' : 'background: transparent; color: #1D1D1F'), pick: () => { if (!this.state.rodando) this.setState({ modo: id, restante: M[id].sec }); } }));
+    const r = s.restante;
+    out.relogio = String(Math.floor(r / 60)).padStart(2, '0') + ':' + String(r % 60).padStart(2, '0');
+    out.relStyle = s.rodando ? 'color: #0A6CFF; text-shadow: 0 0 24px rgba(10,108,255,.35)' : '';
+    out.startLabel = s.rodando ? 'Pausar' : (r < M[s.modo].sec ? 'Continuar' : 'Iniciar');
+    out.startStop = () => { if (this.state.rodando) this.setState({ rodando: false, restante: this.restanteAgora() }); else this.setState({ rodando: true, fim: Date.now() + this.state.restante * 1000 }); };
+    out.concluir = () => this.concluir();
+    out.reset = () => this.setState({ rodando: false, restante: M[this.state.modo].sec });
+    out.setTema = (e) => { const el = e && (e.currentTarget || e.target); if (el) this.setState({ tema: el.value }); };
+    // números
+    const all = this.sessions();
+    const minDia = (k) => all.filter((x) => x.date === k).reduce((a, x) => a + x.min, 0);
+    const porDia = keys.map(minDia);
+    const semana = porDia.reduce((a, b) => a + b, 0);
+    out.tHoje = this.fmtMin(minDia(kH));
+    out.tSemana = this.fmtMin(semana);
+    let seq = 0; let d = this.dayOf(0); if (!minDia(kH)) d = this.dayOf(-1);
+    while (minDia(this.key(d)) > 0) { seq++; d = new Date(d); d.setDate(d.getDate() - 1); }
+    out.tSeq = seq === 1 ? '1 dia' : seq + ' dias';
+    const meta = this.load('metaSemana', 600);
+    out.metaTxt = this.fmtMin(semana) + ' de ' + this.fmtMin(meta);
+    out.metaStyle = 'width: ' + Math.min(100, Math.round(semana / meta * 100)) + '%';
+    out.metaMenos = () => { this.save('metaSemana', Math.max(60, meta - 60)); this.bump(); };
+    out.metaMais = () => { this.save('metaSemana', meta + 60); this.bump(); };
+    out.bars = this.barsFor(days, porDia);
+    // por matéria
+    const mat = {};
+    all.filter((x) => keys.indexOf(x.date) >= 0).forEach((x) => { mat[x.tema] = (mat[x.tema] || 0) + x.min; });
+    const lista = Object.keys(mat).sort((a, b) => mat[b] - mat[a]);
+    const maxM = Math.max(1, ...lista.map((t) => mat[t]));
+    out.materias = lista.map((t) => ({ tema: t, min: this.fmtMin(mat[t]), style: 'width: ' + Math.round(mat[t] / maxM * 100) + '%' }));
+    out.noMat = lista.length === 0;
+    // sessões de hoje
+    const hoje = all.filter((x) => x.date === kH);
+    out.sesHoje = hoje.map((x) => ({ tema: x.tema, min: this.fmtMin(x.min), remove: () => this.setSessions(this.sessions().filter((y) => y.id !== x.id)) }));
+    out.noSes = hoje.length === 0;
+    out.addSession = (e) => { const f = this.form(e); const tema = String(f.elements.tema.value || '').trim(); const min = parseInt(f.elements.min.value, 10) || 0; if (!tema || !min) return; f.elements.tema.value = ''; f.elements.min.value = ''; this.setSessions(this.sessions().concat([{ id: String(Date.now()), tema: tema, min: min, date: kH }])); };
     return out;
   }
 }
